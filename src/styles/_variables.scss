@@ -1,37 +1,39 @@
 // ─── Color Palette ───────────────────────────────────────────────────────────
-$bg-base:           #06040f;
-$bg-surface:        #0d0919;
-$bg-card:           #130d26;
-$bg-card-hover:     #1a1133;
+$bg-base:           #090d16;
+$bg-surface:        #0e1424;
+$bg-card:           #131c2e;
+$bg-card-hover:     #19243b;
 
-$primary:           #2563eb;
-$primary-light:     #60a5fa;
-$primary-dark:      #1d4ed8;
-$accent:            #38bdf8;     // sky blue
-$accent-light:      #7dd3fc;
-$accent-dark:       #0284c7;
+$primary:           #6366f1;     // Indigo
+$primary-light:     #818cf8;
+$primary-dark:      #4f46e5;
+$accent:            #06b6d4;     // Cyan
+$accent-light:      #38bdf8;     // Sky blue
+$accent-dark:       #0891b2;
 
-$gradient-primary:  linear-gradient(135deg, $primary 0%, $accent 100%);
-$gradient-hero:     linear-gradient(135deg, #0c1f4a 0%, #050b18 50%, #071530 100%);
-$gradient-glow:     radial-gradient(ellipse at center, rgba($primary, 0.2) 0%, rgba($accent, 0.1) 60%, transparent 80%);
+$gradient-primary:  linear-gradient(135deg, #6366f1 0%, #06b6d4 100%);
+$gradient-hero:     linear-gradient(135deg, #0c1428 0%, #090d16 50%, #0d1527 100%);
+$gradient-glow:     radial-gradient(ellipse at center, rgba($primary, 0.25) 0%, rgba($accent, 0.12) 60%, transparent 80%);
 
-$text-primary:      #ffffff;
-$text-secondary:    #bfdbfe;   // blue-200
-$text-muted:        #93c5fd;   // blue-300
+$text-primary:      #f8fafc;
+$text-secondary:    #94a3b8;
+$text-muted:        #64748b;
 $text-accent:       $accent-light;
 
 $border:            rgba(255, 255, 255, 0.08);
-$border-hover:      rgba($primary, 0.5);
-$glass-bg:          rgba(10, 18, 37, 0.78);
-$glass-bg-light:    rgba(14, 26, 53, 0.65);
+$border-hover:      rgba(99, 102, 241, 0.45);
+$glass-bg:          rgba(19, 28, 46, 0.75);
+$glass-bg-light:    rgba(25, 36, 59, 0.65);
 
 $success:           #10b981;
 $warning:           #f59e0b;
 $error:             #ef4444;
 
 // ─── Typography ──────────────────────────────────────────────────────────────
+$font-display:      'Host Grotesk', system-ui, -apple-system, sans-serif;
 $font-sans:         'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-$font-mono:         'Fira Code', 'Cascadia Code', monospace;
+$font-code:         'Fira Code', monospace;
+$font-mono:         'Azeret Mono', monospace;
 
 $text-xs:    0.75rem;
 $text-sm:    0.875rem;

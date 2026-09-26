@@ -1,22 +1,35 @@
 .footer-root {
-  @apply py-8 border-t;
+  @apply py-8 border-t relative overflow-hidden;
   background: var(--bg-base);
   border-color: var(--border-color);
 }
 
 .footer-container {
-  @apply w-full max-w-[1200px] mx-auto px-6 lg:px-8 flex flex-wrap items-center justify-between gap-4;
+  @apply w-full max-w-[1200px] mx-auto px-6 lg:px-8 flex flex-wrap items-center justify-between gap-4 relative z-10;
 }
 
 .footer-logo-btn {
   @apply bg-transparent border-none font-mono text-base font-bold cursor-pointer flex items-center gap-0.5;
+  font-family: 'Host Grotesk', system-ui, sans-serif;
+  letter-spacing: -0.02em;
   transition: all 0.25s ease;
 
   &:hover {
-    @apply scale-[1.03];
+    @apply scale-[1.04];
+    filter: drop-shadow(0 0 10px rgba(99, 102, 241, 0.4));
   }
 }
 
 .footer-text {
-  @apply text-sm text-text-muted;
+  @apply text-xs sm:text-sm text-text-muted;
+}
+
+.back-to-top-btn {
+  @apply flex items-center gap-2 text-xs font-semibold text-text-secondary bg-transparent border-none cursor-pointer font-mono transition-all duration-200;
+  font-family: 'Azeret Mono', monospace;
+
+  &:hover {
+    @apply text-primary-light;
+    transform: translateY(-2px);
+  }
 }

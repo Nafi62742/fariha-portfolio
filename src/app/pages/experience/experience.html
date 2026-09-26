@@ -20,9 +20,12 @@
           [class.delay-3]="i === 2"
           [class.delay-4]="i === 3"
           [class.delay-5]="i === 4">
-          <!-- Marker -->
+          <!-- Marker with illuminated beacon -->
           <div class="timeline-marker-col">
-            <div class="timeline-marker-dot">
+            <div class="timeline-marker-dot" [class.is-current]="i === 0">
+              @if (i === 0) {
+                <span class="marker-pulse-ring"></span>
+              }
               <i class="fa-solid" [ngClass]="exp.icon"></i>
             </div>
             @if (!last) {
@@ -59,8 +62,10 @@
             <ul class="bullets-list">
               @for (bullet of exp.bullets; track bullet) {
                 <li class="bullet-item">
-                  <i class="fa-solid fa-chevron-right bullet-chevron"></i>
-                  {{ bullet }}
+                  <span class="bullet-chevron-box">
+                    <i class="fa-solid fa-chevron-right bullet-chevron"></i>
+                  </span>
+                  <span>{{ bullet }}</span>
                 </li>
               }
             </ul>

@@ -57,10 +57,12 @@
 }
 
 @mixin section-title {
+  font-family: v.$font-display;
   font-size: v.$text-4xl;
   font-weight: v.$font-extrabold;
   @include heading-gradient;
   line-height: 1.15;
+  letter-spacing: -0.02em;
 
   @include max-md {
     font-size: v.$text-3xl;

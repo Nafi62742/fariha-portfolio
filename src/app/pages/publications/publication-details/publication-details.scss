@@ -41,7 +41,19 @@
 }
 
 .pub-header-card {
-  @apply glass-card p-6 md:p-8 mb-8 relative overflow-hidden;
+  @apply p-6 md:p-8 mb-8 relative overflow-hidden;
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+  transition: all 350ms cubic-bezier(0.16, 1, 0.3, 1);
+
+  &:hover {
+    border-color: var(--glass-card-hover-border);
+    box-shadow: var(--glass-card-hover-shadow);
+  }
 }
 
 .header-glow {
@@ -141,7 +153,13 @@
 }
 
 .overview-card {
-  @apply glass-card p-6 md:p-8;
+  @apply p-6 md:p-8;
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
 }
 
 .section-title {
@@ -161,7 +179,13 @@
 }
 
 .details-sidebar-card {
-  @apply glass-card p-6 flex flex-col gap-4;
+  @apply p-6 flex flex-col gap-4;
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
 }
 
 .details-sidebar-title {
@@ -217,7 +241,13 @@
 }
 
 .keywords-sidebar-card {
-  @apply glass-card p-6;
+  @apply p-6;
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
 }
 
 .keywords-sidebar-title {

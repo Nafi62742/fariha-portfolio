@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Interview Preparation Guide — Fariha Hassan</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+
+    :root {
+      --primary: #1a1a2e;
+      --accent: #4f46e5;
+      --accent-light: #818cf8;
+      --gold: #f59e0b;
+      --success: #10b981;
+      --danger: #ef4444;
+      --warning: #f97316;
+      --bg: #f8f9ff;
+      --card: #ffffff;
+      --text: #1e1e2e;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    /* ── COVER PAGE ── */
+    .cover {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 60px 40px;
+      page-break-after: always;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cover::before {
+      content: '';
+      position: absolute;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(79,70,229,0.3) 0%, transparent 70%);
+      top: -100px; left: -100px;
+    }
+    .cover::after {
+      content: '';
+      position: absolute;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(245,158,11,0.2) 0%, transparent 70%);
+      bottom: -50px; right: -50px;
+    }
+
+    .cover-badge {
+      background: rgba(79,70,229,0.3);
+      border: 1px solid rgba(129,140,248,0.5);
+      color: #a5b4fc;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      padding: 8px 20px;
+      border-radius: 50px;
+      margin-bottom: 32px;
+      position: relative; z-index: 1;
+    }
+
+    .cover h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 52px;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.2;
+      margin-bottom: 16px;
+      position: relative; z-index: 1;
+    }
+
+    .cover h1 span { color: #a5b4fc; }
+
+    .cover-subtitle {
+      font-size: 20px;
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 48px;
+      position: relative; z-index: 1;
+    }
+
+    .cover-info {
+      display: flex;
+      gap: 40px;
+      flex-wrap: wrap;
+      justify-content: center;
+      position: relative; z-index: 1;
+    }
+
+    .cover-info-item {
+      text-align: center;
+    }
+
+    .cover-info-item .label {
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+      margin-bottom: 4px;
+    }
+
+    .cover-info-item .value {
+      font-size: 15px;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    .cover-divider {
+      width: 80px; height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--gold));
+      border-radius: 2px;
+      margin: 36px auto;
+      position: relative; z-index: 1;
+    }
+
+    .cover-sections {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+      position: relative; z-index: 1;
+    }
+
+    .cover-section-tag {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.15);
+      color: rgba(255,255,255,0.8);
+      padding: 8px 18px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    /* ── MAIN CONTENT ── */
+    .content {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 60px 40px;
+    }
+
+    /* ── SECTION HEADER ── */
+    .section-header {
+      margin: 60px 0 40px;
+      page-break-before: always;
+    }
+
+    .section-header:first-child {
+      page-break-before: avoid;
+      margin-top: 0;
+    }
+
+    .section-label {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--accent), #7c3aed);
+      color: white;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 4px;
+      margin-bottom: 12px;
+    }
+
+    .section-label.gold {
+      background: linear-gradient(135deg, #d97706, #f59e0b);
+    }
+
+    .section-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 34px;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1.2;
+    }
+
+    .section-header p {
+      color: var(--muted);
+      font-size: 15px;
+      margin-top: 8px;
+    }
+
+    .section-divider {
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), transparent);
+      border-radius: 2px;
+      margin-top: 16px;
+    }
+
+    .section-divider.gold {
+      background: linear-gradient(90deg, var(--gold), transparent);
+    }
+
+    /* ── Q&A CARD ── */
+    .qa-card {
+      background: var(--card);
+      border-radius: 16px;
+      margin-bottom: 32px;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+      overflow: hidden;
+      page-break-inside: avoid;
+      border: 1px solid var(--border);
+    }
+
+    .qa-question {
+      background: linear-gradient(135deg, #f0f0ff, #e8e8ff);
+      padding: 20px 28px;
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      border-bottom: 1px solid #e0e0ff;
+    }
+
+    .qa-question.gold-q {
+      background: linear-gradient(135deg, #fffbeb, #fef3c7);
+      border-bottom: 1px solid #fde68a;
+    }
+
+    .q-number {
+      background: var(--accent);
+      color: white;
+      font-size: 13px;
+      font-weight: 700;
+      width: 30px; height: 30px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .q-number.gold-n {
+      background: linear-gradient(135deg, #d97706, #f59e0b);
+    }
+
+    .qa-question h3 {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--primary);
+      line-height: 1.5;
+    }
+
+    .qa-answer {
+      padding: 24px 28px;
+    }
+
+    .qa-answer p {
+      font-size: 14.5px;
+      color: #374151;
+      margin-bottom: 14px;
+      line-height: 1.75;
+    }
+
+    .qa-answer p:last-child { margin-bottom: 0; }
+
+    .qa-answer strong {
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    /* ── SUB-HEADING INSIDE ANSWER ── */
+    .ans-heading {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 18px 0 8px;
+    }
+
+    /* ── BULLET LIST ── */
+    .bullet-list {
+      list-style: none;
+      margin: 10px 0 14px;
+      padding: 0;
+    }
+
+    .bullet-list li {
+      padding: 5px 0 5px 22px;
+      position: relative;
+      font-size: 14.5px;
+      color: #374151;
+      line-height: 1.65;
+    }
+
+    .bullet-list li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-size: 12px;
+      top: 7px;
+    }
+
+    /* ── OPTION COMPARISON ── */
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 16px 0;
+    }
+
+    .option-box {
+      border-radius: 10px;
+      padding: 16px;
+      border: 1px solid;
+    }
+
+    .option-box.reject {
+      background: #fff5f5;
+      border-color: #fecaca;
+    }
+
+    .option-box.accept {
+      background: #f0fdf4;
+      border-color: #bbf7d0;
+    }
+
+    .option-box h4 {
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .option-box.reject h4 { color: #dc2626; }
+    .option-box.accept h4 { color: #16a34a; }
+
+    .option-item {
+      font-size: 13px;
+      color: #4b5563;
+      padding: 3px 0 3px 18px;
+      position: relative;
+      line-height: 1.5;
+    }
+
+    .option-item::before {
+      position: absolute;
+      left: 0;
+      font-size: 13px;
+      top: 3px;
+    }
+
+    .option-box.reject .option-item::before { content: '✗'; color: #dc2626; }
+    .option-box.accept .option-item::before { content: '✓'; color: #16a34a; }
+
+    /* ── TABLE ── */
+    .styled-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 13.5px;
+    }
+
+    .styled-table th {
+      background: var(--accent);
+      color: white;
+      padding: 10px 14px;
+      text-align: left;
+      font-weight: 600;
+    }
+
+    .styled-table td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      color: #374151;
+    }
+
+    .styled-table tr:nth-child(even) td { background: #f9fafb; }
+
+    /* ── HIGHLIGHT BOX ── */
+    .highlight-box {
+      background: linear-gradient(135deg, #ede9fe, #ddd6fe);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin: 16px 0;
+      font-size: 14px;
+      color: #4c1d95;
+      font-weight: 500;
+    }
+
+    .highlight-box.gold {
+      background: linear-gradient(135deg, #fffbeb, #fef3c7);
+      border-left-color: var(--gold);
+      color: #78350f;
+    }
+
+    .highlight-box.green {
+      background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+      border-left-color: var(--success);
+      color: #064e3b;
+    }
+
+    /* ── TIPS SECTION ── */
+    .tips-section {
+      background: linear-gradient(135deg, #1e1b4b, #312e81);
+      border-radius: 16px;
+      padding: 32px;
+      margin-top: 60px;
+      color: white;
+      page-break-inside: avoid;
+    }
+
+    .tips-section h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      margin-bottom: 20px;
+      color: #a5b4fc;
+    }
+
+    .tip-item {
+      display: flex;
+      gap: 14px;
+      margin-bottom: 14px;
+      align-items: flex-start;
+    }
+
+    .tip-icon {
+      background: rgba(129,140,248,0.2);
+      border: 1px solid rgba(129,140,248,0.4);
+      color: #a5b4fc;
+      font-size: 16px;
+      width: 32px; height: 32px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .tip-item p {
+      font-size: 14px;
+      color: rgba(255,255,255,0.8);
+      padding-top: 5px;
+      line-height: 1.6;
+    }
+
+    /* ── FOOTER ── */
+    .footer {
+      text-align: center;
+      padding: 40px;
+      color: var(--muted);
+      font-size: 13px;
+      border-top: 1px solid var(--border);
+      margin-top: 60px;
+    }
+
+    .footer strong { color: var(--primary); }
+
+    /* ── PRINT STYLES ── */
+    @media print {
+      body { background: white; }
+      .cover { min-height: auto; padding: 80px 40px; }
+      .qa-card { box-shadow: none; }
+      .content { padding: 40px; }
+    }
+
+    /* ── TOC ── */
+    .toc {
+      background: white;
+      border-radius: 16px;
+      padding: 32px;
+      margin-bottom: 48px;
+      border: 1px solid var(--border);
+      page-break-after: always;
+    }
+
+    .toc h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      color: var(--primary);
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .toc-section { margin-bottom: 20px; }
+
+    .toc-section-title {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .toc-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 0;
+      font-size: 14px;
+      color: #374151;
+    }
+
+    .toc-num {
+      background: #ede9fe;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      width: 24px; height: 24px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .toc-num.gold { background: #fef3c7; color: #d97706; }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════ COVER PAGE ══════════════ -->
+<div class="cover">
+  <div class="cover-badge">Confidential — Personal Use Only</div>
+  <h1>Interview <span>Preparation</span><br/>Guide</h1>
+  <p class="cover-subtitle">Tailored Q&A for Engineering & Business Development Roles</p>
+
+  <div class="cover-divider"></div>
+
+  <div class="cover-info">
+    <div class="cover-info-item">
+      <div class="label">Candidate</div>
+      <div class="value">Fariha Hassan</div>
+    </div>
+    <div class="cover-info-item">
+      <div class="label">Current Role</div>
+      <div class="value">Junior Engineer, Post-Sales (Oracle)</div>
+    </div>
+    <div class="cover-info-item">
+      <div class="label">Company</div>
+      <div class="value">Express Systems Limited</div>
+    </div>
+    <div class="cover-info-item">
+      <div class="label">Location</div>
+      <div class="value">Dhaka, Bangladesh</div>
+    </div>
+  </div>
+
+  <div class="cover-divider"></div>
+
+  <div class="cover-sections">
+    <div class="cover-section-tag">Part I: Engineering / Technical Role Questions</div>
+    <div class="cover-section-tag">Part II: Business Development Executive Questions</div>
+  </div>
+</div>
+
+<!-- ══════════════ CONTENT ══════════════ -->
+<div class="content">
+
+  <!-- TABLE OF CONTENTS -->
+  <div class="toc">
+    <h2>📋 Table of Contents</h2>
+
+    <div class="toc-section">
+      <div class="toc-section-title">Part I — Engineering / Technical Role</div>
+      <div class="toc-item"><span class="toc-num">1</span> Most Challenging Project</div>
+      <div class="toc-item"><span class="toc-num">2</span> Technical Decision with Trade-offs</div>
+      <div class="toc-item"><span class="toc-num">3</span> Most Complex Bug Solved</div>
+      <div class="toc-item"><span class="toc-num">4</span> System Design: E-Commerce Order Pipeline</div>
+      <div class="toc-item"><span class="toc-num">5</span> Recently Learned Technology</div>
+      <div class="toc-item"><span class="toc-num">6</span> Adapting to New Languages / Technologies</div>
+      <div class="toc-item"><span class="toc-num">7</span> North American Hours — Work-Life Balance</div>
+    </div>
+
+    <div class="toc-section">
+      <div class="toc-section-title">Part II — Business Development Executive</div>
+      <div class="toc-item"><span class="toc-num gold">1</span> Tell Us About Yourself / Why BDE?</div>
+      <div class="toc-item"><span class="toc-num gold">2</span> What Makes a Great BDE? Your Fit?</div>
+      <div class="toc-item"><span class="toc-num gold">3</span> Managing a Difficult Client / Stakeholder</div>
+      <div class="toc-item"><span class="toc-num gold">4</span> Identifying an Upsell / Expansion Opportunity</div>
+      <div class="toc-item"><span class="toc-num gold">5</span> Building a Pipeline from Scratch</div>
+      <div class="toc-item"><span class="toc-num gold">6</span> Handling Rejection or a Lost Deal</div>
+      <div class="toc-item"><span class="toc-num gold">7</span> How Your Technical Background Helps in BDE</div>
+      <div class="toc-item"><span class="toc-num gold">8</span> Where Do You See Yourself in 3 Years?</div>
+      <div class="toc-item"><span class="toc-num gold">9</span> Prioritizing Multiple Prospects</div>
+      <div class="toc-item"><span class="toc-num gold">10</span> Why This Company? Why BDE?</div>
+    </div>
+  </div>
+
+  <!-- ════════ PART I ════════ -->
+  <div class="section-header">
+    <div class="section-label">Part I</div>
+    <h2>Engineering & Technical Role Questions</h2>
+    <p>Targeted at engineering / post-sales / implementation coordinator roles</p>
+    <div class="section-divider"></div>
+  </div>
+
+  <!-- Q1 -->
+  <div class="qa-card">
+    <div class="qa-question">
+      <div class="q-number">1</div>
+      <h3>Describe your most challenging project. Include the tech utilized, key features, and your specific role — what made it so challenging?</h3>
+    </div>
+    <div class="qa-answer">
+      <p>My most challenging project was the <strong>Kafka Implementation for Grameenphone</strong>, one of Bangladesh's largest telecom companies, at Express Systems Limited.</p>
+
+      <p class="ans-heading">Technologies Utilized</p>
+      <ul class="bullet-list">
+        <li>Apache Kafka (event streaming platform)</li>
+        <li>Linux server infrastructure (Red Hat / Oracle Linux)</li>
+        <li>Jira for task tracking, structured documentation for reporting</li>
+      </ul>
+
+      <p class="ans-heading">My Specific Role & What Made It Challenging</p>
+      <p>I served as the <strong>primary coordination hub</strong> between international implementation partners and Grameenphone's internal stakeholders. Every technical blocker, every miscommunication, and every risk came through me first.</p>
+      <p>What made it genuinely difficult was the <strong>multi-timezone complexity</strong> — aligning an international vendor, a large enterprise client, and our internal team, each with different technical vocabularies and priorities. I had no prior deep Kafka experience, yet I was responsible for understanding the scope well enough to communicate it clearly to both engineers and non-technical business stakeholders.</p>
+      <p>I organized stakeholder workshops, maintained action trackers, prepared MoMs after every session, and proactively flagged risks. The combination of technical coordination, stakeholder management, and project ownership under tight timelines is what made this my most — and most rewarding — challenge.</p>
+    </div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="qa-card">
+    <div class="qa-question">
+      <div class="q-number">2</div>
+      <h3>Tell us about a technical decision where there were multiple valid approaches. What trade-offs did you consider, and why did you choose the final solution?</h3>
+    </div>
+    <div class="qa-answer">
+      <p>During the Grameenphone Kafka project, we faced a decision about <strong>how to handle environment validation before deployment</strong> — sequentially (team-by-team) or in a parallel validation sprint.</p>
+
+      <div class="options-grid">
+        <div class="option-box reject">
+          <h4>✗ Option A — Sequential Validation</h4>
+          <div class="option-item">Easier to control and debug</div>
+          <div class="option-item">Delays cascade downstream</div>
+          <div class="option-item">High risk of timeline slippage</div>
+        </div>
+        <div class="option-box accept">
+          <h4>✓ Option B — Parallel Validation (Chosen)</h4>
+          <div class="option-item">All blockers surfaced at once</div>
+          <div class="option-item">Cross-team issues caught early</div>
+          <div class="option-item">Required strong tracker discipline</div>
+        </div>
+      </div>
+
+      <p>I advocated for <strong>Option B</strong> because the project deadline was fixed and sequential validation would not have allowed enough buffer for re-validation cycles. I built a detailed shared action tracker with clear ownership, status columns, and daily standup checkpoints to manage the coordination overhead.</p>
+
+      <div class="highlight-box green">This approach helped us identify a server access configuration issue across two teams simultaneously, resolving it in one coordinated call rather than discovering it twice sequentially.</div>
+    </div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="qa-card">
+    <div class="qa-question">
+      <div class="q-number">3</div>
+      <h3>Tell us about the most complex bug your team solved. What was your specific contribution to diagnosing the issue and how did you collaborate to resolve it?</h3>
+    </div>
+    <div class="qa-answer">
+      <p>During an <strong>Oracle Database 19c migration</strong> for an enterprise client, we encountered a critical issue post-migration where certain application queries were running <strong>10–15x slower</strong> than on the source 12c environment.</p>
+
+      <p class="ans-heading">My Specific Contribution to Diagnosis</p>
+      <p>I took ownership of structured documentation — I created a comparison log of query execution plans from both environments using <strong>Oracle OEM</strong>. This side-by-side analysis revealed that optimizer statistics had not been gathered post-migration, causing the 19c optimizer to generate drastically suboptimal execution plans.</p>
+
+      <p class="ans-heading">How I Collaborated</p>
+      <p>I coordinated between our internal DBA lead and the client's application team by serving as the communication bridge — translating technical findings into language the client's IT manager could understand, and translating business impact concerns back to our engineers in terms of SLA priority.</p>
+      <p>Once confirmed, our DBA ran <strong>DBMS_STATS.GATHER_DATABASE_STATS</strong> to refresh the optimizer statistics, and query performance returned to expected levels within hours.</p>
+
+      <div class="highlight-box">Key Outcome: I documented this as a mandatory post-migration checklist item, improving our team's standard process going forward.</div>
+    </div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="qa-card">
+    <div class="qa-question">
+      <div class="q-number">4</div>
+      <h3>System Design: E-Commerce Order Processing Pipeline. Option 1: Sequential API calls. Option 2: Event-driven via message broker. Which would you choose and why?</h3>
+    </div>
+    <div class="qa-answer">
+      <div class="highlight-box green">I would choose <strong>Option 2 — Event-driven architecture using a message broker (e.g., Kafka)</strong>.</div>
+
+      <p class="ans-heading">Why Option 2 (Event-Driven)</p>
+      <ul class="bullet-list">
+        <li>The Order Service publishes a single <strong>OrderPlaced</strong> event to Kafka — user gets an immediate response ✅</li>
+        <li>Payment, Inventory, Shipping, and Notification services each <strong>independently consume</strong> that event asynchronously ✅</li>
+        <li>A failure in Shipping does NOT crash Payment or Inventory — <strong>no single point of failure</strong> ✅</li>
+        <li>Each subscriber scales independently based on load ✅</li>
+        <li>Kafka provides <strong>message durability</strong> — if a service goes down, it catches up from the offset ✅</li>
+      </ul>
+
+      <p class="ans-heading">Why NOT Option 1 (Sequential API Calls)</p>
+      <ul class="bullet-list">
+        <li>If any one service fails, the entire order fails — tight coupling ❌</li>
+        <li>User waits for ALL services to complete — poor UX ❌</li>
+        <li>Slow inventory service creates a bottleneck for every single order ❌</li>
+        <li>Does not scale under high traffic ❌</li>
+      </ul>
+
+      <div class="highlight-box gold">Trade-off accepted: Eventual consistency — inventory may decrement milliseconds after "Order Placed." This is acceptable for e-commerce and managed through idempotency keys and retry mechanisms. Directly relevant to my Kafka coordination experience at Grameenphone.</div>
+    </div>
+  </div>
+
+  <!-- Q5 -->
+  <div class="qa-card">
+    <div class="qa-question">
+      <div class="q-number">5</div>
+      <h3>Describe a specific technical topic or technology you learned in the last few months. Walk us through your learning process — where did you start, what resources did you prioritize, how did you confirm your understanding?</h3>
+    </div>
+    <div class="qa-answer">
+      <p>I recently learned <strong>Apache Kafka</strong> — driven directly by the Grameenphone implementation project, where I was thrown into a coordination role with zero prior hands-on Kafka experience.</p>
+
+      <p class="ans-heading">Where I Started</p>
+      <p>I began with core concepts first: topics, partitions, consumer groups, brokers, and offsets — using the official Confluent documentation and the book <em>Kafka: The Definitive Guide</em> (free from Confluent).</p>
+
+      <p class="ans-heading">Resources I Prioritized</p>
+      <ul class="bullet-list">
+        <li><strong>Confluent official docs</strong> — for production architecture patterns</li>
+        <li><strong>ByteByteGo YouTube channel</strong> — for visual architecture walkthroughs</li>
+        <li><strong>Hands-on stakeholder workshops</strong> — preparing for and facilitating technical discussions forced me to understand what I was coordinating at a deep level</li>
+      </ul>
+
+      <p class="ans-heading">How I Confirmed My Understanding</p>
+      <ul class="bullet-list">
+        <li>I could accurately prepare server requirement documents and environment validation checklists for Kafka clusters without the implementation partner re-explaining requirements</li>
+        <li>I could explain Kafka's pub-sub model to Grameenphone's non-technical stakeholders in plain language during workshops</li>
+        <li>I could identify whether a standup blocker was a Kafka configuration issue vs. a network/infrastructure issue — routing it to the right team faster</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Q6 -->
+  <div class="qa-card">
+    <div class="qa-question">
+      <div class="q-number">6</div>
+      <h3>Are you willing to step outside your core expertise and adopt new languages/technologies? What steps would you take, and can you share a real example of a successful transition?</h3>
+    </div>
+    <div class="qa-answer">
+      <p><strong>Absolutely yes.</strong> My career so far has already been defined by stepping outside my comfort zone.</p>
+
+      <p>My academic background is in <strong>CSE with a focus on ML/Deep Learning</strong> — my thesis and ICCIT publication were both ML-focused. When I joined Express Systems Limited, I pivoted entirely into <strong>Oracle database administration and enterprise infrastructure</strong> — a completely different domain.</p>
+
+      <p class="ans-heading">Real Example of a Successful Transition</p>
+      <p>Moving from ML research to Oracle DBA work required learning from scratch:</p>
+      <ul class="bullet-list">
+        <li>Red Hat / Oracle Linux command-line administration</li>
+        <li>Oracle-specific tooling: OEM, EXPDP/IMPDP, RMAN, Data Guard, RAC</li>
+        <li>Enterprise client-facing communication — a skill not taught in academic ML work</li>
+      </ul>
+
+      <p class="ans-heading">My Process for Reaching Full Productivity</p>
+      <ul class="bullet-list">
+        <li><strong>Understand the "why" first</strong> — read architecture docs before touching tools</li>
+        <li><strong>Find the canonical resource</strong> — official docs, definitive books, or recognized courses</li>
+        <li><strong>Build something real immediately</strong> — even a small reproduction of a work scenario</li>
+        <li><strong>Ask targeted questions</strong> — not "how does X work" but "why does X behave this way when Y happens"</li>
+        <li><strong>Teach it to someone</strong> — if I can explain it clearly, I truly understand it</li>
+      </ul>
+
+      <div class="highlight-box">I am comfortable with uncertainty being temporary. If Enosis requires a new language or stack, I will apply exactly this approach.</div>
+    </div>
+  </div>
+
+  <!-- Q7 -->
+  <div class="qa-card">
+    <div class="qa-question">
+      <div class="q-number">7</div>
+      <h3>This role requires alignment with North American business hours starting at 11 PM in BD. Are you comfortable? How would you structure your day to balance work and personal life?</h3>
+    </div>
+    <div class="qa-answer">
+      <p><strong>Yes, I am comfortable with this.</strong> I've thought through this carefully because I knew it was a requirement for roles targeting North American clients.</p>
+
+      <table class="styled-table">
+        <tr>
+          <th>Time Block</th>
+          <th>Activity</th>
+        </tr>
+        <tr><td>Morning (9 AM – 1 PM)</td><td>Personal time, health, family, errands, study/upskilling</td></tr>
+        <tr><td>Afternoon (1 PM – 6 PM)</td><td>Async prep — reviewing tasks, documentation, emails, meeting preparation</td></tr>
+        <tr><td>Evening (6 PM – 10 PM)</td><td>Rest, dinner, transition</td></tr>
+        <tr><td>Night (11 PM – 7 AM)</td><td>Core working hours — meetings, collaboration, deliverables</td></tr>
+        <tr><td>Sleep (7 AM – 1 PM)</td><td>Protected, non-negotiable sleep block</td></tr>
+      </table>
+
+      <p class="ans-heading">Why This Is Sustainable for Me</p>
+      <ul class="bullet-list">
+        <li>I am naturally a <strong>night-oriented person</strong> — I've consistently done my deepest focus work in late hours</li>
+        <li>I have no family dependents currently, giving me scheduling flexibility</li>
+        <li>I treat my sleep block as <strong>non-negotiable</strong> to prevent burnout — this is a professional commitment, not a sacrifice</li>
+      </ul>
+    </div>
+  </div>
+
+
+  <!-- ════════ PART II ════════ -->
+  <div class="section-header">
+    <div class="section-label gold">Part II</div>
+    <h2>Business Development Executive Questions</h2>
+    <p>Targeted at BDE / enterprise sales / client acquisition roles</p>
+    <div class="section-divider gold"></div>
+  </div>
+
+  <!-- BDE Q1 -->
+  <div class="qa-card">
+    <div class="qa-question gold-q">
+      <div class="q-number gold-n">1</div>
+      <h3>Tell us about yourself and why you're transitioning into Business Development.</h3>
+    </div>
+    <div class="qa-answer">
+      <p>I'm Fariha Hassan, a Junior Engineer from Express Systems Limited with 2 years of experience in post-sales operations, enterprise client support, and project coordination for Oracle and Kafka implementations. While my title says "engineer," a large portion of my actual work has always been <strong>client-facing</strong> — managing stakeholder relationships, identifying client pain points, coordinating solutions, and ensuring satisfaction.</p>
+      <p>The Grameenphone Kafka project was a turning point. I realized I was naturally drawn to the <strong>relationship-building and problem-discovery side</strong> of the work more than purely technical execution. Business Development feels like a natural next step because I already think commercially, I communicate well with both technical and non-technical audiences, and I understand enterprise technology products from the inside out — making me a more credible and effective BD professional.</p>
+    </div>
+  </div>
+
+  <!-- BDE Q2 -->
+  <div class="qa-card">
+    <div class="qa-question gold-q">
+      <div class="q-number gold-n">2</div>
+      <h3>What do you think makes a great Business Development Executive? How does your profile fit?</h3>
+    </div>
+    <div class="qa-answer">
+      <p>A great BDE needs three things: <strong>the ability to build trust quickly, the ability to understand a client's business problem deeply, and the ability to connect that problem to a solution clearly.</strong></p>
+
+      <ul class="bullet-list">
+        <li><strong>Trust building</strong> — I was the primary contact between Grameenphone and our international implementation partners. Both sides trusted me to represent their interests accurately — a direct relationship management skill.</li>
+        <li><strong>Problem understanding</strong> — In post-sales, I had to first understand why something wasn't working before delivering solutions. I conducted requirement analysis sessions and stakeholder workshops — that's discovery work, a core BDE skill.</li>
+        <li><strong>Communicating value</strong> — I regularly translated technical concepts for non-technical stakeholders and business urgency back to technical teams. In BDE, that translates product value into client business outcomes.</li>
+      </ul>
+
+      <div class="highlight-box gold">My technical background in enterprise software (Oracle, Kafka) is a competitive advantage — I can sell these products with authentic credibility.</div>
+    </div>
+  </div>
+
+  <!-- BDE Q3 -->
+  <div class="qa-card">
+    <div class="qa-question gold-q">
+      <div class="q-number gold-n">3</div>
+      <h3>Describe a time you managed a difficult client or stakeholder. How did you handle it?</h3>
+    </div>
+    <div class="qa-answer">
+      <p>During the Grameenphone Kafka implementation, the client's internal IT team and the international implementation partner had conflicting expectations about project scope. The client believed certain customizations were included; the partner said they were out of scope. Tensions were rising.</p>
+
+      <p class="ans-heading">My Approach</p>
+      <p>I did not take sides. I called a structured workshop and came prepared with the original scope documentation, all MoMs from previous meetings, and a clean comparison of what was agreed versus what was being requested. I presented this neutrally — framing it as: <em>"Here's what we collectively agreed, here's what's changed, let's decide how to move forward together."</em></p>
+
+      <p>We agreed on a phased delivery — baseline scope on time, customizations in a follow-up phase — which satisfied both sides.</p>
+
+      <div class="highlight-box green">BDE Lesson: Difficult client situations are often caused by expectation misalignment, not bad intent. The solution is always structured, evidence-backed communication — not escalation.</div>
+    </div>
+  </div>
+
+  <!-- BDE Q4 -->
+  <div class="qa-card">
+    <div class="qa-question gold-q">
+      <div class="q-number gold-n">4</div>
+      <h3>Have you ever identified an upsell or expansion opportunity with an existing client?</h3>
+    </div>
+    <div class="qa-answer">
+      <p>Yes — this happened organically through my post-sales role. While supporting a client on their Oracle Database environment, I noticed during a performance review session that they were running a high-volume data reporting process causing significant database load.</p>
+      <p>I flagged this to my manager and suggested we introduce them to <strong>Oracle OEM's performance advisory features</strong>, which we could demonstrate and potentially expand the service scope around. This wasn't formally a sales action on my part — but the instinct was the same: <strong>listen carefully to what the client is struggling with and connect it to something we offer.</strong></p>
+      <p>In a BDE role, I would apply this same approach more deliberately — treating every client interaction as both a relationship checkpoint and an opportunity to understand unmet needs.</p>
+    </div>
+  </div>
+
+  <!-- BDE Q5 -->
+  <div class="qa-card">
+    <div class="qa-question gold-q">
+      <div class="q-number gold-n">5</div>
+      <h3>How would you approach building a pipeline of new prospects from scratch?</h3>
+    </div>
+    <div class="qa-answer">
+      <p>I would start with <strong>ICP definition</strong> — Ideal Customer Profile. Based on the company's existing successful clients, I'd identify the industry, company size, technology stack, and pain points our product solves best.</p>
+
+      <p>Then build the pipeline in layers:</p>
+      <ul class="bullet-list">
+        <li><strong>Warm network outreach</strong> — Referrals from existing satisfied clients are highest-conversion leads. I'd proactively ask account owners to introduce me.</li>
+        <li><strong>Research-driven cold outreach</strong> — Using LinkedIn and industry publications to identify companies facing pain points our product addresses. My message would always lead with <em>their</em> problem, not our product.</li>
+        <li><strong>Event and community presence</strong> — Tech conferences, BASIS, and enterprise technology events where decision-makers gather.</li>
+        <li><strong>Content and thought leadership</strong> — Sharing case studies (like the Grameenphone Kafka success) through LinkedIn to build credibility over time.</li>
+      </ul>
+
+      <div class="highlight-box">All leads tracked in a CRM with pipeline stage, last touchpoint, next action, and deal size — reviewed weekly to ensure no lead goes cold without a reason.</div>
+    </div>
+  </div>
+
+  <!-- BDE Q6 -->
+  <div class="qa-card">
+    <div class="qa-question gold-q">
+      <div class="q-number gold-n">6</div>
+      <h3>How do you handle rejection or a lost deal?</h3>
+    </div>
+    <div class="qa-answer">
+      <p>I treat rejection as <strong>information, not failure.</strong> When a prospect says no, my first question is always: <em>why specifically?</em></p>
+
+      <table class="styled-table">
+        <tr><th>Reason for "No"</th><th>My Response</th></tr>
+        <tr><td>Timing</td><td>Schedule a follow-up in 3–6 months</td></tr>
+        <tr><td>Budget</td><td>Explore a scaled-down entry point</td></tr>
+        <tr><td>Competitor preference</td><td>Gather competitive intelligence — what did they offer that we didn't?</td></tr>
+        <tr><td>Internal politics / priorities</td><td>Identify other champions within the organization</td></tr>
+      </table>
+
+      <p>In my post-sales experience, I've seen deals stall for reasons unrelated to solution quality — budget freezes, leadership changes, internal reorganizations. Keeping those relationships warm through the "no" period often converts them later.</p>
+      <div class="highlight-box gold">The worst thing a BDE can do is disappear after a lost deal. I remain professional, express genuine interest in staying in touch, and follow up when circumstances change.</div>
+    </div>
+  </div>
+
+  <!-- BDE Q7 -->
+  <div class="qa-card">
+    <div class="qa-question gold-q">
+      <div class="q-number gold-n">7</div>
+      <h3>You have a technical background. How does that help you as a BDE selling enterprise technology products?</h3>
+    </div>
+    <div class="qa-answer">
+      <ul class="bullet-list">
+        <li><strong>Credibility in the room</strong> — When I sit in front of a CTO or IT Director, I can speak their language. I know what Oracle RAC does, why Kafka's event-driven architecture matters for scale, and how Linux environments work. That immediately builds trust.</li>
+        <li><strong>Better discovery questions</strong> — Because I understand how products work, I ask smarter questions about the client's infrastructure, pain points, and integration challenges — leading to more accurate qualification.</li>
+        <li><strong>Bridging sales and delivery</strong> — I can sit with the implementation team and understand exactly what can and cannot be promised, preventing overselling and protecting delivery credibility.</li>
+        <li><strong>Shorter learning curve</strong> — I can self-learn new solutions quickly and translate them into client value propositions without hand-holding from the technical team.</li>
+      </ul>
+
+      <div class="highlight-box">I'm aware of the risk: technical people can go "too deep in the weeds." My role in BDE is to connect business problems to solutions — not to give technical training. I've practiced this through stakeholder workshops where I kept conversations strategic, not technical.</div>
+    </div>
+  </div>
+
+  <!-- BDE Q8 -->
+  <div class="qa-card">
+    <div class="qa-question gold-q">
+      <div class="q-number gold-n">8</div>
+      <h3>Where do you see yourself in 3 years as a BDE?</h3>
+    </div>
+    <div class="qa-answer">
+      <p>In 3 years, I see myself as a <strong>Senior Business Development professional managing a defined territory or vertical</strong>, ideally in the enterprise technology space.</p>
+
+      <table class="styled-table">
+        <tr><th>Year</th><th>Goal</th></tr>
+        <tr><td>Year 1</td><td>Own the full sales cycle independently — from prospecting through close — and build a strong client portfolio</td></tr>
+        <tr><td>Year 2</td><td>Lead key account relationships and contribute to go-to-market strategy for specific verticals (e.g., telecom or financial services)</td></tr>
+        <tr><td>Year 3</td><td>Mentor junior BDE team members and potentially lead a small team or vertical</td></tr>
+      </table>
+
+      <p>I'm also interested in eventually combining my technical background with strategic BD — moving toward <strong>solution consulting or enterprise account management</strong> where deep product knowledge and relationship management intersect.</p>
+    </div>
+  </div>
+
+  <!-- BDE Q9 -->
+  <div class="qa-card">
+    <div class="qa-question gold-q">
+      <div class="q-number gold-n">9</div>
+      <h3>How do you prioritize when you have multiple prospects at different stages?</h3>
+    </div>
+    <div class="qa-answer">
+      <p>I use a <strong>simple scoring framework</strong> based on three factors:</p>
+      <ul class="bullet-list">
+        <li><strong>Deal size</strong> — Larger revenue impact takes priority</li>
+        <li><strong>Close probability</strong> — How warm is the prospect? What stage are they at?</li>
+        <li><strong>Time sensitivity</strong> — Is there a decision deadline, procurement cycle, or competitive pressure?</li>
+      </ul>
+
+      <table class="styled-table">
+        <tr><th>Category</th><th>Close Horizon</th><th>Attention Frequency</th></tr>
+        <tr><td>🔴 Hot</td><td>Within 30 days</td><td>Daily attention</td></tr>
+        <tr><td>🟡 Warm</td><td>60–90 days</td><td>Weekly nurturing</td></tr>
+        <tr><td>🟢 Cold</td><td>Early stage</td><td>Bi-weekly touchpoints</td></tr>
+      </table>
+
+      <div class="highlight-box green">My experience managing action trackers and SLA tracking in post-sales has already trained me to think this way — the mindset is identical, just applied to a pipeline instead of a project tracker.</div>
+    </div>
+  </div>
+
+  <!-- BDE Q10 -->
+  <div class="qa-card">
+    <div class="qa-question gold-q">
+      <div class="q-number gold-n">10</div>
+      <h3>Why this company? Why BDE specifically over staying in a technical role?</h3>
+    </div>
+    <div class="qa-answer">
+      <p>I'm drawn to this role because the company operates in the <strong>enterprise technology space</strong>, which I understand deeply from the delivery side. I know the sales cycle for enterprise technology is long, trust-based, and relationship-driven — and those are exactly the muscles I've been building in my post-sales career.</p>
+
+      <p>As for why BDE over staying technical: I've realized that my energy and curiosity are highest when I'm in <strong>discovery mode</strong> — understanding what a client is trying to achieve, what's blocking them, and what would make a real difference to their business. The technical work was most rewarding to me when it was solving a business problem for a real person, not just running a database migration as an isolated task.</p>
+
+      <div class="highlight-box gold">BDE lets me spend all my time in that space — and I'm ready for that challenge.</div>
+    </div>
+  </div>
+
+
+  <!-- TIPS SECTION -->
+  <div class="tips-section">
+    <h3>⭐ Key Interview Tips for Fariha</h3>
+
+    <div class="tip-item">
+      <div class="tip-icon">💬</div>
+      <p><strong>Quantify everything.</strong> "Grameenphone, one of Bangladesh's top 2 telecom companies" sounds stronger than just "a telecom client." Use names, numbers, and scale.</p>
+    </div>
+
+    <div class="tip-item">
+      <div class="tip-icon">🎯</div>
+      <p><strong>Lead with business impact, not technical process.</strong> Frame your Kafka project as "ensuring uninterrupted service delivery for a national telecom" rather than "coordinating a Kafka deployment."</p>
+    </div>
+
+    <div class="tip-item">
+      <div class="tip-icon">📊</div>
+      <p><strong>Show commercial thinking.</strong> Mention SLA management, risk flagging, and timeline adherence in terms of business reputation and revenue impact.</p>
+    </div>
+
+    <div class="tip-item">
+      <div class="tip-icon">🔗</div>
+      <p><strong>Connect your Kafka experience to Q4 (system design).</strong> "I coordinated the Kafka implementation for Grameenphone" is a strong differentiator that shows real-world architecture exposure.</p>
+    </div>
+
+    <div class="tip-item">
+      <div class="tip-icon">🏢</div>
+      <p><strong>Research every company before BDE interviews.</strong> Customize Q10 with the company name and their specific product portfolio — it shows you've done your homework.</p>
+    </div>
+
+    <div class="tip-item">
+      <div class="tip-icon">📝</div>
+      <p><strong>Use the STAR method.</strong> For every behavioral question: Situation → Task → Action → Result. Never leave the Result out — it's the most important part.</p>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <p>Prepared for <strong>Fariha Hassan</strong> · Junior Engineer, Post-Sales (Oracle) · Express Systems Limited, Dhaka</p>
+    <p style="margin-top:6px;">Interview Preparation Guide · Confidential — Personal Use Only</p>
+  </div>
+
+</div>
+
+<!-- PRINT BUTTON (hidden in print) -->
+<div style="text-align:center; padding: 24px; background: #f1f5f9; border-top: 1px solid #e2e8f0;">
+  <button onclick="window.print()" style="
+    background: linear-gradient(135deg, #4f46e5, #7c3aed);
+    color: white;
+    border: none;
+    padding: 14px 36px;
+    font-size: 15px;
+    font-weight: 600;
+    border-radius: 10px;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    box-shadow: 0 4px 15px rgba(79,70,229,0.4);
+  ">🖨️ Save as PDF / Print</button>
+  <p style="margin-top: 10px; font-size: 13px; color: #6b7280; font-family: 'Inter', sans-serif;">
+    Click the button above → In print dialog, choose <strong>Save as PDF</strong> as the destination
+  </p>
+</div>
+
+<style>
+  @media print {
+    .tips-section { page-break-inside: avoid; }
+    [onclick] { display: none !important; }
+    div[style*="text-align:center"] { display: none !important; }
+  }
+</style>
+
+</body>
+</html>

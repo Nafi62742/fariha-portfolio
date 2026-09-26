@@ -24,8 +24,10 @@ module.exports = {
         'error':        '#ef4444',
       },
       fontFamily: {
+        display: ['"Host Grotesk"', 'system-ui', 'sans-serif'],
         sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-        mono: ['Fira Code', 'Cascadia Code', 'monospace'],
+        mono: ['"Azeret Mono"', 'monospace'],
+        code: ['"Fira Code"', 'monospace'],
       },
       backgroundImage: {
         'gradient-primary': 'linear-gradient(135deg, #6366f1, #06b6d4)',

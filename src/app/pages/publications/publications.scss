@@ -1,19 +1,34 @@
 .publications-section {
-  @apply py-24 relative;
+  @apply py-24 relative overflow-hidden;
   background: var(--bg-surface);
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 25%;
+    left: -120px;
+    width: 400px;
+    height: 400px;
+    border-radius: 50%;
+    background: var(--orb-color-1);
+    filter: blur(120px);
+    pointer-events: none;
+  }
 }
 
 .publications-container {
-  @apply w-full max-w-[1200px] mx-auto px-6 lg:px-8;
+  @apply w-full max-w-[1200px] mx-auto px-6 lg:px-8 relative z-10;
 }
 
 .publications-header {
-  @apply text-center mb-12;
+  @apply text-center mb-14;
 }
 
 .publications-title {
   @apply font-extrabold mt-4 mb-3;
-  font-size: clamp(1.875rem, 4vw, 2.25rem);
+  font-family: 'Host Grotesk', system-ui, sans-serif;
+  letter-spacing: -0.02em;
+  font-size: clamp(1.875rem, 4vw, 2.375rem);
   background: var(--gradient-primary);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -21,62 +36,125 @@
 }
 
 .publications-subtitle {
-  @apply text-text-secondary;
+  @apply text-text-secondary max-w-[540px] mx-auto;
 }
 
 .publications-grid {
-  @apply max-w-[900px] mx-auto grid gap-6;
+  @apply max-w-[960px] mx-auto flex flex-col gap-8;
 }
 
 .pub-card {
-  @apply bg-bg-card flex flex-col sm:grid sm:gap-6 sm:items-start;
-  padding: 1.5rem 2rem;
+  @apply rounded-2xl relative overflow-hidden;
+  padding: 1.75rem 2rem;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+
+  &:hover {
+    transform: translateY(-5px);
+    border-color: var(--glass-card-hover-border);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), 0 0 30px color-mix(in srgb, var(--pub-color, #6366f1) 22%, transparent);
+  }
+}
+
+.top-accent-line {
+  @apply absolute top-0 left-0 right-0 h-[2px] opacity-0 transition-opacity duration-300;
+
+  .pub-card:hover & {
+    @apply opacity-100;
+  }
+}
+
+.pub-card-layout {
+  @apply flex flex-col md:grid md:gap-6 md:items-start;
   grid-template-columns: 64px 1fr;
 }
 
 .pub-icon-container {
-  @apply flex items-center justify-center w-16 h-16 rounded-xl text-2xl flex-shrink-0 mb-4 sm:mb-0;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(0, 0, 0, 0.2);
+  @apply flex items-center justify-center w-16 h-16 rounded-2xl text-2xl flex-shrink-0 mb-4 md:mb-0 border transition-transform duration-300;
+  background: rgba(0, 0, 0, 0.3);
+
+  .pub-card:hover & {
+    transform: scale(1.1) rotate(-4deg);
+  }
 }
 
 .pub-content {
-  @apply flex flex-col gap-3;
+  @apply flex flex-col gap-3.5;
+}
+
+.pub-badge-row {
+  @apply flex items-center gap-2.5 flex-wrap;
+}
+
+.pub-type-badge {
+  @apply inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-xs font-semibold border font-mono;
+  font-family: 'Azeret Mono', monospace;
+  letter-spacing: 0.03em;
+}
+
+.pub-year-badge {
+  @apply inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium text-text-muted font-mono;
+  font-family: 'Fira Code', monospace;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.06);
 }
 
 .pub-title {
-  @apply text-lg font-bold text-text-primary leading-[1.4];
+  @apply text-lg sm:text-xl font-bold text-text-primary leading-[1.35];
+  font-family: 'Host Grotesk', system-ui, sans-serif;
+  letter-spacing: -0.01em;
 }
 
-.pub-abstract {
-  @apply text-sm text-text-secondary leading-[1.7];
+.pub-abstract-box {
+  @apply relative p-4 rounded-xl border-l-[3px] flex gap-3.5 items-start;
+  background: rgba(0, 0, 0, 0.2);
+
+  .quote-icon {
+    font-size: 0.85rem;
+    opacity: 0.7;
+    margin-top: 0.2rem;
+    flex-shrink: 0;
+  }
+}
+
+.pub-abstract-text {
+  @apply text-sm text-text-secondary leading-[1.75] italic m-0;
 }
 
 .pub-meta-box {
-  @apply flex flex-col gap-2 p-3 rounded-xl;
-  background: rgba(0, 0, 0, 0.15);
+  @apply flex flex-col sm:flex-row sm:items-center sm:flex-wrap gap-2.5 sm:gap-5 p-3 rounded-xl text-xs;
+  background: rgba(0, 0, 0, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.04);
 }
 
 .pub-meta-item {
-  @apply flex items-start gap-2 text-xs leading-[1.5];
+  @apply flex items-center gap-2 font-medium;
 
   &.meta-venue {
-    @apply text-text-secondary;
+    @apply text-text-primary;
+    font-weight: 600;
   }
 
-  &.meta-detail {
-    @apply text-text-muted;
+  &.meta-authors {
+    @apply text-text-muted font-mono;
+    font-family: 'Fira Code', monospace;
   }
+}
+
+.pub-keywords-container {
+  @apply flex flex-wrap gap-2 pt-1;
 }
 
 .pub-links-row {
-  @apply flex items-center gap-4 flex-wrap;
+  @apply flex items-center gap-5 flex-wrap pt-2;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
 }
 
 .pub-link-btn {
-  @apply inline-flex items-center gap-2 text-sm font-semibold transition-all duration-200;
+  @apply inline-flex items-center gap-2 text-xs font-semibold font-mono transition-all duration-200;
+  font-family: 'Azeret Mono', monospace;
 
   &:hover {
     @apply gap-3;
+    filter: brightness(1.25);
   }
 }

@@ -23,24 +23,36 @@
 
 .nav-logo-btn {
   @apply bg-transparent border-none font-mono text-lg font-bold cursor-pointer flex items-center gap-0.5 whitespace-nowrap;
-  transition: all 0.25s ease;
+  font-family: 'Host Grotesk', system-ui, sans-serif;
+  letter-spacing: -0.02em;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 
   &:hover {
-    @apply scale-[1.03];
+    @apply scale-[1.04];
+    filter: drop-shadow(0 0 12px rgba(99, 102, 241, 0.4));
   }
 }
 
 .nav-links-list {
-  @apply hidden lg:flex list-none items-center gap-1;
+  @apply hidden lg:flex list-none items-center gap-1.5 p-1 rounded-full;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.05);
 }
 
 .nav-link-btn {
-  @apply relative bg-transparent border-none px-3 py-2 text-sm font-medium cursor-pointer rounded-xl;
+  @apply relative bg-transparent border-none px-3.5 py-1.5 text-xs font-medium cursor-pointer rounded-full;
   color: var(--text-secondary);
-  transition: all 0.25s ease;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+
+  &:hover {
+    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.06);
+  }
 
   &.active {
-    color: var(--text-primary);
+    color: #ffffff;
+    background: var(--gradient-primary);
+    box-shadow: 0 2px 12px rgba(99, 102, 241, 0.35);
   }
 }
 
@@ -52,10 +64,13 @@
   @apply flex items-center justify-center w-9 h-9 rounded-full text-text-secondary text-sm cursor-pointer;
   background: var(--social-icon-bg);
   border: 1px solid var(--social-icon-border);
-  transition: all 0.25s ease;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 
   &:hover {
     @apply text-text-primary;
+    border-color: rgba(99, 102, 241, 0.4);
+    box-shadow: 0 0 16px rgba(99, 102, 241, 0.25);
+    transform: rotate(15deg) scale(1.05);
   }
 }
 
