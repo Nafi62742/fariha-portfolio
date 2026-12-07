@@ -1,0 +1,189 @@
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0 2rem;
+
+  app-section-header { flex: 1 1 420px; }
+}
+
+/* Tabs ----------------------------------------------------------- */
+.tabs {
+  display: inline-flex;
+  gap: 0.25rem;
+  padding: 0.3rem;
+  margin-bottom: clamp(2.5rem, 5vw, 3.5rem);
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border);
+  background: var(--surface);
+
+  @media (max-width: 639px) { display: flex; width: 100%; }
+}
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+
+  @media (max-width: 639px) {
+    flex: 1;
+    padding-inline: 0.5rem;
+    font-size: 0.8125rem;
+  }
+  padding: 0.55rem 1rem;
+  border-radius: var(--radius-full);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-2);
+  transition: all var(--dur-base) ease;
+
+  &:hover { color: var(--text); }
+
+  &.is-active {
+    background: var(--accent);
+    color: var(--accent-ink);
+
+    .tab-count { background: rgba(255, 255, 255, 0.22); color: inherit; }
+  }
+}
+
+.tab-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding-inline: 0.35rem;
+  border-radius: var(--radius-full);
+  background: var(--surface-2);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-3);
+
+  @media (max-width: 419px) { display: none; }
+}
+
+/* Shared --------------------------------------------------------- */
+.meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.client {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-2);
+
+  span { color: var(--text-3); margin-right: 0.35rem; }
+}
+
+/* Featured ------------------------------------------------------- */
+.featured {
+  display: grid;
+  gap: 2rem;
+  padding: clamp(1.5rem, 3.5vw, 2.5rem);
+  margin-bottom: 1.25rem;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 3px;
+    background: var(--gradient);
+  }
+
+  @media (min-width: 960px) {
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+  }
+}
+
+.featured-main {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.9rem;
+}
+
+.featured-title {
+  font-size: clamp(1.6rem, 3.4vw, 2.2rem);
+  letter-spacing: -0.03em;
+}
+
+.featured-summary {
+  font-size: 1.025rem;
+}
+
+.featured-points {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.25rem;
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+
+  li {
+    display: flex;
+    gap: 0.75rem;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--text-2);
+  }
+
+  i {
+    margin-top: 0.3rem;
+    font-size: 0.7rem;
+    color: var(--accent-2);
+  }
+}
+
+/* Grid ----------------------------------------------------------- */
+.grid {
+  display: grid;
+  gap: 1.25rem;
+
+  // Each tab holds four cards: 2 × 2 on tablets, one row of four on desktop.
+  @media (min-width: 640px) { grid-template-columns: repeat(2, 1fr); }
+  @media (min-width: 1120px) { grid-template-columns: repeat(4, 1fr); }
+}
+
+.project {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.5rem;
+}
+
+.project-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.project-title {
+  font-size: 1.2rem;
+}
+
+.project-summary {
+  font-size: 0.925rem;
+  line-height: 1.65;
+}
+
+.project-tags {
+  margin-top: auto;
+  padding-top: 0.5rem;
+}
+
+.project-link {
+  padding-top: 0.35rem;
+}

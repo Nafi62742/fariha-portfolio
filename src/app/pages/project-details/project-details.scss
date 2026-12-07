@@ -1,0 +1,8 @@
+@use '../detail-layout';
+
+.client {
+  font-size: 1rem;
+  color: var(--text-2);
+
+  strong { color: var(--accent-2); font-weight: 600; }
+}

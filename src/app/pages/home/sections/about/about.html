@@ -1,0 +1,25 @@
+<section class="section">
+  <div class="container">
+    <app-section-header index="01" [label]="t.t('about.label')" [title]="t.t('about.title')" />
+
+    <div class="layout">
+      <div class="bio">
+        @for (paragraph of profile.bio; track $index) {
+          <p class="reveal" [style.transition-delay.ms]="($index + 1) * 70">{{ paragraph }}</p>
+        }
+      </div>
+
+      <aside class="card competencies reveal delay-2">
+        <h3 class="competencies-title">
+          <span class="icon-tile icon-tile--teal"><i class="fa-solid fa-compass-drafting"></i></span>
+          {{ t.t('about.competencies') }}
+        </h3>
+        <ul class="competency-list">
+          @for (item of competencies; track item) {
+            <li><i class="fa-solid fa-check"></i>{{ item }}</li>
+          }
+        </ul>
+      </aside>
+    </div>
+  </div>
+</section>

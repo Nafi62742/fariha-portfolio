@@ -32,7 +32,7 @@ Use path aliases defined in `tsconfig.json`. Never use `../../`:
 + import { Project } from '@shared/models/portfolio.models';
 
 - import { PortfolioService } from '../../core/services/portfolio.service';
-+ import { PortfolioService } from '@services/portfolio.service';
++ import { PortfolioService } from '@core/services/portfolio.service';
 
 - import { EN } from '../../i18n/en';
 + import { EN } from '@i18n/en';
@@ -88,7 +88,7 @@ Imports must be grouped and alphabetized within each group:
 2. Angular forms (@angular/forms)
 3. Angular router (@angular/router)
 4. RxJS          (rxjs)
-5. Path aliases  (@i18n/*, @services/*, @shared/*, @utils/*)
+5. Path aliases  (@core/*, @data/*, @i18n/*, @layout/*, @pages/*, @shared/*)
 ```
 
 Example — correct order:
@@ -98,7 +98,7 @@ import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 
 import { EN } from '@i18n/en';
-import { PortfolioService } from '@services/portfolio.service';
+import { PortfolioService } from '@core/services/portfolio.service';
 import { Project } from '@shared/models/portfolio.models';
 ```
 

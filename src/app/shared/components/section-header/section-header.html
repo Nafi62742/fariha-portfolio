@@ -1,0 +1,11 @@
+<header class="section-header reveal">
+  <span class="eyebrow">
+    <span class="index">{{ index() }}</span>
+    <span class="rule" aria-hidden="true"></span>
+    {{ label() }}
+  </span>
+  <h2 class="title">{{ title() }}</h2>
+  @if (subtitle()) {
+    <p class="subtitle">{{ subtitle() }}</p>
+  }
+</header>

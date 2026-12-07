@@ -1,0 +1,23 @@
+<footer class="footer">
+  <div class="container inner">
+    <div class="identity">
+      <span class="name">{{ profile.name }}</span>
+      <span class="tagline">{{ t.t('footer.tagline') }}</span>
+    </div>
+
+    <div class="socials">
+      @for (s of socials; track s.label) {
+        <a class="icon-btn" [href]="s.url" target="_blank" rel="noopener" [attr.aria-label]="s.label">
+          <i [class]="s.icon"></i>
+        </a>
+      }
+    </div>
+  </div>
+
+  <div class="container bottom">
+    <span>© {{ year }} {{ profile.name }}. {{ t.t('footer.rights') }}</span>
+    <button type="button" class="top-btn" (click)="toTop()">
+      {{ t.t('footer.back_top') }} <i class="fa-solid fa-arrow-up"></i>
+    </button>
+  </div>
+</footer>

@@ -1,0 +1,32 @@
+:host {
+  display: block;
+  margin-bottom: clamp(2.5rem, 5vw, 3.5rem);
+}
+
+.section-header {
+  max-width: 680px;
+}
+
+.index {
+  color: var(--text-3);
+}
+
+.rule {
+  width: 28px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.6;
+}
+
+.title {
+  margin-top: 1rem;
+  font-size: clamp(2rem, 4.2vw, 2.85rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.subtitle {
+  margin-top: 0.9rem;
+  font-size: 1.05rem;
+  max-width: 560px;
+}

@@ -1,0 +1,67 @@
+@if (publication(); as p) {
+  <article class="detail">
+    <div class="glow" aria-hidden="true"></div>
+
+    <div class="container">
+      <a class="back" routerLink="/">
+        <i class="fa-solid fa-arrow-left"></i>{{ t.t('publications.back') }}
+      </a>
+
+      <header class="hero">
+        <div class="hero-head">
+          <span class="icon-tile icon-tile--teal"><i class="fa-solid" [class]="p.icon"></i></span>
+          <div class="meta-row">
+            <span class="chip chip--accent">{{ p.kind }}</span>
+            <span class="chip">{{ p.year }}</span>
+          </div>
+        </div>
+        <h1 class="title pub-title">{{ p.title }}</h1>
+        <p class="lede">{{ p.authors }} · {{ p.venue }}</p>
+
+        @if (p.link) {
+          <div class="actions">
+            <a class="btn btn--primary btn--sm" [href]="p.link" target="_blank" rel="noopener">
+              <i class="fa-solid fa-arrow-up-right-from-square"></i>{{ t.t('publications.open') }}
+            </a>
+          </div>
+        }
+      </header>
+
+      <div class="grid">
+        <div class="main">
+          <section class="card block">
+            <h2 class="block-title"><i class="fa-solid fa-quote-left"></i>{{ t.t('publications.abstract') }}</h2>
+            <p class="prose abstract">{{ p.abstract }}</p>
+          </section>
+
+          @if (p.overview) {
+            <section class="card block">
+              <h2 class="block-title"><i class="fa-solid fa-align-left"></i>{{ t.t('publications.overview') }}</h2>
+              <p class="prose">{{ p.overview }}</p>
+            </section>
+          }
+        </div>
+
+        <aside class="side">
+          <section class="card block">
+            <h2 class="block-title"><i class="fa-solid fa-circle-info"></i>{{ t.t('publications.details') }}</h2>
+            <dl class="facts">
+              <div><dt>{{ t.t('publications.venue') }}</dt><dd>{{ p.venue }}</dd></div>
+              <div><dt>{{ t.t('publications.year') }}</dt><dd>{{ p.year }}</dd></div>
+              <div><dt>{{ t.t('publications.authors') }}</dt><dd>{{ p.authors }}</dd></div>
+            </dl>
+          </section>
+
+          <section class="card block">
+            <h2 class="block-title"><i class="fa-solid fa-tags"></i>{{ t.t('publications.keywords') }}</h2>
+            <div class="chip-list">
+              @for (kw of p.keywords; track kw) {
+                <span class="chip">{{ kw }}</span>
+              }
+            </div>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </article>
+}

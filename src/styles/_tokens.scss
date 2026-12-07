@@ -1,0 +1,103 @@
+/* ── Design tokens ─────────────────────────────────────────────────
+   Two themes share one vocabulary. Components only ever read these
+   variables, never raw colours, so both themes stay in sync.
+   ────────────────────────────────────────────────────────────────── */
+
+:root {
+  /* Typography */
+  --font-display: 'Host Grotesk', system-ui, -apple-system, sans-serif;
+  --font-sans:    'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono:    'Azeret Mono', ui-monospace, monospace;
+
+  /* Layout */
+  --container:    1160px;
+  --nav-height:   72px;
+  --section-py:   clamp(4.5rem, 9vw, 7rem);
+
+  /* Radius */
+  --radius-sm:    8px;
+  --radius-md:    12px;
+  --radius-lg:    18px;
+  --radius-xl:    28px;
+  --radius-full:  9999px;
+
+  /* Motion */
+  --ease-out:     cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast:     160ms;
+  --dur-base:     260ms;
+}
+
+/* Dark — default */
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg:            #0b1020;
+  --bg-alt:        #0e1427;
+  --surface:       #121a2e;
+  --surface-2:     #172038;
+  --border:        rgba(148, 163, 184, 0.12);
+  --border-strong: rgba(148, 163, 184, 0.24);
+
+  --text:          #e8ecf5;
+  --text-2:        #a6b0c4;
+  --text-3:        #737e95;
+
+  --accent:        #7c9cff;
+  --accent-strong: #5f82fb;
+  --accent-ink:    #0b1020;
+  --accent-soft:   rgba(124, 156, 255, 0.12);
+  --accent-2:      #3fd5c4;
+  --accent-2-soft: rgba(63, 213, 196, 0.12);
+  --gradient:      linear-gradient(120deg, #7c9cff 0%, #3fd5c4 100%);
+
+  --success:       #34d399;
+  --success-soft:  rgba(52, 211, 153, 0.12);
+  --danger:        #f87171;
+
+  --nav-bg:        rgba(11, 16, 32, 0.74);
+  --grid-line:     rgba(148, 163, 184, 0.07);
+  --glow-1:        rgba(124, 156, 255, 0.20);
+  --glow-2:        rgba(63, 213, 196, 0.14);
+
+  --shadow-sm:     0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md:     0 10px 30px -12px rgba(0, 0, 0, 0.55);
+  --shadow-lg:     0 30px 60px -20px rgba(0, 0, 0, 0.6);
+}
+
+/* Light */
+[data-theme='light'] {
+  color-scheme: light;
+
+  --bg:            #f7f7f3;
+  --bg-alt:        #efefe9;
+  --surface:       #ffffff;
+  --surface-2:     #f4f4f0;
+  --border:        rgba(15, 27, 45, 0.09);
+  --border-strong: rgba(15, 27, 45, 0.18);
+
+  --text:          #0f1b2d;
+  --text-2:        #46526a;
+  --text-3:        #6d778a;
+
+  --accent:        #2f55d4;
+  --accent-strong: #2445b8;
+  --accent-ink:    #ffffff;
+  --accent-soft:   rgba(47, 85, 212, 0.08);
+  --accent-2:      #0e8a7e;
+  --accent-2-soft: rgba(14, 138, 126, 0.09);
+  --gradient:      linear-gradient(120deg, #2f55d4 0%, #0e8a7e 100%);
+
+  --success:       #059669;
+  --success-soft:  rgba(5, 150, 105, 0.1);
+  --danger:        #dc2626;
+
+  --nav-bg:        rgba(247, 247, 243, 0.8);
+  --grid-line:     rgba(15, 27, 45, 0.05);
+  --glow-1:        rgba(47, 85, 212, 0.10);
+  --glow-2:        rgba(14, 138, 126, 0.08);
+
+  --shadow-sm:     0 1px 2px rgba(15, 27, 45, 0.06);
+  --shadow-md:     0 12px 30px -14px rgba(15, 27, 45, 0.18);
+  --shadow-lg:     0 30px 60px -24px rgba(15, 27, 45, 0.22);
+}

@@ -7,7 +7,7 @@ description: How to create a new service in the portfolio project
 Services live at `src/app/core/services/<name>.service.ts`.
 
 Existing services:
-- `portfolio.service.ts` — all static portfolio data (projects, publications, skills, etc.)
+- `portfolio.service.ts` — read-only access to the profile content in `src/app/data/profile.data.ts`
 - `scroll.service.ts` — smooth scrolling between sections
 - `theme.service.ts` — light/dark theme management
 - `translate.service.ts` — i18n / language switching
@@ -15,11 +15,11 @@ Existing services:
 ## Steps
 
 // turbo
-1. **Generate the service** using the Angular CLI:
+1. **Generate the service**:
 ```bash
-npx ng generate service core/services/<name>
+npm run g:service -- <name>
 ```
-Example: `npx ng generate service core/services/analytics`
+Example: `npm run g:service -- analytics`
 
 2. **Implement the service** at `src/app/core/services/<name>.service.ts`:
 
@@ -67,7 +67,7 @@ export const EN = {
 ```
 
 4. **Wire up in the component**:
-   - Inject via constructor: `private readonly myService: MyService`
+   - Inject with `inject()`: `private readonly myService = inject(MyService);`
    - Call in `ngOnInit()` or on user interaction
 
 // turbo

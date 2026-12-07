@@ -1,0 +1,26 @@
+<section class="section section--alt">
+  <div class="container">
+    <app-section-header
+      index="04"
+      [label]="t.t('skills.label')"
+      [title]="t.t('skills.title')"
+      [subtitle]="t.t('skills.subtitle')" />
+
+    <div class="grid">
+      @for (group of groups; track group.title; let i = $index) {
+        <article class="card group reveal" [style.transition-delay.ms]="(i % 3) * 80">
+          <header class="group-head">
+            <span class="icon-tile" [class.icon-tile--teal]="i % 2 === 1"><i class="fa-solid" [class]="group.icon"></i></span>
+            <h3 class="group-title">{{ group.title }}</h3>
+            <span class="group-count">{{ group.skills.length }}</span>
+          </header>
+          <div class="chip-list">
+            @for (skill of group.skills; track skill) {
+              <span class="chip">{{ skill }}</span>
+            }
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>

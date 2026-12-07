@@ -4,9 +4,10 @@
   "scripts": {
     "ng": "ng",
     "start": "ng lint && ng serve --host 0.0.0.0 --disable-host-check",
-    "g:page": "node ./scripts/generate-page.js",
-    "g:shared-component": "node ./scripts/generate-shared-component.js",
-    "g:service": "node ./scripts/generate-service.js",
+    "g:section": "node ./scripts/generate.js section",
+    "g:page": "node ./scripts/generate.js page",
+    "g:shared": "node ./scripts/generate.js shared",
+    "g:service": "node ./scripts/generate.js service",
     "test": "ng test",
     "dev": "ng serve --open",
     "build": "ng build",
