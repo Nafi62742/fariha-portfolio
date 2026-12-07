@@ -1,0 +1,133 @@
+% Fariha Hassan — Resume tailored for Business Analyst @ Nagorik
+% Compile with XeLaTeX or LuaLaTeX (needs fontspec), e.g. on Overleaf: Menu -> Compiler -> XeLaTeX
+\documentclass[a4paper,8pt]{article}
+
+\usepackage{parskip}
+\usepackage{fontspec}
+\RequirePackage{color}
+\usepackage[usenames,dvipsnames]{xcolor}
+\usepackage[scale=0.9, top=.4in, bottom=.4in]{geometry}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[unicode, draft=false]{hyperref}
+\usepackage{fontawesome5}
+\usepackage[normalem]{ulem}
+
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+
+\titleformat{\section}{\Large\scshape\raggedright}{}{0em}{}[\titlerule]
+\titlespacing{\section}{1pt}{4pt}{3pt}
+
+\hypersetup{colorlinks=true, urlcolor=[HTML]{371e77}}
+\color[HTML]{110223}
+\setmainfont{Arial}
+
+\setlist[itemize]{nosep, leftmargin=1.5em, itemsep=2pt, label=\textbullet}
+
+\begin{document}
+\pagestyle{empty}
+
+% ---------------- HEADER ----------------
+\begin{tabularx}{\linewidth}{@{} C @{}}
+\color[HTML]{1C033C} \Huge{Fariha Hassan} \\[4pt]
+\color[HTML]{371e77} \large{Business Analyst} \\[4pt]
+\textcolor[HTML]{371e77}{\faEnvelope\ farihahassan41@gmail.com \;$|$\; \faMobile\ +8801715891422 \;$|$\; \faMapMarker*\ Dhaka, Bangladesh} \\[2pt]
+\textcolor[HTML]{371e77}{%
+\href{https://linkedin.com/in/fariha-hassan-b0382626a/}{\faLinkedin\ linkedin.com/in/fariha-hassan-b0382626a} \;$|$\;
+\href{https://github.com/Farihahasann}{\faGithub\ github.com/Farihahasann} \;$|$\;
+\href{https://fariha-hasan.vercel.app}{\faGlobe\ fariha-hasan.vercel.app}}
+\end{tabularx}
+
+% ---------------- SUMMARY ----------------
+\section{Summary}
+\color[HTML]{1C033C}
+CSE graduate with 2+ years of experience in an enterprise post-sales team, acting as the bridge between client
+stakeholders, engineers, and international implementation partners. Experienced in running requirement workshops,
+clarifying scope, identifying gaps, and turning discussions into structured documentation (MoMs, action trackers,
+process flows, readiness reports). Grounded in Agile/Scrum, SDLC, user stories and acceptance criteria, with hands-on
+SQL and system integration experience that helps translate business needs into requirements developers and QA can act on.
+
+% ---------------- EXPERIENCE ----------------
+\section{Work Experience}
+\begin{tabularx}{\linewidth}{@{}X r@{}}
+\color[HTML]{371e77}\textbf{\textit{Junior Engineer, Post-Sales}} & \color[HTML]{371e77} Aug 2024 -- Present \\
+\textbf{Express Systems Limited, Dhaka, Bangladesh} & \\
+\end{tabularx}
+\begin{itemize}
+\item Primary liaison between enterprise client leads and an international implementation partner, managing requirement alignment, scope clarification, environment readiness, reporting, and on-time deployment.
+\item Facilitated stakeholder workshops to understand business objectives and use cases, and documented agreed scope, decisions, and open items.
+\item Produced structured documentation --- Minutes of Meetings, action trackers, process flows, status updates, and system readiness reports --- keeping all parties aligned.
+\item Tracked tasks, dependencies, and SLAs in Jira; surfaced blockers early and coordinated resolution across cross-functional teams.
+\item Used SQL (joins, aggregations, data extraction) on Oracle and MySQL to validate data, investigate issues, and support migration and health-check activities.
+\item Delivered installation, configuration, migration, and monitoring of Oracle Database (11g/12c/19c), Data Guard, RAC, and OEM for banking and public-sector clients.
+\end{itemize}
+
+% ---------------- PROJECTS ----------------
+\section{Work Projects}
+\textbf{Kafka Implementation --- Client: Grameenphone}
+\begin{itemize}
+\item Ran requirement workshops with client and implementation partner to align on scope, use cases, and objectives; identified gaps and dependencies before implementation.
+\item Owned the project documentation set: MoMs, action plans, timelines, and readiness reports, giving stakeholders a single source of truth.
+\item Validated environments, access, server requirements, and connectivity with the partner team; drove blockers to closure to keep delivery on schedule.
+\end{itemize}
+
+\vspace{2pt}
+\textbf{Banking \& Public-Sector Database Projects}
+\begin{itemize}
+\item \textbf{Jamuna Bank:} Oracle Data Guard configuration for high availability, disaster recovery, and failover readiness.
+\item \textbf{IFIC Bank PLC:} OEM setup for centralized monitoring, performance management, and alert handling.
+\item \textbf{Rupali Bank:} Executed database switchover in a Data Guard environment.
+\item \textbf{Supreme Court:} Performed a database health check and reported findings.
+\end{itemize}
+
+% ---------------- PERSONAL PROJECTS ----------------
+\section{Personal Projects}
+\begin{itemize}
+\item \textbf{Pet Auction App:} Defined the real-time bidding flow and designed the database architecture; synchronized live auction data using AWS and NoSQL; built Angular web and Flutter mobile clients.
+\item \textbf{NomNom:} Food delivery website using JavaScript, CSS, Bootstrap, and PHP.
+\item \textbf{TripEasy:} Android travel application built in Kotlin.
+\end{itemize}
+
+% ---------------- SKILLS ----------------
+\section{Skills}
+\begin{itemize}
+\item \textbf{Business Analysis:} Requirement Elicitation \& Analysis, Scope Definition \& Gap Analysis, Workflow / Process Design, Structured Documentation (MoM, Action Trackers, Process Flows), Stakeholder Communication \& Coordination, Issue Resolution, Task \& SLA Tracking.
+\item \textbf{Product \& Delivery:} Agile \& Scrum, User Stories \& Acceptance Criteria, SDLC \& STLC.
+\item \textbf{Data \& Integration:} SQL (Oracle, MySQL), Power BI, Confluent Kafka, Cloud Basics (AWS, IaaS/PaaS/SaaS).
+\item \textbf{Tools:} Jira, Power BI, Git/GitHub, Google Workspace, MS Office Suite.
+\item \textbf{AI \& Automation:} n8n, Zapier, LangChain, RAG, Prompt Engineering.
+\end{itemize}
+
+% ---------------- CERTIFICATIONS ----------------
+\section{Certifications}
+\begin{itemize}
+\item Agile and Scrum Fundamentals with JIRA
+\item AI Agent Mastery: Build, Automate and Scale
+\item Oracle 19c: Database Administration
+\end{itemize}
+
+% ---------------- EDUCATION ----------------
+\section{Education}
+\begin{tabularx}{\linewidth}{@{}X r@{}}
+\color[HTML]{1C033C}\textbf{Ahsanullah University of Science and Technology, Dhaka} & \color[HTML]{371e77} 2019 -- 2024 \\
+\color[HTML]{371e77} B.Sc. in Computer Science and Engineering & \color[HTML]{4B28A4}\textit{\textbf{CGPA: 3.26/4.00}} \\
+\multicolumn{2}{@{}X@{}}{\color[HTML]{1C033C} Relevant Coursework: Software Engineering, Database Systems, Design Patterns, API Development, Object Oriented Programming, Data Structures and Algorithms}
+\end{tabularx}
+
+% ---------------- PUBLICATIONS ----------------
+\section{Thesis \& Publications}
+\begin{itemize}
+\item \textbf{Enhancing Construction Site Safety: A Deep Learning Approach for Detection and Monitoring of Safety Equipment} --- \textit{ICCIT}, 2025.
+\item \textbf{Integration of Machine Learning Algorithms for Precision Crop Recommendations} --- 2024.
+\end{itemize}
+
+% ---------------- LEADERSHIP ----------------
+\section{Leadership and Involvement}
+\begin{itemize}
+\item \textbf{Program Organizer, AUST CSE Society (Jan 2022 -- Jul 2022):} Organized departmental programs, workshops, and technical events.
+\item \textbf{General Member, AUST Innovation and Design Club (Jan 2019 -- May 2022):} Contributed to innovation challenges and design projects.
+\item \textbf{Digital Equity Fellowship 2024:} Workshop participant, Save the Children International Bangladesh.
+\end{itemize}
+
+\end{document}
