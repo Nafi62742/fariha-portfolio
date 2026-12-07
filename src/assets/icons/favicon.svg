@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none">
+  <defs>
+    <linearGradient id="sigBg" x1="10" y1="8" x2="118" y2="122" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#162040"/>
+      <stop offset="52%" stop-color="#0b1020"/>
+      <stop offset="100%" stop-color="#0a1724"/>
+    </linearGradient>
+    <linearGradient id="sigRim" x1="8" y1="8" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8ca9ff" stop-opacity="0.6"/>
+      <stop offset="48%" stop-color="#7c9cff" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#3fd5c4" stop-opacity="0.6"/>
+    </linearGradient>
+    <linearGradient id="sigAccent" x1="26" y1="30" x2="100" y2="96" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#9cb7ff"/>
+      <stop offset="48%" stop-color="#7c9cff"/>
+      <stop offset="100%" stop-color="#3fd5c4"/>
+    </linearGradient>
+    <radialGradient id="sigGlowA" cx="0.2" cy="0.18" r="0.68">
+      <stop offset="0%" stop-color="#7c9cff" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#7c9cff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="sigGlowB" cx="0.82" cy="0.82" r="0.62">
+      <stop offset="0%" stop-color="#3fd5c4" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#3fd5c4" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect x="4" y="4" width="120" height="120" rx="30" fill="url(#sigBg)"/>
+  <rect x="4" y="4" width="120" height="120" rx="30" fill="url(#sigGlowA)"/>
+  <rect x="4" y="4" width="120" height="120" rx="30" fill="url(#sigGlowB)"/>
+  <rect x="5" y="5" width="118" height="118" rx="29" stroke="url(#sigRim)" stroke-width="2"/>
+
+  <path d="M34 6.5H94C109 6.5 121.5 19 121.5 34V35C121.5 21 109 9.5 94 9.5H34C19 9.5 6.5 21 6.5 35V34C6.5 19 19 6.5 34 6.5Z" fill="#ffffff" fill-opacity="0.07"/>
+
+  <path d="M32 92V43C32 37.5 36.5 33 42 33H56" stroke="url(#sigAccent)" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M32 63H94" stroke="url(#sigAccent)" stroke-width="9.5" stroke-linecap="round"/>
+  <path d="M64 52V92" stroke="#edf2ff" stroke-width="9.5" stroke-linecap="round"/>
+  <path d="M94 33V92" stroke="url(#sigAccent)" stroke-width="9.5" stroke-linecap="round"/>
+  <path d="M64 25.5C64.6 31 66 32.4 71.5 33C66 33.6 64.6 35 64 40.5C63.4 35 62 33.6 56.5 33C62 32.4 63.4 31 64 25.5Z" fill="#3fd5c4"/>
+</svg>
