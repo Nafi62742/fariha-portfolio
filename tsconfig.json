@@ -5,16 +5,13 @@
     "strict": true,
     "baseUrl": "./",
     "paths": {
-      "@env/*": ["src/environments/*"],
-      "@interceptors/*": ["src/app/interceptors/*"],
-      "@models/*": ["src/app/models/*"],
-      "@pages/*": ["src/app/pages/*"],
-      "@routing/*": ["src/app/routing/*"],
-      "@services/*": ["src/app/services/*"],
-      "@shared-components/*": ["src/app/shared-components/*"],
-      "@utils/*": ["src/app/utils/*"],
-      "@i18n/*":      ["src/app/i18n/*"],
-      "@app/*":       ["src/app/*"]
+      "@app/*":    ["src/app/*"],
+      "@core/*":   ["src/app/core/*"],
+      "@data/*":   ["src/app/data/*"],
+      "@i18n/*":   ["src/app/i18n/*"],
+      "@layout/*": ["src/app/layout/*"],
+      "@pages/*":  ["src/app/pages/*"],
+      "@shared/*": ["src/app/shared/*"]
     },
     "noImplicitOverride": true,
     "noPropertyAccessFromIndexSignature": true,

@@ -1,143 +1,90 @@
 ---
-description: How to create a new page or section component in the portfolio
+description: How to create a new home-page section or routed page in the portfolio
 ---
 
-# Create a New Page / Section Component
+# Create a New Section or Page
 
-Components (feature sections and detail pages) live at `src/app/features/<component-name>/`.
-
-Existing features:
-- `main-portfolio/` — the main single-page shell (hosts all sections)
-- `hero/`, `about/`, `skills/`, `experience/`, `projects/`, `publications/`, `education/`, `contact/`, `footer/`, `navbar/`
-- `project-details/`, `publication-details/` — standalone detail pages (routed)
+Where things live:
+- **Home-page sections** → `src/app/pages/home/sections/<name>/`
+  (existing: `hero`, `about`, `experience`, `projects`, `skills`, `publications`, `education`, `contact`)
+- **Routed pages** → `src/app/pages/<name>/` (existing: `project-details`, `publication-details`)
+- **Reusable UI** → `src/app/shared/components/<name>/` (existing: `section-header`)
+- **Navbar / footer** → `src/app/layout/`
 
 ## Steps
 
 // turbo
-1. **Generate the component** using the Angular CLI:
+1. **Scaffold the files**:
 ```bash
-npx ng generate component features/<component-name> --standalone
+npm run g:section -- <name>   # home-page section
+npm run g:page    -- <name>   # routed page
+npm run g:shared  -- <name>   # shared component
 ```
-Example: `npx ng generate component features/testimonials --standalone`
 
-2. **Open the generated `.ts` file** and set it up with proper structure:
+2. **Add content** (if the section shows profile data):
+   - Add the interface to `src/app/shared/models/portfolio.models.ts`.
+   - Add the data to `src/app/data/profile.data.ts`.
+   - Expose it with a getter in `src/app/core/services/portfolio.service.ts`.
+
+3. **Add UI labels** to `src/app/i18n/en.ts` (schema + `EN` object). Never hardcode labels in templates.
+
+4. **Write the component** — use `inject()`, typed fields and JSDoc:
 
 ```typescript
-import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, inject } from '@angular/core';
 
-import { EN } from '@i18n/en';
-import { PortfolioService } from '@services/portfolio.service';
-import { MyModel } from '@shared/models/portfolio.models';
+import { PortfolioService } from '@core/services/portfolio.service';
+import { TranslateService } from '@core/services/translate.service';
+import { SectionHeaderComponent } from '@shared/components/section-header/section-header';
+import { Testimonial } from '@shared/models/portfolio.models';
 
 /**
- * Testimonials section component.
- * Displays client or peer testimonials from the portfolio service.
+ * Testimonials section.
  */
 @Component({
   selector: 'app-testimonials',
   standalone: true,
-  imports: [CommonModule],
-  templateUrl: './testimonials.component.html',
-  styleUrl: './testimonials.component.scss'
+  imports: [SectionHeaderComponent],
+  templateUrl: './testimonials.html',
+  styleUrl: './testimonials.scss'
 })
-export class TestimonialsComponent implements OnInit {
-  /** i18n labels for this section. */
-  public readonly labels: typeof EN.testimonials = EN.testimonials;
+export class TestimonialsComponent {
+  public readonly t = inject(TranslateService);
 
-  /** All testimonial items loaded from the portfolio service. */
-  public items: Array<MyModel> = [];
-
-  /**
-   * @param portfolioService - Portfolio data service
-   * @param cd - Change detector for manual change detection
-   */
-  constructor(
-    private readonly portfolioService: PortfolioService,
-    private readonly cd: ChangeDetectorRef
-  ) {}
-
-  /**
-   * Angular lifecycle hook — loads initial data.
-   *
-   * @returns void
-   */
-  public ngOnInit(): void {
-    this.items = this.portfolioService.getTestimonials();
-    this.cd.detectChanges();
-  }
+  /** Testimonials in display order. */
+  public readonly items: Array<Testimonial> = inject(PortfolioService).getTestimonials();
 }
 ```
 
-3. **Add i18n labels** in `src/app/i18n/en.ts` for the new section:
-
-```typescript
-testimonials: {
-  section_label: 'Testimonials',
-  title:         'What People Say',
-  subtitle:      'Feedback from colleagues and clients.'
-}
-```
-
-> Labels must always reference `EN.<section>` — never hardcode strings in components or templates.
-
-4. **Register the route** (only for full detail pages, not section components) in `src/app/app.routes.ts`:
-
-```typescript
-{ path: 'testimonial/:id', component: TestimonialDetailComponent }
-```
-
-5. **Embed the section** in `main-portfolio.component.html` if it's a section (not a detail page):
+5. **Template** — reuse the global building blocks (`section`, `section--alt`, `container`, `card`,
+   `chip`, `btn btn--primary`, `icon-tile`, `reveal`) from `src/styles/_components.scss`:
 
 ```html
-<app-testimonials></app-testimonials>
-```
+<section class="section">
+  <div class="container">
+    <app-section-header index="08" [label]="t.t('testimonials.label')" [title]="t.t('testimonials.title')" />
 
-And import it in `main-portfolio.component.ts`.
-
-6. **Set up the HTML template** — no inline styles, use semantic class names:
-
-```html
-<section class="ts-section" id="testimonials">
-  <div class="ts-header">
-    <span class="ts-label">{{ labels.section_label }}</span>
-    <h2 class="ts-title">{{ labels.title }}</h2>
-    <p class="ts-subtitle">{{ labels.subtitle }}</p>
+    @for (item of items; track item.name) {
+      <article class="card reveal">…</article>
+    } @empty {
+      <p>{{ t.t('testimonials.empty') }}</p>
+    }
   </div>
-
-  @if (items.length === 0) {
-    <p class="ts-empty">No items to display.</p>
-  }
-
-  @for (item of items; track item.name) {
-    <div class="ts-card">
-      <!-- card content -->
-    </div>
-  }
 </section>
 ```
 
-7. **Define all styles in the `.scss` file** — no inline Tailwind in templates:
+6. **Register it**
+   - Section: add `<app-testimonials id="testimonials" />` to `pages/home/home.html`, import it in
+     `pages/home/home.ts`, add `'testimonials'` to `SECTION_IDS` in `core/constants/app-routes.ts`,
+     and (optionally) a link in `layout/navbar/navbar.ts`. Alternate `section--alt` backgrounds.
+   - Page: add a lazy route in `src/app/app.routes.ts`:
+     `{ path: 'testimonial/:id', loadComponent: () => import('@pages/…').then((m) => m.…) }`
 
-```scss
-.ts-section {
-  padding: 5rem 2rem;
-}
-
-.ts-title {
-  font-size: 2rem;
-  font-weight: 700;
-}
-
-.ts-empty {
-  text-align: center;
-  color: var(--text-muted);
-  padding: 3rem 0;
-}
-```
+7. **Styles** go in the component `.scss` and only use CSS variables from `src/styles/_tokens.scss`
+   (`--text`, `--surface`, `--accent`, …) so both themes work. No inline `style="…"`.
 
 // turbo
-8. **Run lint** to verify:
+8. **Run lint**:
 ```bash
 npm run lint
 ```

@@ -1,0 +1,90 @@
+@if (project(); as p) {
+  <article class="detail">
+    <div class="glow" aria-hidden="true"></div>
+
+    <div class="container">
+      <a class="back" routerLink="/">
+        <i class="fa-solid fa-arrow-left"></i>{{ t.t('projects.back') }}
+      </a>
+
+      <header class="hero">
+        <div class="hero-head">
+          <span class="icon-tile"><i class="fa-solid" [class]="p.icon"></i></span>
+          <div class="meta-row">
+            <span class="chip" [class.chip--teal]="p.category === 'professional'" [class.chip--accent]="p.category === 'personal'">
+              {{ t.t('projects.' + p.category) }}
+            </span>
+            <span class="chip">{{ p.type }}</span>
+          </div>
+        </div>
+        <h1 class="title">{{ p.name }}</h1>
+        @if (p.client) {
+          <p class="client">{{ t.t('projects.client') }} · <strong>{{ p.client }}</strong></p>
+        }
+        <p class="lede">{{ p.summary }}</p>
+
+        @if (p.links?.length) {
+          <div class="actions">
+            @for (link of p.links; track link.url; let first = $first) {
+              <a class="btn btn--sm" [class.btn--primary]="first" [class.btn--ghost]="!first"
+                [href]="link.url" target="_blank" rel="noopener">
+                <i [class]="link.icon"></i>{{ link.label }}
+              </a>
+            }
+          </div>
+        }
+      </header>
+
+      <div class="grid">
+        <div class="main">
+          <section class="card block">
+            <h2 class="block-title"><i class="fa-solid fa-align-left"></i>{{ t.t('projects.overview') }}</h2>
+            <p class="prose">{{ p.overview }}</p>
+          </section>
+
+          <section class="card block">
+            <h2 class="block-title"><i class="fa-solid fa-list-check"></i>{{ t.t('projects.contributions') }}</h2>
+            <ul class="checklist">
+              @for (item of p.contributions; track $index) {
+                <li><i class="fa-solid fa-check"></i><span>{{ item }}</span></li>
+              }
+            </ul>
+          </section>
+        </div>
+
+        <aside class="side">
+          <section class="card block">
+            <h2 class="block-title"><i class="fa-solid fa-circle-info"></i>{{ t.t('projects.details') }}</h2>
+            <dl class="facts">
+              @if (p.client) {
+                <div><dt>{{ t.t('projects.client') }}</dt><dd>{{ p.client }}</dd></div>
+              }
+              <div><dt>{{ t.t('projects.category') }}</dt><dd>{{ t.t('projects.' + p.category) }}</dd></div>
+              <div><dt>{{ t.t('projects.type') }}</dt><dd>{{ p.type }}</dd></div>
+            </dl>
+          </section>
+
+          <section class="card block">
+            <h2 class="block-title"><i class="fa-solid fa-layer-group"></i>{{ t.t('projects.focus') }}</h2>
+            <div class="chip-list">
+              @for (tech of p.tech; track tech) {
+                <span class="chip">{{ tech }}</span>
+              }
+            </div>
+          </section>
+
+          @if (p.links?.length) {
+            <section class="card block">
+              <h2 class="block-title"><i class="fa-solid fa-link"></i>{{ t.t('projects.links') }}</h2>
+              <div class="side-links">
+                @for (link of p.links; track link.url) {
+                  <a [href]="link.url" target="_blank" rel="noopener"><i [class]="link.icon"></i>{{ link.label }}</a>
+                }
+              </div>
+            </section>
+          }
+        </aside>
+      </div>
+    </div>
+  </article>
+}

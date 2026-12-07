@@ -1,24 +1,41 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8" />
   <base href="/" />
-  <title>Fariha Hassan | Junior Engineer & Oracle Database Specialist</title>
-  <meta name="description" content="Portfolio of Fariha Hassan — Junior Engineer and Oracle Database Specialist based in Dhaka, Bangladesh. Specializing in database operations, high availability, and project coordination." />
-  <meta name="keywords" content="Fariha Hassan, Oracle Database, Junior Engineer, SQL, Linux, Portfolio, Bangladesh" />
+  <title>Fariha Hassan | Technical &amp; Project Coordination · Enterprise Implementations</title>
+  <meta name="description" content="Fariha Hassan — technical and project coordination professional in Dhaka, Bangladesh. 2+ years supporting enterprise software implementations: requirement alignment, scope and dependency tracking, UAT coordination, and Oracle database operations." />
+  <meta name="keywords" content="Fariha Hassan, Project Coordination, Technical Coordinator, Implementation, UAT, Stakeholder Management, Oracle Database, Kafka, SQL, Bangladesh" />
   <meta name="author" content="Fariha Hassan" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta property="og:title" content="Fariha Hassan | Junior Engineer & Oracle Database Specialist" />
-  <meta property="og:description" content="Portfolio of Fariha Hassan — Junior Engineer and Oracle Database Specialist." />
+  <meta name="theme-color" content="#0b1020" />
+
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://fariha-hasan.vercel.app/" />
+  <meta property="og:title" content="Fariha Hassan | Technical &amp; Project Coordination" />
+  <meta property="og:description" content="Enterprise implementation coordination, stakeholder alignment, UAT and Oracle database operations." />
+  <meta property="og:image" content="https://fariha-hasan.vercel.app/assets/images/fariha.jpg" />
+
   <link rel="icon" type="image/x-icon" href="favicon.ico" />
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32x32.png" />
-  <link rel="icon" type="image/png" sizes="16x16" href="assets/images/favicon-16x16.png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="assets/images/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/icons/favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Azeret+Mono:ital,wght@0,300..900;1,300..900&family=Fira+Code:wght@400;500;600;700&family=Host+Grotesk:ital,wght@0,300..800;1,300..800&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Azeret+Mono:wght@400;500;600&family=Host+Grotesk:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
+
+  <!-- Apply the saved / OS theme before first paint to avoid a flash. -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('portfolio-theme');
+        var theme = saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) { /* storage unavailable: keep default */ }
+    })();
+  </script>
 </head>
 <body>
   <app-root></app-root>

@@ -10,176 +10,173 @@
 
 ---
 
-## Quick Start
+## Quick start
 
 ```bash
 npm install
-npm start          # → http://localhost:4200
-npm run build      # production build → dist/portfolio/
+npm run dev        # → http://localhost:4200
+npm run lint       # must pass with zero warnings
+npm run build      # production build → dist/portfolio/browser (deployed by Vercel from the `live` branch)
 ```
-
-> **Assets:** CV document is located in `src/assets/docs/Fariha_Hassan_CV.pdf` (referenced for download in navbar and mobile menu).
 
 ---
 
-## Tech Stack
+## Tech stack
 
-| Layer        | Choice                                         |
-|--------------|------------------------------------------------|
-| Framework    | Angular 17 (standalone components, no NgModule)|
-| Styling      | SCSS with custom design system                 |
-| State        | Angular Signals (`signal()`)                   |
-| Animations   | Pure CSS keyframes + IntersectionObserver      |
-| i18n         | Custom `TranslateService` (TypeScript constants)|
-| Builder      | `@angular-devkit/build-angular:application`    |
-| Icons        | FontAwesome 6 (CDN in `index.html`)            |
-| Fonts        | Inter + Fira Code (Google Fonts CDN)           |
+| Layer      | Choice                                                    |
+|------------|-----------------------------------------------------------|
+| Framework  | Angular 17, standalone components, signals                |
+| Styling    | SCSS + CSS custom properties (design tokens); Tailwind for occasional utilities |
+| Content    | Typed constants in `src/app/data/profile.data.ts`         |
+| i18n       | `TranslateService` over `src/app/i18n/en.ts` (UI labels)  |
+| Motion     | CSS transitions + one shared `IntersectionObserver`       |
+| Icons      | Font Awesome 6 (CDN)                                      |
+| Fonts      | Host Grotesk (display), Inter (body), Azeret Mono (labels) |
+| Contact    | Web3Forms (key in `src/assets/config/credentials.json`)   |
 
 ---
 
-## Project Structure
+## Repository layout
 
 ```
-i:\Work\my portfolio\fariha-portfolio\
-├── angular.json                  ← build config (application builder, src/assets)
-├── tsconfig.json / tsconfig.app.json
-├── package.json
+.
 ├── SYSTEM_ARCHITECTURE.md        ← this file
-│
+├── README.md
+├── docs/
+│   ├── profile/                  ← source profile material (detailed profile, LaTeX résumé)
+│   ├── interview/                ← interview prep notes
+│   └── archive/                  ← legacy docs from the original template (not maintained)
+├── scripts/generate.js           ← scaffolding: npm run g:section | g:page | g:shared | g:service
+├── .agents/workflows/            ← step-by-step recipes for common tasks
 └── src/
-    ├── index.html                ← SEO meta, FontAwesome CDN, Google Fonts
-    ├── main.ts                   ← bootstrapApplication(AppComponent, appConfig)
-    ├── styles.scss               ← global reset, base typography, scrollbar
-    │
+    ├── index.html                ← SEO/OG meta, fonts, pre-paint theme script
+    ├── main.ts
+    ├── styles.scss               ← entry: @use partials + Tailwind
+    ├── styles/
+    │   ├── _tokens.scss          ← colour/typography/spacing tokens for dark + light
+    │   ├── _base.scss            ← element resets & typography (inside @layer base)
+    │   ├── _components.scss      ← .container .section .card .btn .chip .icon-tile .eyebrow …
+    │   └── _animations.scss      ← .reveal, .fade-up, delays, reduced-motion
     ├── assets/
-    │   ├── docs/
-    │   │   └── Fariha_Hassan_CV.pdf
-    │   └── images/
-    │       └── portfolio_logo.png
-    │
+    │   ├── docs/Fariha_Hassan_CV.pdf   ← downloadable CV
+    │   ├── images/               ← fariha.jpg (portrait), logo.jpg
+    │   ├── icons/                ← favicons / touch icons
+    │   └── config/credentials.json
     └── app/
-        ├── app.config.ts         ← provideRouter, provideAnimations, provideHttpClient
-        ├── app.component.ts      ← root router-outlet container
-        ├── app.component.html    ← displays <router-outlet>
+        ├── app.component.*       ← shell: skip link, navbar, <router-outlet>, footer
+        ├── app.config.ts         ← router providers
+        ├── app.routes.ts         ← home + lazy detail pages
         │
-        ├── services/
-        │   ├── translate.service.ts  ← t(key), tArray(key), section(key) — dot-notation
-        │   ├── theme.service.ts      ← signal-based dark/light, localStorage persist
-        │   ├── scroll.service.ts     ← activeSection signal, isScrolled signal, scrollTo()
-        │   └── portfolio.service.ts  ← ALL profile data (skills, experience, projects, etc.)
+        ├── core/                 ← app-wide singletons, no UI
+        │   ├── constants/app-routes.ts   ← AppRoutes, SECTION_IDS
+        │   ├── services/                 ← portfolio, scroll, theme, translate
+        │   └── utils/reveal.util.ts      ← scroll-reveal observer
         │
-        ├── utils/
-        │   ├── viewport.util.ts      ← initRevealObserver() — IntersectionObserver for .reveal
-        │   └── animations.util.ts    ← clamp(), debounce()
+        ├── data/profile.data.ts  ← ALL profile content (mirrors the résumé)
+        ├── i18n/en.ts            ← UI labels only
         │
-        ├── models/
-        │   └── portfolio.models.ts   ← interfaces: SkillCategory, Experience, Project,
-        │                                Publication, Education, Leadership, ContactForm
+        ├── layout/               ← navbar, footer
+        ├── shared/
+        │   ├── components/section-header/  ← numbered section heading
+        │   └── models/portfolio.models.ts  ← all domain interfaces
         │
-        ├── shared-components/        ← global shared components
-        │   ├── navbar/               ← fixed top; glass on scroll; hamburger; active-link
-        │   ├── footer/               ← logo (<Fariha.db/>), copyright, built-with
-        │   └── theme-toggle/         ← dark/light theme switch button
-        │
-        └── pages/                    ← route page components
-            ├── main-portfolio/       ← shell assembling all section components on a single scroll page
-            │
-            ├── hero/                 ← full-screen; tagline with sub-bullets; mountained circle with floating tech nodes (Oracle DB, Linux, Jira, Python)
-            ├── about/                ← bio paragraphs + 4 stat cards (1.5+ years experience, 2+ databases, 3+ projects, 8+ tools)
-            ├── skills/               ← primary categories (Databases, Oracle tools, Linux, concepts, tools) + "Analytical & Business Skills" subsection grid
-            ├── experience/           ← vertical timeline (1 entry: Express Systems Limited, Junior Engineer)
-            ├── projects/             ← 12 project cards (Enterprise implementations, DBA operations, Flutter/Angular applications)
-            │   └── project-details/  ← details page nested inside projects
-            ├── publications/         ← 2 research cards (construction safety ICCIT, precision agriculture crop recommendation thesis)
-            │   └── publication-details/ ← details page nested inside publications
-            ├── education/            ← 3 edu cards (AUST, HSC, SSC) + leadership sidebar (AUST CSE Society, Innovation & Design Club)
-            └── contact/              ← info panel + contact form (simulated submit)
+        └── pages/
+            ├── _detail-layout.scss          ← shared styles for detail pages
+            ├── home/
+            │   ├── home.ts / home.html      ← assembles the sections
+            │   └── sections/                ← hero, about, experience, projects,
+            │                                   skills, publications, education, contact
+            ├── project-details/             ← /project/:slug
+            └── publication-details/         ← /publication/:slug
+```
+
+### Path aliases (tsconfig.json)
+
+`@app/*` `@core/*` `@data/*` `@i18n/*` `@layout/*` `@pages/*` `@shared/*` — always import through these, never `../../`.
+
+---
+
+## Data flow
+
+```
+data/profile.data.ts ──► core/services/portfolio.service.ts ──► section / page components
+i18n/en.ts           ──► core/services/translate.service.ts  ──► {{ t.t('section.key') }}
+ThemeService  (signal) ──► <html data-theme="dark|light">
+ScrollService (signal) ──► navbar active link, scroll restore after detail pages, reveal re-arm
 ```
 
 ---
 
-## Design System
+## Home page sections (DOM + nav order)
 
-### Theme Modes (`styles.scss`)
+| # | id             | Content                                                     | Background |
+|---|----------------|-------------------------------------------------------------|------------|
+| — | `hero`         | Name, positioning, summary, CTAs, portrait, proof strip     | grid + glow |
+| 01 | `about`       | Bio + core competencies                                     | base |
+| 02 | `experience`  | Current role (grouped responsibilities) + client engagements | alt |
+| 03 | `projects`    | Tabs: client engagements (featured Kafka case) / personal   | base |
+| 04 | `skills`      | Six skill groups from the résumé                            | alt |
+| 05 | `publications`| ICCIT 2025 paper + B.Sc. thesis                             | base |
+| 06 | `education`   | Degrees, certifications, leadership timeline                | alt |
+| 07 | `contact`     | Channels, socials, Web3Forms form (idle/sending/success/error) | base |
 
-The application supports responsive light and dark themes using a CSS token-mapping system:
-
-#### 1. Dark Mode (`[data-theme="dark"]` / Default)
-- **Palette**: Dark blue and white theme.
-- **Backgrounds**: Base `#050b18`, surface `#0a1225`, card `#0e1a35`.
-- **Text & Accents**: White headers, blue secondary text, cyan/light-blue highlights.
-- **Hero**: Deep blue gradient (`linear-gradient(135deg, #0c1f4a 0%, #050b18 50%, #071530 100%)`).
-
-#### 2. Light Mode (`[data-theme="light"]`)
-- **Palette**: Clean white, light pink, and red theme.
-- **Backgrounds**: Base `#ffffff`, surface `#fff0f3` (soft light pink), card `#ffffff`.
-- **Text & Accents**: Dark maroon headers (`#1f000b`), red secondary text (`#dc2626`), pink highlights (`#fb7185`).
-- **Hero**: Soft light pink gradient (`linear-gradient(135deg, #ffffff 0%, #fff0f3 60%, #ffe4e6 100%)`) with high-contrast red/maroon text.
-
-### Key CSS Components
-- **`glass-card`** — backdrop-filter glassmorphism card styling with hover lift.
-- **`btn-primary`** — primary action button using the dominant theme gradient (cyan-to-blue in dark mode, pink-to-red in light mode).
-- **`btn-outline` / `btn-ghost`** — secondary and tertiary buttons inheriting border and hover styling.
-- **`tech-badge`** — micro pill tags for highlighting key technologies.
-
-### Scroll Reveal
-Any element with class `reveal` is invisible by default. `initRevealObserver()` (called in `AppComponent.ngOnInit`) adds `revealed` via IntersectionObserver when the element enters the viewport. Add `delay-1` through `delay-10` for staggered reveals (80ms steps).
-
-```html
-<div class="reveal delay-2">Animates in on scroll</div>
-```
+`SECTION_IDS` in `core/constants/app-routes.ts` must match these ids and order.
 
 ---
 
-## Data Flow
+## Design system
 
-```
-portfolio.service.ts  ──► Feature Component (injected)
-                                │
-                                ▼
-en.ts (i18n)  ──► TranslateService.t(key)  ──► Template {{ t.t('hero.name') }}
-                                │
-                                ▼
-ThemeService (signal) ──────────────────────────► data-theme attribute, toggle state
-ScrollService (signal) ─────────────────────────► navbar active-link, scroll detection
-```
+**Direction:** calm, editorial and enterprise-professional — matching a technical/project-coordination profile. One accent pair (periwinkle blue + teal), generous whitespace, numbered section headers, mono eyebrow labels.
 
----
+### Tokens (`src/styles/_tokens.scss`)
 
-## Adding / Editing Content
+| Token | Dark | Light | Use |
+|---|---|---|---|
+| `--bg` / `--bg-alt` | `#0b1020` / `#0e1427` | `#f7f7f3` / `#efefe9` | page / alternating sections |
+| `--surface` / `--surface-2` | `#121a2e` / `#172038` | `#ffffff` / `#f4f4f0` | cards / insets |
+| `--text` / `--text-2` / `--text-3` | `#e8ecf5` / `#a6b0c4` / `#737e95` | `#0f1b2d` / `#46526a` / `#6d778a` | headings / body / meta |
+| `--accent` | `#7c9cff` | `#2f55d4` | primary actions, links, eyebrows |
+| `--accent-2` | `#3fd5c4` | `#0e8a7e` | secondary highlights, client names |
+| `--gradient` | accent → accent-2 | accent → accent-2 | name headline, portrait frame, monogram |
 
-### Change profile data (skills, projects, experience, etc.)
-→ Edit `src/app/services/portfolio.service.ts`
+Components only read tokens — never hard-code colours — so both themes stay correct.
 
-### Change UI text / labels
-→ Edit `src/app/i18n/en.ts`
+### Building blocks (`src/styles/_components.scss`)
 
-### Add a new language (e.g. Bengali)
-1. Create `src/app/i18n/bn.ts` with the same structure as `en.ts`.
-2. In `TranslateService`, import `BN` and add to the translations dictionary.
-3. Add a language toggle trigger calling `translateService.setLanguage('bn')`.
+`.container` · `.section` / `.section--alt` · `.eyebrow` · `.card` / `.card--interactive` · `.btn` + `--primary` / `--ghost` / `--sm` · `.icon-btn` · `.chip` + `--accent` / `--teal` · `.chip-list` · `.icon-tile` (+ `--teal`) · `.link-arrow` · `.text-gradient` · `.status-dot` · `.bg-grid` · `.sr-only`
 
-### Add a new section
-1. Generate component: `ng generate component pages/my-section --standalone --style=scss`
-2. Add data method to `portfolio.service.ts`.
-3. Import and add `<app-my-section id="my-section">` in `app.component.html`.
-4. Add `'my-section'` to `ScrollService.sections` array.
-5. Add nav link in `NavbarComponent.navLinks`.
-6. Add i18n keys in `en.ts`.
+### Motion
+
+- Add `reveal` to fade/slide an element in on scroll; stagger with `delay-1…8` or `[style.transition-delay.ms]`.
+- Content that mounts after load (e.g. switching project tabs) uses `fade-up` instead, because the observer has already run.
+- Avoid putting `reveal` directly on a `card--interactive` (the reveal transition would override the hover transition) — wrap it instead.
+- `prefers-reduced-motion` disables all motion.
+
+### Theme
+
+Dark is the default; the OS preference is used when nothing is saved. An inline script in `index.html` sets `data-theme` before first paint (no flash); `ThemeService` mirrors it and persists toggles to `localStorage['portfolio-theme']`.
 
 ---
 
-## Section Order (DOM + Nav)
+## Editing content
 
-```
-hero → about → skills → experience → projects → publications → education → contact
-```
+| Want to change… | Edit |
+|---|---|
+| Bio, stats, competencies, experience, projects, skills, certifications, publications, education, leadership, contact info | `src/app/data/profile.data.ts` |
+| Headings, buttons, form text, nav labels | `src/app/i18n/en.ts` |
+| Downloadable CV | replace `src/assets/docs/Fariha_Hassan_CV.pdf` (keep the file name) |
+| Portrait | replace `src/assets/images/fariha.jpg` |
+| Page title / SEO | `src/index.html` and the home route `title` in `app.routes.ts` |
+
+Projects and publications have explicit `slug`s; detail URLs are `/project/<slug>` and `/publication/<slug>`.
+
+### Add a section / page / service
+
+See `.agents/workflows/create-page.md` and `create-service.md`, or run `npm run g:section -- <name>` (also `g:page`, `g:shared`, `g:service`).
 
 ---
 
-## Known Limitations / TODOs
+## Known limitations / TODOs
 
-- **Contact Form** — Form submission is simulated with a 1.5s timeout. It can be wired to a real API (e.g. EmailJS, Formspree, or a backend endpoint) in `ContactComponent.onSubmit()`.
-- **CV Download** — The download buttons reference the file at `src/assets/docs/Fariha_Hassan_CV.pdf`.
-- **Projects `hexToRgb()`** — Used in the projects page template for dynamic `rgba()` backgrounds per project card. Lives in `projects.component.ts`.
-- **No SPA Routing** — Built as a single-page application with anchor-scroll navigation. Details views for projects/publications are handled within separate lazy-loaded components or simple overlays.
+- **Contact form** needs a real Web3Forms access key in `src/assets/config/credentials.json`; until then submissions show the error message.
+- **CV PDF** must be kept in sync with `data/profile.data.ts` manually.

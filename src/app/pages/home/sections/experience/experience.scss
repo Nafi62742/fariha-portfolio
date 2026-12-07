@@ -1,0 +1,159 @@
+.role {
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.role-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.role-identity {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.role-title {
+  font-size: clamp(1.25rem, 2.4vw, 1.5rem);
+}
+
+.role-company {
+  margin-top: 0.2rem;
+  font-size: 0.95rem;
+}
+
+.role-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.role-body {
+  display: grid;
+  gap: 2rem;
+  padding-top: 1.75rem;
+
+  @media (min-width: 960px) {
+    grid-template-columns: 1fr 320px;
+    gap: 3rem;
+  }
+}
+
+.groups {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.group-title {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.85rem;
+}
+
+.group-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+
+  li {
+    position: relative;
+    padding-left: 1.25rem;
+    color: var(--text-2);
+    line-height: 1.7;
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.7em;
+      width: 6px;
+      height: 6px;
+      border-radius: 2px;
+      background: var(--accent-2);
+    }
+  }
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  padding-top: 1.5rem;
+  border-top: 1px dashed var(--border);
+}
+
+.stack-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-3);
+}
+
+/* Engagements aside --------------------------------------------- */
+.engagements {
+  align-self: start;
+  padding: 1.25rem;
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+
+.engagements-title {
+  font-size: 0.95rem;
+  margin-bottom: 0.75rem;
+}
+
+.engagement {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  column-gap: 0.75rem;
+  padding: 0.7rem 0.5rem;
+  margin-inline: -0.5rem;
+  border-radius: var(--radius-sm);
+  transition: background-color var(--dur-fast) ease;
+
+  &:hover {
+    background: var(--surface);
+
+    .engagement-arrow { opacity: 1; transform: translateX(0); }
+  }
+}
+
+.engagement-client {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.engagement-name {
+  grid-row: 2;
+  font-size: 0.8rem;
+  color: var(--text-3);
+}
+
+.engagement-arrow {
+  grid-row: 1 / span 2;
+  grid-column: 2;
+  font-size: 0.75rem;
+  color: var(--accent);
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: all var(--dur-base) var(--ease-out);
+}
+
+.engagement-list li + li .engagement {
+  border-top: 1px solid var(--border);
+  border-radius: 0;
+}

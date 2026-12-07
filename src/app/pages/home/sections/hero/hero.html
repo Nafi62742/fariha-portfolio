@@ -1,0 +1,74 @@
+<section class="hero">
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="glow glow-1" aria-hidden="true"></div>
+  <div class="glow glow-2" aria-hidden="true"></div>
+
+  <div class="container layout">
+    <!-- Copy -->
+    <div class="copy">
+      <span class="availability reveal">
+        <span class="status-dot"></span>
+        {{ t.t('hero.availability') }}
+      </span>
+
+      <h1 class="name reveal delay-1">{{ profile.name }}</h1>
+
+      <p class="headline reveal delay-2">
+        <span class="text-gradient">{{ profile.headline }}</span>
+      </p>
+
+      <p class="summary reveal delay-3">{{ profile.summary }}</p>
+
+      <div class="ctas reveal delay-4">
+        <button type="button" class="btn btn--primary" (click)="scroll.scrollTo('projects')">
+          {{ t.t('hero.cta_projects') }}
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
+        <a class="btn btn--ghost" [href]="profile.cvUrl" [attr.download]="profile.cvFileName">
+          <i class="fa-solid fa-arrow-down"></i>
+          {{ t.t('hero.cta_resume') }}
+        </a>
+        <div class="socials">
+          @for (s of socials; track s.label) {
+            <a class="icon-btn" [href]="s.url" target="_blank" rel="noopener" [attr.aria-label]="s.label">
+              <i [class]="s.icon"></i>
+            </a>
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- Portrait -->
+    <div class="visual reveal delay-2">
+      <div class="portrait">
+        <img [src]="profile.photo" [alt]="t.t('hero.photo_alt')" width="628" height="603" fetchpriority="high" />
+      </div>
+
+      <div class="role-card">
+        <span class="role-label">{{ t.t('hero.current') }}</span>
+        <span class="role-title">{{ profile.role }}</span>
+        <span class="role-company">
+          <i class="fa-solid fa-building"></i> {{ profile.company }}
+        </span>
+      </div>
+
+      <ul class="floating-chips" aria-hidden="true">
+        <li class="float-chip chip-a"><i class="fa-solid fa-diagram-project"></i>{{ t.t('hero.chip_kafka') }}</li>
+        <li class="float-chip chip-b"><i class="fa-solid fa-database"></i>{{ t.t('hero.chip_oracle') }}</li>
+        <li class="float-chip chip-c"><i class="fa-solid fa-circle-check"></i>{{ t.t('hero.chip_uat') }}</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Proof strip -->
+  <div class="container">
+    <dl class="stats reveal delay-3">
+      @for (stat of stats; track stat.label) {
+        <div class="stat">
+          <dt class="stat-label">{{ stat.label }}</dt>
+          <dd class="stat-value">{{ stat.value }}</dd>
+        </div>
+      }
+    </dl>
+  </div>
+</section>

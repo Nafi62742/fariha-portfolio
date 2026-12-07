@@ -1,90 +1,98 @@
 /**
- * Schema defining the structure of translation dictionary files.
+ * UI labels (navigation, headings, buttons, form text).
+ * Profile content itself lives in `@data/profile.data`.
  */
 export interface TranslationSchema {
   nav: {
-    home:         string;
     about:        string;
-    skills:       string;
     experience:   string;
     projects:     string;
+    skills:       string;
     publications: string;
     education:    string;
     contact:      string;
     resume:       string;
+    toggle_theme: string;
+    toggle_menu:  string;
+    home:         string;
   };
   hero: {
-    greeting:     string;
-    name:         string;
-    role:         string;
-    roles:        Array<string>;
-    tagline:      string;
-    tagline_prefix: string;
-    tagline_web:    string;
-    tagline_mobile: string;
-    tagline_cloud:  string;
-    location:       string;
+    availability: string;
     cta_projects: string;
-    cta_contact:  string;
     cta_resume:   string;
-    scroll_hint:  string;
+    current:      string;
+    photo_alt:    string;
+    chip_kafka:   string;
+    chip_oracle:  string;
+    chip_uat:     string;
   };
   about: {
-    section_label:  string;
-    title:          string;
-    bio_1:          string;
-    bio_2:          string;
-    bio_3:          string;
-    stat_exp:       string;
-    stat_projects:  string;
-    stat_databases: string;
-    stat_devops:    string;
-  };
-  skills: {
-    section_label: string;
-    title:         string;
-    subtitle:      string;
-    cat_mobile:    string;
-    cat_frontend:  string;
-    cat_backend:   string;
-    cat_database:  string;
-    cat_cloud:     string;
-    cat_tools:     string;
+    label:        string;
+    title:        string;
+    competencies: string;
   };
   experience: {
-    section_label: string;
-    title:         string;
-    subtitle:      string;
-    present:       string;
-    internship:    string;
-    fulltime:      string;
+    label:      string;
+    title:      string;
+    subtitle:   string;
+    present:    string;
+    fulltime:   string;
+    internship: string;
+    contract:   string;
+    stack:      string;
+    clients:    string;
   };
   projects: {
-    section_label: string;
+    label:         string;
     title:         string;
     subtitle:      string;
-    view_all:      string;
-    tech_used:     string;
-    role:          string;
+    tab_professional: string;
+    tab_personal:  string;
+    featured:      string;
+    view_details:  string;
+    client:        string;
+    back:          string;
+    overview:      string;
+    contributions: string;
+    focus:         string;
+    details:       string;
+    category:      string;
+    type:          string;
+    links:         string;
+    professional:  string;
+    personal:      string;
+  };
+  skills: {
+    label:    string;
+    title:    string;
+    subtitle: string;
   };
   publications: {
-    section_label: string;
-    title:         string;
-    subtitle:      string;
-    published_in:  string;
-    year:          string;
-    authors:       string;
+    label:    string;
+    title:    string;
+    subtitle: string;
+    read_more: string;
+    back:     string;
+    abstract: string;
+    overview: string;
+    details:  string;
+    venue:    string;
+    year:     string;
+    authors:  string;
+    keywords: string;
+    open:     string;
   };
   education: {
-    section_label: string;
-    title:         string;
-    subtitle:      string;
-    gpa:           string;
-    cgpa:          string;
-    coursework:    string;
+    label:          string;
+    title:          string;
+    subtitle:       string;
+    degrees:        string;
+    coursework:     string;
+    certifications: string;
+    leadership:     string;
   };
   contact: {
-    section_label:       string;
+    label:               string;
     title:               string;
     subtitle:            string;
     name_label:          string;
@@ -93,121 +101,132 @@ export interface TranslationSchema {
     email_placeholder:   string;
     message_label:       string;
     message_placeholder: string;
-    send_btn:            string;
+    send:                string;
     sending:             string;
-    success_msg:         string;
-    or_reach:            string;
-    location:            string;
+    success:             string;
+    error:               string;
+    copy:                string;
+    copied:              string;
+    elsewhere:           string;
   };
   footer: {
-    built_with:    string;
-    rights:        string;
+    tagline:  string;
+    rights:   string;
+    back_top: string;
   };
 }
 
-/**
- * English translation dictionary.
- */
+/** English labels. */
 export const EN: TranslationSchema = {
   nav: {
-    home:         'Home',
     about:        'About',
-    skills:       'Skills',
     experience:   'Experience',
     projects:     'Projects',
-    publications: 'Publications',
+    skills:       'Skills',
+    publications: 'Research',
     education:    'Education',
     contact:      'Contact',
-    resume:       'Resume'
+    resume:       'Résumé',
+    toggle_theme: 'Toggle colour theme',
+    toggle_menu:  'Toggle navigation menu',
+    home:         'Back to top'
   },
   hero: {
-    greeting:      "Hi, I'm",
-    name:          'Fariha Hassan',
-    role:          'Junior Engineer, Post-Sales (Oracle)',
-    roles:         ['Post-Sales Engineer', 'Database Specialist', 'Project Coordinator', 'CSE Graduate'],
-    tagline:       'Detail-oriented database engineer specializing in Oracle systems administration, high availability, and project coordination.',
-    tagline_prefix: 'Specializing in:',
-    tagline_web:    'Oracle & MySQL Database Operations',
-    tagline_mobile: 'High Availability & Migration Solutions',
-    tagline_cloud:  'Cross-functional IT Project Coordination',
-    location:       'Dhaka, Bangladesh',
-    cta_projects:  'View Projects',
-    cta_contact:   'Get In Touch',
-    cta_resume:    'Download CV',
-    scroll_hint:   'Scroll to explore'
+    availability: 'Available for new opportunities',
+    cta_projects: 'See my work',
+    cta_resume:   'Download CV',
+    current:      'Currently',
+    photo_alt:    'Portrait of Fariha Hassan',
+    chip_kafka:   'Kafka rollout · Grameenphone',
+    chip_oracle:  'Oracle 11g · 12c · 19c',
+    chip_uat:     'UAT & stakeholder alignment'
   },
   about: {
-    section_label: 'About Me',
-    title:         'Junior Engineer & Oracle Database Specialist',
-    bio_1:         'I\'m a detail-oriented Junior Engineer with 2 years of experience in Oracle database operations, supporting enterprise clients through implementation, troubleshooting, root cause analysis, and migrations.',
-    bio_2:         'I have hands-on experience administering Oracle Database (11g, 12c, 19c) and MySQL, implementing high-availability setups with Oracle Data Guard and Oracle RAC, and managing database backups and recovery.',
-    bio_3:         'Recently, I led stakeholder and international partner coordination for a major Kafka implementation project at Grameenphone. I also hold a B.Sc. in Computer Science and Engineering from AUST, with research publications in Deep Learning.',
-    stat_exp:      'Years Experience',
-    stat_projects: 'Projects Managed',
-    stat_databases: 'Databases Administered',
-    stat_devops:   'Tools & Technologies'
-  },
-  skills: {
-    section_label: 'Skills',
-    title:         'Technologies & Skills',
-    subtitle:      'Enterprise database administration, high-availability setups, system administration, and project coordination tools.',
-    cat_mobile:    'Oracle Tools & Systems',
-    cat_frontend:  'Operating Systems',
-    cat_backend:   'Conceptual Knowledge',
-    cat_database:  'Databases',
-    cat_cloud:     'Analytical & Business Skills',
-    cat_tools:     'Tools & Platforms'
+    label:        'About',
+    title:        'The link between business needs and engineering delivery.',
+    competencies: 'Core competencies'
   },
   experience: {
-    section_label: 'Experience',
-    title:         'Professional Journey',
-    subtitle:      'Where I\'ve worked and what I\'ve built.',
-    present:       'Present',
-    internship:    'Internship',
-    fulltime:      'Full-time'
+    label:      'Experience',
+    title:      'Where I work',
+    subtitle:   'Coordinating enterprise implementations and keeping Oracle environments healthy.',
+    present:    'Present',
+    fulltime:   'Full-time',
+    internship: 'Internship',
+    contract:   'Contract',
+    stack:      'Platforms',
+    clients:    'Client engagements'
   },
   projects: {
-    section_label:   'Projects',
-    title:           'Things I\'ve Built',
-    subtitle:        'A selection of projects spanning web, mobile, and cloud platforms.',
-    view_all:        'View All',
-    tech_used:       'Technologies',
-    role:            'Role & Highlights'
+    label:            'Projects',
+    title:            'Selected work',
+    subtitle:         'Enterprise client engagements and the things I build on the side.',
+    tab_professional: 'Client engagements',
+    tab_personal:     'Personal projects',
+    featured:         'Featured engagement',
+    view_details:     'View details',
+    client:           'Client',
+    back:             'All projects',
+    overview:         'Overview',
+    contributions:    'What I did',
+    focus:            'Tools & focus areas',
+    details:          'At a glance',
+    category:         'Category',
+    type:             'Type',
+    links:            'Links',
+    professional:     'Client engagement',
+    personal:         'Personal project'
+  },
+  skills: {
+    label:    'Skills',
+    title:    'Toolkit',
+    subtitle: 'Delivery practice backed by hands-on data, platform and automation skills.'
   },
   publications: {
-    section_label: 'Publications',
-    title:         'Research & Publications',
-    subtitle:      'Peer-reviewed research in Machine Learning and Deep Learning.',
-    published_in:  'Published in',
-    year:          'Year',
-    authors:       'Authors'
+    label:     'Research',
+    title:     'Thesis & publications',
+    subtitle:  'Applied machine learning and deep learning research from my time at AUST.',
+    read_more: 'Read summary',
+    back:      'All research',
+    abstract:  'Abstract',
+    overview:  'Overview',
+    details:   'Details',
+    venue:     'Venue',
+    year:      'Year',
+    authors:   'Authors',
+    keywords:  'Keywords',
+    open:      'Open paper'
   },
   education: {
-    section_label: 'Education',
-    title:         'Academic Background',
-    subtitle:      'My formal education journey.',
-    gpa:           'GPA',
-    cgpa:          'CGPA',
-    coursework:    'Key Coursework'
+    label:          'Education',
+    title:          'Learning & credentials',
+    subtitle:       'Formal education, certifications, and the communities I’ve been part of.',
+    degrees:        'Education',
+    coursework:     'Relevant coursework',
+    certifications: 'Certifications',
+    leadership:     'Leadership & involvement'
   },
   contact: {
-    section_label:       'Contact',
-    title:               'Let\'s Work Together',
-    subtitle:            'I\'m currently open to new opportunities. Whether you have a project, a question, or just want to say hello — my inbox is always open.',
-    name_label:          'Your Name',
-    name_placeholder:    'e.g. Sarah Mitchell',
-    email_label:         'Your Email',
-    email_placeholder:   'e.g. sarah.mitchell@gmail.com',
+    label:               'Contact',
+    title:               'Let’s keep your next implementation on track.',
+    subtitle:            'Have a role, a project, or a question? Send a message and I’ll get back to you.',
+    name_label:          'Name',
+    name_placeholder:    'Your name',
+    email_label:         'Email',
+    email_placeholder:   'you@company.com',
     message_label:       'Message',
-    message_placeholder: 'Hi Fariha, I\'d love to discuss a project or opportunity with you...',
-    send_btn:            'Send Message',
-    sending:             'Sending...',
-    success_msg:         'Message sent! I\'ll get back to you soon.',
-    or_reach:            'Or reach me directly',
-    location:            'Dhaka, Bangladesh'
+    message_placeholder: 'Tell me a little about the role or project…',
+    send:                'Send message',
+    sending:             'Sending…',
+    success:             'Thanks! Your message is on its way — I’ll reply soon.',
+    error:               'Something went wrong. Please email me directly instead.',
+    copy:                'Copy email address',
+    copied:              'Copied',
+    elsewhere:           'Elsewhere'
   },
   footer: {
-    built_with:  'Built by Fariha Hassan',
-    rights:      'All rights reserved.'
+    tagline:  'Technical & project coordination · Dhaka, Bangladesh',
+    rights:   'All rights reserved.',
+    back_top: 'Back to top'
   }
 };

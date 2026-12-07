@@ -1,0 +1,71 @@
+<section class="section section--alt">
+  <div class="container">
+    <app-section-header
+      index="02"
+      [label]="t.t('experience.label')"
+      [title]="t.t('experience.title')"
+      [subtitle]="t.t('experience.subtitle')" />
+
+    @for (exp of experiences; track exp.company + exp.role; let first = $first) {
+      <article class="role card reveal">
+        <header class="role-header">
+          <div class="role-identity">
+            <span class="icon-tile"><i class="fa-solid fa-briefcase"></i></span>
+            <div>
+              <h3 class="role-title">{{ exp.role }}</h3>
+              <p class="role-company">{{ exp.company }} · {{ exp.location }}</p>
+            </div>
+          </div>
+          <div class="role-meta">
+            <span class="chip" [class.chip--teal]="first && !exp.endDate">
+              @if (first && !exp.endDate) { <span class="status-dot"></span> }
+              {{ exp.startDate }} — {{ exp.endDate ?? t.t('experience.present') }}
+            </span>
+            <span class="chip">{{ t.t('experience.' + exp.type) }}</span>
+          </div>
+        </header>
+
+        <div class="role-body">
+          <div class="groups">
+            @for (group of exp.groups; track group.title) {
+              <div class="group">
+                <h4 class="group-title"><i class="fa-solid" [class]="group.icon"></i>{{ group.title }}</h4>
+                <ul class="group-list">
+                  @for (item of group.items; track $index) {
+                    <li>{{ item }}</li>
+                  }
+                </ul>
+              </div>
+            }
+
+            <div class="stack">
+              <span class="stack-label">{{ t.t('experience.stack') }}</span>
+              <div class="chip-list">
+                @for (tech of exp.tech; track tech) {
+                  <span class="chip">{{ tech }}</span>
+                }
+              </div>
+            </div>
+          </div>
+
+          @if (first) {
+            <aside class="engagements">
+              <h4 class="engagements-title">{{ t.t('experience.clients') }}</h4>
+              <ol class="engagement-list">
+                @for (p of engagements; track p.slug) {
+                  <li>
+                    <a class="engagement" [routerLink]="[projectRoute, p.slug]">
+                      <span class="engagement-client">{{ p.client }}</span>
+                      <span class="engagement-name">{{ p.name }}</span>
+                      <i class="fa-solid fa-arrow-right engagement-arrow"></i>
+                    </a>
+                  </li>
+                }
+              </ol>
+            </aside>
+          }
+        </div>
+      </article>
+    }
+  </div>
+</section>

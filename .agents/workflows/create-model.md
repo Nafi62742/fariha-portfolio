@@ -43,6 +43,6 @@ export interface Testimonial {
 }
 ```
 
-4. **After adding the model**, update `portfolio.service.ts` to return or use the new type.
+4. **After adding the model**, add the content to `src/app/data/profile.data.ts` and expose it through a getter in `src/app/core/services/portfolio.service.ts`.
 
 > **Note**: Never use `any` for model fields. If the shape is unknown, use `unknown` and narrow it at the call site.

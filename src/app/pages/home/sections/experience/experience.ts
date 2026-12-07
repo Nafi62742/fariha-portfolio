@@ -1,0 +1,35 @@
+import { Component, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
+
+import { AppRoutes } from '@core/constants/app-routes';
+import { PortfolioService } from '@core/services/portfolio.service';
+import { TranslateService } from '@core/services/translate.service';
+import { SectionHeaderComponent } from '@shared/components/section-header/section-header';
+import { Experience, Project } from '@shared/models/portfolio.models';
+
+/**
+ * Experience: current role with grouped responsibilities and the client
+ * engagements delivered in it.
+ */
+@Component({
+  selector: 'app-experience',
+  standalone: true,
+  imports: [RouterLink, SectionHeaderComponent],
+  templateUrl: './experience.html',
+  styleUrl: './experience.scss'
+})
+export class ExperienceComponent {
+  public readonly t = inject(TranslateService);
+  private readonly portfolio = inject(PortfolioService);
+
+  /** Route prefix for project detail links. */
+  public readonly projectRoute: string = `/${AppRoutes.PROJECT}`;
+
+  /** Roles, most recent first. */
+  public readonly experiences: Array<Experience> = this.portfolio.getExperiences();
+
+  /** Client engagements delivered in the current role. */
+  public readonly engagements: Array<Project> = this.portfolio
+    .getProjects()
+    .filter((p: Project) => p.category === 'professional');
+}

@@ -32,7 +32,7 @@ npm run build
 5. **No relative imports** — all imports must use path aliases:
    - ✅ `import { Project } from '@shared/models/portfolio.models';`
    - ✅ `import { EN } from '@i18n/en';`
-   - ✅ `import { PortfolioService } from '@services/portfolio.service';`
+   - ✅ `import { PortfolioService } from '@core/services/portfolio.service';`
    - ❌ `import { Project } from '../../shared/models/portfolio.models';`
    - ❌ `import { EN } from '../i18n/en';`
 
@@ -56,7 +56,7 @@ npm run build
     - `cd.detectChanges()` after async operations if using `OnPush` or signals
 
 13. **Orphaned files** — ensure no dead components exist that are:
-    - Not imported in `main-portfolio.component.ts`, AND
+    - Not imported in `pages/home/home.ts`, AND
     - Not referenced in `app.routes.ts`
     - Search with: `grep -r "ComponentName" src/`
 

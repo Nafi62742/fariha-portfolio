@@ -1,0 +1,73 @@
+<section class="section">
+  <div class="container">
+    <div class="head">
+      <app-section-header
+        index="03"
+        [label]="t.t('projects.label')"
+        [title]="t.t('projects.title')"
+        [subtitle]="t.t('projects.subtitle')" />
+
+      <div class="tabs reveal" role="tablist">
+        @for (item of tabs; track item.key) {
+          <button
+            type="button"
+            role="tab"
+            class="tab"
+            [class.is-active]="tab() === item.key"
+            [attr.aria-selected]="tab() === item.key"
+            (click)="tab.set(item.key)">
+            {{ t.t(item.label) }}
+            <span class="tab-count">{{ count(item.key) }}</span>
+          </button>
+        }
+      </div>
+    </div>
+
+    @if (featured(); as f) {
+      <a class="card card--interactive featured fade-up" [routerLink]="[projectRoute, f.slug]">
+        <div class="featured-main">
+          <div class="meta-row">
+            <span class="chip chip--teal"><i class="fa-solid fa-star"></i>{{ t.t('projects.featured') }}</span>
+            <span class="chip">{{ f.type }}</span>
+          </div>
+          <h3 class="featured-title">{{ f.name }}</h3>
+          @if (f.client) {
+            <p class="client"><span>{{ t.t('projects.client') }}</span> {{ f.client }}</p>
+          }
+          <p class="featured-summary">{{ f.summary }}</p>
+          <span class="link-arrow">{{ t.t('projects.view_details') }} <i class="fa-solid fa-arrow-right"></i></span>
+        </div>
+        <ul class="featured-points">
+          @for (point of f.contributions.slice(0, 4); track $index) {
+            <li><i class="fa-solid fa-check"></i><span>{{ point }}</span></li>
+          }
+        </ul>
+      </a>
+    }
+
+    <div class="grid">
+      @for (p of rest(); track p.slug; let i = $index) {
+        <a
+          class="card card--interactive project fade-up"
+          [style.animation-delay.ms]="i * 60"
+          [routerLink]="[projectRoute, p.slug]">
+          <div class="project-top">
+            <span class="icon-tile"><i class="fa-solid" [class]="p.icon"></i></span>
+            <span class="chip">{{ p.type }}</span>
+          </div>
+          @if (p.client) {
+            <p class="client">{{ p.client }}</p>
+          }
+          <h3 class="project-title">{{ p.name }}</h3>
+          <p class="project-summary">{{ p.summary }}</p>
+          <div class="chip-list project-tags">
+            @for (tech of p.tech.slice(0, 3); track tech) {
+              <span class="chip">{{ tech }}</span>
+            }
+          </div>
+          <span class="link-arrow project-link">{{ t.t('projects.view_details') }} <i class="fa-solid fa-arrow-right"></i></span>
+        </a>
+      }
+    </div>
+  </div>
+</section>
