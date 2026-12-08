@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { FormsModule, NgForm } from '@angular/forms';
 
 import { PortfolioService } from '@core/services/portfolio.service';
@@ -21,6 +21,7 @@ interface Web3FormsResponse {
 @Component({
   selector: 'app-contact',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [FormsModule, SectionHeaderComponent],
   templateUrl: './contact.html',
   styleUrl: './contact.scss'
@@ -87,7 +88,7 @@ export class ContactComponent {
           name: this.name,
           email: this.email,
           message: this.message,
-          subject: 'New message from portfolio contact form'
+          subject: this.t.t('contact.mail_subject')
         })
       });
       const data: Web3FormsResponse = await res.json();

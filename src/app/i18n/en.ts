@@ -1,9 +1,18 @@
 /**
- * UI labels (navigation, headings, buttons, form text).
+ * UI labels (navigation, headings, buttons, form text, page titles).
  * Profile content itself lives in `@data/profile.data`.
+ *
+ * Placeholders such as `{name}` are filled by `TranslateService.t(key, params)`.
+ * To add a language, create a sibling file exporting a `TranslationSchema`
+ * object and register it in `TRANSLATIONS` (core/services/translate.service.ts).
  */
 export interface TranslationSchema {
+  meta: {
+    home_title: string;
+    page_title: string;
+  };
   nav: {
+    primary:      string;
     about:        string;
     experience:   string;
     projects:     string;
@@ -22,9 +31,6 @@ export interface TranslationSchema {
     cta_resume:   string;
     current:      string;
     photo_alt:    string;
-    chip_kafka:   string;
-    chip_oracle:  string;
-    chip_uat:     string;
   };
   pillars: {
     label:         string;
@@ -129,6 +135,7 @@ export interface TranslationSchema {
     copy:                string;
     copied:              string;
     elsewhere:           string;
+    mail_subject:        string;
   };
   footer: {
     tagline:  string;
@@ -139,7 +146,12 @@ export interface TranslationSchema {
 
 /** English labels. */
 export const EN: TranslationSchema = {
+  meta: {
+    home_title: '{name} | Technical & Project Coordination',
+    page_title: '{page} | {name}'
+  },
   nav: {
+    primary:      'Primary',
     about:        'About',
     experience:   'Experience',
     projects:     'Projects',
@@ -157,10 +169,7 @@ export const EN: TranslationSchema = {
     cta_projects: 'See my work',
     cta_resume:   'Download CV',
     current:      'Currently',
-    photo_alt:    'Portrait of Fariha Hassan',
-    chip_kafka:   'Kafka rollout · Grameenphone',
-    chip_oracle:  'Oracle 11g · 12c · 19c',
-    chip_uat:     'UAT & stakeholder alignment'
+    photo_alt:    'Portrait of {name}'
   },
   pillars: {
     label:         'Build · Store · Analyze',
@@ -264,7 +273,8 @@ export const EN: TranslationSchema = {
     error:               'Something went wrong. Please email me directly instead.',
     copy:                'Copy email address',
     copied:              'Copied',
-    elsewhere:           'Elsewhere'
+    elsewhere:           'Elsewhere',
+    mail_subject:        'New message from portfolio contact form'
   },
   footer: {
     tagline:  'Technical & project coordination · Dhaka, Bangladesh',

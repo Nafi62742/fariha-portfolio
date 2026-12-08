@@ -1,5 +1,7 @@
-import { Component, HostListener, inject, signal } from '@angular/core';
-import { Router } from '@angular/router';
+import { ChangeDetectionStrategy, Component, HostListener, Signal, computed, inject, signal } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { NavigationEnd, Router } from '@angular/router';
+import { filter, map } from 'rxjs/operators';
 
 import { SectionId } from '@core/constants/app-routes';
 import { PortfolioService } from '@core/services/portfolio.service';
@@ -7,6 +9,7 @@ import { ScrollService } from '@core/services/scroll.service';
 import { ThemeService } from '@core/services/theme.service';
 import { TranslateService } from '@core/services/translate.service';
 import { Profile } from '@shared/models/portfolio.models';
+import { PadPipe } from '@shared/pipes/pad.pipe';
 
 /** A navigation entry pointing at a home-page section. */
 interface NavLink {
@@ -21,6 +24,8 @@ interface NavLink {
 @Component({
   selector: 'app-navbar',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [PadPipe],
   templateUrl: './navbar.html',
   styleUrl: './navbar.scss'
 })
@@ -47,19 +52,27 @@ export class NavbarComponent {
     { key: 'nav.contact',      id: 'contact' }
   ];
 
-  /**
-   * @returns True when on the home page.
-   */
-  public get onHome(): boolean {
-    return this.router.url === '/' || this.router.url.startsWith('/#');
-  }
+  /** Current URL, updated after every navigation. */
+  private readonly url: Signal<string> = toSignal(
+    this.router.events.pipe(
+      filter((event): event is NavigationEnd => event instanceof NavigationEnd),
+      map((event: NavigationEnd) => event.urlAfterRedirects)
+    ),
+    { initialValue: this.router.url }
+  );
+
+  /** True when on the home page. */
+  public readonly onHome: Signal<boolean> = computed<boolean>(() => {
+    const url: string = this.url();
+    return url === '/' || url.startsWith('/#');
+  });
 
   /**
    * @param id - Section id
    * @returns True when the section is the one currently in view.
    */
   public isActive(id: SectionId): boolean {
-    return this.onHome && this.scroll.activeSection() === id;
+    return this.onHome() && this.scroll.activeSection() === id;
   }
 
   /**
@@ -69,7 +82,7 @@ export class NavbarComponent {
    */
   public go(id: SectionId): void {
     this.menuOpen.set(false);
-    if (this.onHome) {
+    if (this.onHome()) {
       this.scroll.scrollTo(id);
       return;
     }

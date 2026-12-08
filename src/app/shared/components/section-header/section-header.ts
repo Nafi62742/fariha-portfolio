@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 /**
  * Consistent section heading: numbered eyebrow, title and optional subtitle.
@@ -9,6 +9,7 @@ import { Component, input } from '@angular/core';
 @Component({
   selector: 'app-section-header',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './section-header.html',
   styleUrl: './section-header.scss'
 })

@@ -26,12 +26,16 @@ npm run g:shared  -- <name>   # shared component
    - Add the data to `src/app/data/profile.data.ts`.
    - Expose it with a getter in `src/app/core/services/portfolio.service.ts`.
 
-3. **Add UI labels** to `src/app/i18n/en.ts` (schema + `EN` object). Never hardcode labels in templates.
+3. **Add UI labels** to `src/app/i18n/en.ts` (schema + `EN` object). Never hardcode visible text,
+   `aria-label`s, `alt` text or page titles in templates or TypeScript. Use `{placeholder}` tokens for
+   values such as the name: `t.t('hero.photo_alt', { name: profile.name })`. For list numbering use
+   the `pad` pipe (`{{ i + 1 | pad }}` → `01`).
 
-4. **Write the component** — use `inject()`, typed fields and JSDoc:
+4. **Write the component**: use `inject()`, typed fields, JSDoc and `ChangeDetectionStrategy.OnPush`
+   (state lives in signals, so OnPush re-renders exactly when it changes):
 
 ```typescript
-import { Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 
 import { PortfolioService } from '@core/services/portfolio.service';
 import { TranslateService } from '@core/services/translate.service';
@@ -44,6 +48,7 @@ import { Testimonial } from '@shared/models/portfolio.models';
 @Component({
   selector: 'app-testimonials',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [SectionHeaderComponent],
   templateUrl: './testimonials.html',
   styleUrl: './testimonials.scss'

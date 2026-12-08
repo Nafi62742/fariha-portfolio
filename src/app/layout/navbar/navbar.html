@@ -1,4 +1,4 @@
-<nav class="navbar" [class.is-solid]="scroll.isScrolled() || !onHome || menuOpen()" aria-label="Primary">
+<nav class="navbar" [class.is-solid]="scroll.isScrolled() || !onHome() || menuOpen()" [attr.aria-label]="t.t('nav.primary')">
   <div class="container bar">
     <button type="button" class="brand" (click)="go('hero')" [attr.aria-label]="t.t('nav.home')">
       <span class="monogram" aria-hidden="true">
@@ -59,7 +59,7 @@
       @for (link of links; track link.id; let i = $index) {
         <li>
           <button type="button" class="mobile-link" [class.is-active]="isActive(link.id)" (click)="go(link.id)">
-            <span class="mobile-index">0{{ i + 1 }}</span>
+            <span class="mobile-index">{{ i + 1 | pad }}</span>
             {{ t.t(link.key) }}
           </button>
         </li>

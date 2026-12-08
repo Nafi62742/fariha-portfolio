@@ -28,7 +28,7 @@ npm run build      # production build → dist/portfolio/browser (deployed by Ve
 | Framework  | Angular 17, standalone components, signals                |
 | Styling    | SCSS + CSS custom properties (design tokens); Tailwind for occasional utilities |
 | Content    | Typed constants in `src/app/data/profile.data.ts`         |
-| i18n       | `TranslateService` over `src/app/i18n/en.ts` (UI labels)  |
+| i18n       | `TranslateService` over `src/app/i18n/en.ts` (UI labels, page titles, `{placeholder}` tokens) |
 | Motion     | CSS transitions + one shared `IntersectionObserver`       |
 | Icons      | Font Awesome 6 (CDN)                                      |
 | Fonts      | Host Grotesk (display), Inter (body), Azeret Mono (labels) |
@@ -73,12 +73,13 @@ npm run build      # production build → dist/portfolio/browser (deployed by Ve
         │   └── utils/reveal.util.ts      ← scroll-reveal observer
         │
         ├── data/profile.data.ts  ← ALL profile content (mirrors the résumé)
-        ├── i18n/en.ts            ← UI labels only
+        ├── i18n/en.ts            ← every UI string: labels, aria text, page titles
         │
         ├── layout/               ← navbar, footer
         ├── shared/
         │   ├── components/section-header/  ← numbered section heading
         │   ├── models/portfolio.models.ts  ← all domain interfaces
+        │   ├── pipes/pad.pipe.ts           ← `{{ n | pad }}` → zero-padded list numbers
         │   └── presentation/               ← visual config only (no content)
         │       ├── pillars.ts              ← Build·Store·Analyze + which item belongs to which
         │       └── project-flows.ts        ← stage order for project delivery flows
@@ -183,12 +184,22 @@ Light is the default for every visitor until they toggle. An inline script in `i
 
 ---
 
+## Localization & performance conventions
+
+- **No hard-coded UI text.** Everything a visitor or screen reader sees (labels, `aria-label`, `alt`, page titles, the contact-mail subject) comes from `src/app/i18n/en.ts` through `t.t(key, params?)`. Names are injected with `{name}` placeholders, never typed into labels. Profile content stays in `data/profile.data.ts`.
+- **Adding a language later:** create `i18n/<code>.ts` exporting a `TranslationSchema` object, add the code to the `Lang` type and `TRANSLATIONS` in `core/services/translate.service.ts`, and call `translate.use('<code>')`. Lookups read a signal, so every template re-renders on a switch. Translating the profile content would additionally need a per-language copy of `data/profile.data.ts` selected in `PortfolioService`.
+- **Logic never compares display strings.** E.g. the contact section finds the email row by its `mailto:` link, not by the label "Email".
+- **OnPush everywhere.** Every component uses `ChangeDetectionStrategy.OnPush`; state that changes is a signal (`signal`, `computed`, `toSignal`). Derived values used in templates are precomputed fields or `computed()`s, not methods called on every render. Zone event coalescing is on (`app.config.ts`).
+- **Touch devices:** hover-only effects (row shift) are wrapped in `@media (hover: hover)` so taps don't leave them stuck.
+
+---
+
 ## Editing content
 
 | Want to change… | Edit |
 |---|---|
 | Bio, stats, competencies, experience, projects, skills, certifications, publications, education, leadership, contact info | `src/app/data/profile.data.ts` |
-| Headings, buttons, form text, nav labels | `src/app/i18n/en.ts` |
+| Headings, buttons, form text, nav labels, aria/alt text, page titles | `src/app/i18n/en.ts` |
 | Downloadable CV | replace `src/assets/docs/Fariha_Hassan_CV.pdf` (keep the file name) |
 | Portrait | replace `src/assets/images/fariha.jpg` |
 | Page title / SEO | `src/index.html` and the home route `title` in `app.routes.ts` |

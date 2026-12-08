@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 import { AppRoutes } from '@core/constants/app-routes';
@@ -15,6 +15,7 @@ import { Pillar, pillarForExperienceGroup, pillarForProject } from '@shared/pres
 @Component({
   selector: 'app-experience',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [RouterLink, SectionHeaderComponent],
   templateUrl: './experience.html',
   styleUrl: './experience.scss'

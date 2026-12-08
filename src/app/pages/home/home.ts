@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
 import { AboutComponent } from '@pages/home/sections/about/about';
 import { ContactComponent } from '@pages/home/sections/contact/contact';
@@ -17,6 +17,7 @@ import { SkillsComponent } from '@pages/home/sections/skills/skills';
 @Component({
   selector: 'app-home',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     HeroComponent,
     PillarsComponent,

@@ -1,9 +1,10 @@
-import { Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 
 import { PortfolioService } from '@core/services/portfolio.service';
 import { TranslateService } from '@core/services/translate.service';
 import { SectionHeaderComponent } from '@shared/components/section-header/section-header';
 import { Profile } from '@shared/models/portfolio.models';
+import { PadPipe } from '@shared/pipes/pad.pipe';
 
 /**
  * About: short narrative bio alongside core competencies.
@@ -11,7 +12,8 @@ import { Profile } from '@shared/models/portfolio.models';
 @Component({
   selector: 'app-about',
   standalone: true,
-  imports: [SectionHeaderComponent],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [SectionHeaderComponent, PadPipe],
   templateUrl: './about.html',
   styleUrl: './about.scss'
 })

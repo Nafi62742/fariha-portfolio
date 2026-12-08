@@ -1,9 +1,10 @@
-import { Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 
 import { PortfolioService } from '@core/services/portfolio.service';
 import { TranslateService } from '@core/services/translate.service';
 import { Project, SkillGroup } from '@shared/models/portfolio.models';
 import { PILLARS, Pillar, PillarDef } from '@shared/presentation/pillars';
+import { PadPipe } from '@shared/pipes/pad.pipe';
 
 /** A pillar ready to render: only items that exist in the profile data. */
 interface PillarView {
@@ -19,6 +20,8 @@ interface PillarView {
 @Component({
   selector: 'app-pillars',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [PadPipe],
   templateUrl: './pillars.html',
   styleUrl: './pillars.scss'
 })

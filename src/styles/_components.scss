@@ -55,17 +55,23 @@
   }
 }
 
-/* Clickable row: a subtle shift + accent on hover, no box. */
+/* Clickable row: a subtle shift + accent on hover, no box.
+   Hover only on devices that really hover, so taps on phones don't leave
+   a row stuck in its shifted state. */
 .row-link {
   position: relative;
   display: grid;
   transition: color var(--dur-fast) ease, padding var(--dur-base) var(--ease-out);
 
-  &:hover {
-    padding-left: 0.5rem;
+  @media (hover: hover) {
+    &:hover {
+      padding-left: 0.5rem;
 
-    .row-arrow { color: var(--tone, var(--accent)); transform: translateX(0); opacity: 1; }
+      .row-arrow { color: var(--tone, var(--accent)); transform: translateX(0); opacity: 1; }
+    }
   }
+
+  &:focus-visible .row-arrow { color: var(--tone, var(--accent)); transform: translateX(0); opacity: 1; }
 }
 
 .row-arrow {

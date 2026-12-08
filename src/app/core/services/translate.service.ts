@@ -1,74 +1,60 @@
 import { Injectable, signal } from '@angular/core';
 
-import { EN } from '@i18n/en';
+import { EN, TranslationSchema } from '@i18n/en';
 
-type DeepPartial<T> = { [P in keyof T]?: T[P] extends object ? DeepPartial<T[P]> : T[P] };
-type TranslationNode = typeof EN | DeepPartial<typeof EN> | string | string[] | undefined;
+/** Registered UI languages. Add a code here and its labels to `TRANSLATIONS`. */
+export type Lang = 'en';
+
+/** Labels per language; every language must satisfy the English schema. */
+const TRANSLATIONS: Record<Lang, TranslationSchema> = { en: EN };
+
+/** Values substituted into `{placeholder}` tokens. */
+export type TranslateParams = Record<string, string | number>;
 
 /**
- * Service providing i18n translation lookups using dot-notation keys.
- * Currently supports English only; additional languages can be registered via _translations.
+ * Resolves UI labels from `@i18n/*` by dot-notation key.
+ *
+ * Lookups read the `lang` signal, so templates (including OnPush ones)
+ * re-render automatically if the language ever changes.
  */
 @Injectable({ providedIn: 'root' })
 export class TranslateService {
-  private readonly _lang = signal<'en'>('en');
-  private readonly _translations: Record<string, typeof EN> = { en: EN };
+  private readonly _lang = signal<Lang>('en');
+
+  /** Active language code as a read-only signal. */
+  public readonly lang = this._lang.asReadonly();
 
   /**
-   * Returns the current language code.
-   *
-   * @returns The active language code (e.g. 'en')
-   */
-  get currentLang(): string { return this._lang(); }
-
-  /**
-   * Resolves a dot-notation key to its string translation.
-   * Returns the key itself if the translation is not found.
+   * Resolves a key to its label and fills any `{placeholder}` tokens.
+   * Returns the key itself when it is missing, so gaps are visible on screen.
    *
    * @param key - Dot-notation key, e.g. 'nav.about'
-   * @returns The translated string, or the key if not found
+   * @param params - Optional placeholder values, e.g. `{ name: 'Fariha' }`
+   * @returns The translated string
    */
-  public t(key: string): string {
-    const parts: Array<string> = key.split('.');
-    let node: TranslationNode = this._translations[this._lang()] ?? {};
-    for (const part of parts) {
-      if (typeof node === 'object' && node !== null && !Array.isArray(node)) {
-        node = (node as Record<string, TranslationNode>)[part];
-      } else {
+  public t(key: string, params?: TranslateParams): string {
+    let node: unknown = TRANSLATIONS[this._lang()];
+    for (const part of key.split('.')) {
+      node = typeof node === 'object' && node !== null ? (node as Record<string, unknown>)[part] : undefined;
+      if (node === undefined) {
         return key;
       }
-      if (node === undefined) return key;
     }
-    return typeof node === 'string' ? node : key;
+    if (typeof node !== 'string') {
+      return key;
+    }
+    return params
+      ? node.replace(/\{(\w+)\}/g, (token: string, name: string) => (name in params ? String(params[name]) : token))
+      : node;
   }
 
   /**
-   * Resolves a dot-notation key and returns it as a string array.
-   * Returns an empty array if the key does not resolve to an array.
+   * Switches the UI language.
    *
-   * @param key - Dot-notation key, e.g. 'hero.roles'
-   * @returns Array of strings at the given key
+   * @param lang - A registered language code
    */
-  public tArray(key: string): Array<string> {
-    const parts: Array<string> = key.split('.');
-    let node: TranslationNode = this._translations[this._lang()] ?? {};
-    for (const part of parts) {
-      if (typeof node === 'object' && node !== null && !Array.isArray(node)) {
-        node = (node as Record<string, TranslationNode>)[part];
-      } else {
-        return [];
-      }
-    }
-    return Array.isArray(node) ? node : [];
-  }
-
-  /**
-   * Returns the entire translation section object for a given top-level key.
-   *
-   * @param key - A top-level key of the EN translation object
-   * @returns The translation section object
-   */
-  public section<K extends keyof typeof EN>(key: K): (typeof EN)[K] {
-    return (this._translations[this._lang()] as typeof EN)[key];
+  public use(lang: Lang): void {
+    this._lang.set(lang);
+    document.documentElement.lang = lang;
   }
 }

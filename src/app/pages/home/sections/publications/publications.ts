@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 import { AppRoutes } from '@core/constants/app-routes';
@@ -13,6 +13,7 @@ import { Publication } from '@shared/models/portfolio.models';
 @Component({
   selector: 'app-publications',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [RouterLink, SectionHeaderComponent],
   templateUrl: './publications.html',
   styleUrl: './publications.scss'

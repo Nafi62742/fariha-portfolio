@@ -156,6 +156,8 @@
   &.is-open {
     grid-template-rows: 1fr;
     border-top-color: var(--border);
+    // Opaque so the page behind doesn't show through the blurred bar.
+    background: var(--bg);
   }
 
   @media (min-width: 1080px) { display: none; }
@@ -164,6 +166,12 @@
 .mobile-list {
   overflow: hidden;
   min-height: 0;
+
+  // Short/landscape screens: let the open menu scroll instead of clipping.
+  .is-open & {
+    max-height: calc(100dvh - var(--nav-height));
+    overflow-y: auto;
+  }
 
   .is-open & { padding-block: 0.75rem 1.5rem; }
 }

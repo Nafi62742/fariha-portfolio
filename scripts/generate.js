@@ -53,7 +53,7 @@ export class ${pascal}Service {}
 const dir = TARGETS[kind](name);
 const isSection = kind === 'section';
 
-write(path.join(dir, `${name}.ts`), `import { Component, inject } from '@angular/core';
+write(path.join(dir, `${name}.ts`), `import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 
 import { TranslateService } from '@core/services/translate.service';${isSection ? `
 import { SectionHeaderComponent } from '@shared/components/section-header/section-header';` : ''}
@@ -64,6 +64,7 @@ import { SectionHeaderComponent } from '@shared/components/section-header/sectio
 @Component({
   selector: 'app-${name}',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [${isSection ? 'SectionHeaderComponent' : ''}],
   templateUrl: './${name}.html',
   styleUrl: './${name}.scss'
@@ -74,9 +75,12 @@ export class ${pascal}Component {
 `);
 
 write(path.join(dir, `${name}.html`), isSection
-  ? `<section class="section">
-  <div class="container">
-    <app-section-header index="00" label="${pascal}" title="${pascal}" />
+  ? `<!-- Add '${name}.label' and '${name}.title' to src/app/i18n/en.ts -->
+<section class="section">
+  <div class="container split">
+    <app-section-header index="00" [label]="t.t('${name}.label')" [title]="t.t('${name}.title')" />
+
+    <div class="content"></div>
   </div>
 </section>
 `
