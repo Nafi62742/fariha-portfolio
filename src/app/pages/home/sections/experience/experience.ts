@@ -6,6 +6,7 @@ import { PortfolioService } from '@core/services/portfolio.service';
 import { TranslateService } from '@core/services/translate.service';
 import { SectionHeaderComponent } from '@shared/components/section-header/section-header';
 import { Experience, Project } from '@shared/models/portfolio.models';
+import { Pillar, pillarForExperienceGroup, pillarForProject } from '@shared/presentation/pillars';
 
 /**
  * Experience: current role with grouped responsibilities and the client
@@ -27,6 +28,12 @@ export class ExperienceComponent {
 
   /** Roles, most recent first. */
   public readonly experiences: Array<Experience> = this.portfolio.getExperiences();
+
+  /** Pillar lookup for bullet groups (colour coding). */
+  public readonly groupPillar: (title: string) => Pillar = pillarForExperienceGroup;
+
+  /** Pillar lookup for projects (colour coding). */
+  public readonly projectPillar: (project: Project) => Pillar = pillarForProject;
 
   /** Client engagements delivered in the current role. */
   public readonly engagements: Array<Project> = this.portfolio

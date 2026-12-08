@@ -6,6 +6,8 @@ import { PortfolioService } from '@core/services/portfolio.service';
 import { TranslateService } from '@core/services/translate.service';
 import { SectionHeaderComponent } from '@shared/components/section-header/section-header';
 import { Project } from '@shared/models/portfolio.models';
+import { Pillar, pillarForProject } from '@shared/presentation/pillars';
+import { ProjectFlow, flowForProject } from '@shared/presentation/project-flows';
 
 /** Project tab keys. */
 type ProjectTab = Project['category'];
@@ -41,9 +43,26 @@ export class ProjectsComponent {
   public readonly featured = computed<Project | null>(() =>
     this.all.find((p: Project) => p.category === this.tab() && p.featured) ?? null);
 
+  /** Delivery flow of the featured project, if it has one. */
+  public readonly flow = computed<ProjectFlow | null>(() => {
+    const f: Project | null = this.featured();
+    return f ? flowForProject(f) : null;
+  });
+
+  /** Index of the selected flow stage (`-1` = the continuous lane). */
+  public readonly stage = signal<number>(0);
+
   /** Non-featured projects of the selected tab. */
   public readonly rest = computed<Array<Project>>(() =>
     this.all.filter((p: Project) => p.category === this.tab() && !p.featured));
+
+  /**
+   * @param project - Project to classify
+   * @returns Its pillar, used for colour coding.
+   */
+  public pillar(project: Project): Pillar {
+    return pillarForProject(project);
+  }
 
   /**
    * @param key - Tab key

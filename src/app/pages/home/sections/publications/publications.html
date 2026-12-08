@@ -1,35 +1,30 @@
 <section class="section">
-  <div class="container">
+  <div class="container split">
     <app-section-header
       index="05"
       [label]="t.t('publications.label')"
       [title]="t.t('publications.title')"
       [subtitle]="t.t('publications.subtitle')" />
 
-    <ol class="list">
+    <ol class="rows list">
       @for (pub of publications; track pub.slug; let i = $index) {
         <li class="reveal" [style.transition-delay.ms]="i * 90">
-          <a class="card card--interactive item" [routerLink]="[publicationRoute, pub.slug]">
-            <div class="item-side">
-              <span class="year">{{ pub.year }}</span>
-              <span class="icon-tile" [class.icon-tile--teal]="i % 2 === 1"><i class="fa-solid" [class]="pub.icon"></i></span>
-            </div>
-            <div class="item-main">
-              <div class="meta-row">
-                <span class="chip chip--accent">{{ pub.kind }}</span>
+          <a class="row-link item" [routerLink]="[publicationRoute, pub.slug]">
+            <span class="year">{{ pub.year }}</span>
+            <span class="item-main">
+              <span class="meta-row">
+                <span class="kind">{{ pub.kind }}</span>
                 <span class="venue">{{ pub.venue }}</span>
-              </div>
-              <h3 class="title">{{ pub.title }}</h3>
-              <p class="abstract">{{ pub.abstract }}</p>
-              <div class="footer-row">
-                <div class="chip-list">
-                  @for (kw of pub.keywords.slice(0, 4); track kw) {
-                    <span class="chip">{{ kw }}</span>
-                  }
-                </div>
-                <span class="link-arrow">{{ t.t('publications.read_more') }} <i class="fa-solid fa-arrow-right"></i></span>
-              </div>
-            </div>
+              </span>
+              <span class="title">{{ pub.title }}</span>
+              <span class="abstract">{{ pub.abstract }}</span>
+              <span class="tags">
+                @for (kw of pub.keywords.slice(0, 4); track kw) {
+                  <span>{{ kw }}</span>
+                }
+              </span>
+              <span class="link-arrow">{{ t.t('publications.read_more') }} <i class="fa-solid fa-arrow-right"></i></span>
+            </span>
           </a>
         </li>
       }

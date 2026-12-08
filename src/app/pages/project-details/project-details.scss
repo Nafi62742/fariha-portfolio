@@ -4,5 +4,63 @@
   font-size: 1rem;
   color: var(--text-2);
 
-  strong { color: var(--accent-2); font-weight: 600; }
+  strong { color: var(--tone); font-weight: 600; }
+}
+
+
+/* Delivery flow (projects with a flow, e.g. Kafka) ------------------ */
+.flow-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.flow-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 1rem;
+  padding-bottom: 1.25rem;
+
+  // Vertical connector between nodes.
+  &:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    left: 17px;
+    top: 36px;
+    bottom: 0;
+    width: 1px;
+    background: var(--border-strong);
+  }
+
+  &:last-child { padding-bottom: 0; }
+}
+
+.flow-node {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--tone);
+  color: var(--bg);
+  font-size: 0.8rem;
+
+  .is-lane & {
+    background: var(--bg);
+    color: var(--tone);
+    border: 1px dashed var(--tone);
+  }
+}
+
+.flow-body p {
+  margin-top: 0.2rem;
+  line-height: 1.7;
+}
+
+.flow-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tone);
 }

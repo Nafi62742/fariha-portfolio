@@ -55,7 +55,7 @@ npm run build      # production build → dist/portfolio/browser (deployed by Ve
     ├── styles/
     │   ├── _tokens.scss          ← colour/typography/spacing tokens for dark + light
     │   ├── _base.scss            ← element resets & typography (inside @layer base)
-    │   ├── _components.scss      ← .container .section .card .btn .chip .icon-tile .eyebrow …
+    │   ├── _components.scss      ← .container .section .split .rows .row-link .tags .btn .eyebrow …
     │   └── _animations.scss      ← .reveal, .fade-up, delays, reduced-motion
     ├── assets/
     │   ├── docs/Fariha_Hassan_CV.pdf   ← downloadable CV
@@ -78,13 +78,16 @@ npm run build      # production build → dist/portfolio/browser (deployed by Ve
         ├── layout/               ← navbar, footer
         ├── shared/
         │   ├── components/section-header/  ← numbered section heading
-        │   └── models/portfolio.models.ts  ← all domain interfaces
+        │   ├── models/portfolio.models.ts  ← all domain interfaces
+        │   └── presentation/               ← visual config only (no content)
+        │       ├── pillars.ts              ← Build·Store·Analyze + which item belongs to which
+        │       └── project-flows.ts        ← stage order for project delivery flows
         │
         └── pages/
             ├── _detail-layout.scss          ← shared styles for detail pages
             ├── home/
             │   ├── home.ts / home.html      ← assembles the sections
-            │   └── sections/                ← hero, about, experience, projects,
+            │   └── sections/                ← hero, pillars, about, experience, projects,
             │                                   skills, publications, education, contact
             ├── project-details/             ← /project/:slug
             └── publication-details/         ← /publication/:slug
@@ -109,16 +112,17 @@ ScrollService (signal) ──► navbar active link, scroll restore after detail
 
 ## Home page sections (DOM + nav order)
 
-| # | id             | Content                                                     | Background |
-|---|----------------|-------------------------------------------------------------|------------|
-| — | `hero`         | Name, positioning, summary, CTAs, portrait, proof strip     | grid + glow |
-| 01 | `about`       | Bio + core competencies                                     | base |
-| 02 | `experience`  | Current role (grouped responsibilities) + client engagements | alt |
-| 03 | `projects`    | Tabs: client engagements (featured Kafka case) / personal   | base |
-| 04 | `skills`      | Six skill groups from the résumé                            | alt |
-| 05 | `publications`| ICCIT 2025 paper + B.Sc. thesis                             | base |
-| 06 | `education`   | Degrees, certifications, leadership timeline                | alt |
-| 07 | `contact`     | Channels, socials, Web3Forms form (idle/sending/success/error) | base |
+| # | id             | Content                                                     | Layout |
+|---|----------------|-------------------------------------------------------------|--------|
+| — | `hero`         | Name, positioning, summary, CTAs, portrait + caption, KPI figures | full width, dot pattern |
+| — | *(pillars)*    | Build · Store · Analyze band (not in nav, no id)            | three ruled columns |
+| 01 | `about`       | Lead paragraph, bio, numbered competencies                  | split |
+| 02 | `experience`  | Current role (grouped responsibilities) + client engagement index | split |
+| 03 | `projects`    | Tabs: client engagements (featured Kafka case with interactive delivery flow) / personal, as an index | split |
+| 04 | `skills`      | Six skill groups drawn as open schema tables + tone legend  | split |
+| 05 | `publications`| ICCIT 2025 paper + B.Sc. thesis                             | split |
+| 06 | `education`   | Degrees, certifications, leadership timeline                | split |
+| 07 | `contact`     | Channels, socials, Web3Forms form (idle/sending/success/error) | full width, dot pattern |
 
 `SECTION_IDS` in `core/constants/app-routes.ts` must match these ids and order.
 
@@ -126,35 +130,56 @@ ScrollService (signal) ──► navbar active link, scroll restore after detail
 
 ## Design system
 
-**Direction:** calm, editorial and enterprise-professional — matching a technical/project-coordination profile. One accent pair (periwinkle blue + teal), generous whitespace, numbered section headers, mono eyebrow labels.
+**Direction:** "Blueprint", editorial. Calm and enterprise-professional, laid out like a well-typeset report rather than a dashboard: **no boxed cards, pills or icon tiles**. Content is separated by whitespace, hairline rules (`--border` / `--border-strong`) and type scale. Navy and cobalt carry the engineering/data side; amber marks business & delivery highlights. Each home section is a `.split`: a sticky left rail (`app-section-header`: number, label, title) and content flowing on the right. Mono eyebrow labels, a faint dot pattern behind the hero/contact/detail pages, one page background (no alternating bands).
+
+### Pillar colour coding (Build · Store · Analyze)
+
+Fariha's profile spans three lenses, and content is colour-coded by them site-wide:
+
+| Pillar | Meaning | Tone token (dark / light) | Applied to |
+|---|---|---|---|
+| **Build** | software development | `--tone-build` `#5ec8f2` / `#0369a1` | personal projects, AI & Automation skills |
+| **Store** | database engineering | `--tone-store` `#4d8dff` / `#1d4ed8` | Oracle engagements, Data/Platform skills, Database operations |
+| **Analyze** | business analysis & delivery | `--tone-analyze` `#fbbf24` / `#b45309` | Kafka engagement, Business/Tools/Methods skills, coordination & documentation work |
+
+Mechanics: add `tone-build | tone-store | tone-analyze` to an element; descendants read `--tone` / `--tone-soft` (`.tone-dot`, `.tone-bar`, `.tags--tone`, `.link-arrow`, rules, bullets, labels). The mapping lives in `shared/presentation/pillars.ts`, keyed by existing titles/types; the pillar band only shows skill names that exist in the data.
+
+### Signature components
+
+- **KPI figures** (hero): a ruled row of large tabular numerals split by vertical hairlines, amber metric underline (2×2 on phones).
+- **Schema tables** (skills): each group is an open "table": tone bar, title, snake_case name, row count, `# | skill` header rule and numbered hairline rows.
+- **Delivery flow** (projects): `shared/presentation/project-flows.ts` re-orders a project's existing contributions into stages + a "throughout" lane. On the home page it's an interactive stepper (click/hover/focus a stage; vertical on phones); on the detail page it's a vertical timeline. Projects without a flow fall back to a ruled list.
+- **Indexes** (projects, engagements, publications): `.rows` of `.row-link`s: number/client/year in a narrow column, title + summary, an arrow that slides in on hover.
 
 ### Tokens (`src/styles/_tokens.scss`)
 
 | Token | Dark | Light | Use |
 |---|---|---|---|
-| `--bg` / `--bg-alt` | `#0b1020` / `#0e1427` | `#f7f7f3` / `#efefe9` | page / alternating sections |
-| `--surface` / `--surface-2` | `#121a2e` / `#172038` | `#ffffff` / `#f4f4f0` | cards / insets |
-| `--text` / `--text-2` / `--text-3` | `#e8ecf5` / `#a6b0c4` / `#737e95` | `#0f1b2d` / `#46526a` / `#6d778a` | headings / body / meta |
-| `--accent` | `#7c9cff` | `#2f55d4` | primary actions, links, eyebrows |
-| `--accent-2` | `#3fd5c4` | `#0e8a7e` | secondary highlights, client names |
-| `--gradient` | accent → accent-2 | accent → accent-2 | name headline, portrait frame, monogram |
+| `--bg` / `--bg-alt` | `#0a1428` / `#0c1830` | `#f6f8fb` / `#edf1f7` | page / spare tint |
+| `--surface` / `--surface-2` | `#10203d` / `#142749` | `#ffffff` / `#f3f6fb` | navbar menu, raised elements |
+| `--text` / `--text-2` / `--text-3` | `#e9effa` / `#a7b5cc` / `#7486a3` | `#0b1b33` / `#42526b` / `#6b7a90` | headings / body / meta |
+| `--accent` (cobalt) | `#4d8dff` | `#1d4ed8` | primary actions, links, eyebrows |
+| `--accent-2` (amber) | `#fbbf24` | `#b45309` | business/delivery highlights (metric underlines, years, numbering, current dates) |
+| `--gradient` | `#4d8dff → #8ec5ff` | `#1d4ed8 → #3b82f6` | hero headline, monogram |
 
 Components only read tokens — never hard-code colours — so both themes stay correct.
 
 ### Building blocks (`src/styles/_components.scss`)
 
-`.container` · `.section` / `.section--alt` · `.eyebrow` · `.card` / `.card--interactive` · `.btn` + `--primary` / `--ghost` / `--sm` · `.icon-btn` · `.chip` + `--accent` / `--teal` · `.chip-list` · `.icon-tile` (+ `--teal`) · `.link-arrow` · `.text-gradient` · `.status-dot` · `.bg-grid` · `.sr-only`
+`.container` · `.section` (top hairline) · `.split` (rail + content) · `.eyebrow` / `.kicker` · `.rows` (hairline list) · `.row-link` + `.row-arrow` (clickable row) · `.tags` / `.tags--tone` (inline "A / B / C" list) · `.btn` + `--primary` / `--sm` · `.text-link` (underlined secondary action) · `.icon-btn` (bare) · `.link-arrow` · `.tone-build|store|analyze` · `.tone-dot` · `.tone-bar` · `.text-gradient` · `.status-dot` · `.bg-dots` · `.sr-only`
+
+Don't reintroduce bordered/filled containers for content. Group with whitespace and a rule instead; one primary button per view, other actions as `.text-link`.
 
 ### Motion
 
 - Add `reveal` to fade/slide an element in on scroll; stagger with `delay-1…8` or `[style.transition-delay.ms]`.
 - Content that mounts after load (e.g. switching project tabs) uses `fade-up` instead, because the observer has already run.
-- Avoid putting `reveal` directly on a `card--interactive` (the reveal transition would override the hover transition) — wrap it instead.
+- Avoid putting `reveal` directly on a `.row-link` (the reveal transition would override the hover transition). Put it on the wrapping `<li>` instead.
 - `prefers-reduced-motion` disables all motion.
 
 ### Theme
 
-Dark is the default; the OS preference is used when nothing is saved. An inline script in `index.html` sets `data-theme` before first paint (no flash); `ThemeService` mirrors it and persists toggles to `localStorage['portfolio-theme']`.
+Light is the default for every visitor until they toggle. An inline script in `index.html` applies a saved choice before first paint (no flash); `ThemeService` mirrors it and persists toggles to `localStorage['portfolio-theme']`. In `_tokens.scss` the light values sit on `:root`, so light is also the CSS fallback.
 
 ---
 
