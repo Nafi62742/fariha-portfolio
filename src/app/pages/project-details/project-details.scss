@@ -7,8 +7,6 @@
   strong { color: var(--tone); font-weight: 600; }
 }
 
-.block-title,
-.checklist i { color: var(--tone); }
 
 /* Delivery flow (projects with a flow, e.g. Kafka) ------------------ */
 .flow-list {
@@ -30,7 +28,7 @@
     left: 17px;
     top: 36px;
     bottom: 0;
-    width: 2px;
+    width: 1px;
     background: var(--border-strong);
   }
 
@@ -44,11 +42,11 @@
   height: 36px;
   border-radius: 50%;
   background: var(--tone);
-  color: var(--surface);
+  color: var(--bg);
   font-size: 0.8rem;
 
   .is-lane & {
-    background: var(--tone-soft);
+    background: var(--bg);
     color: var(--tone);
     border: 1px dashed var(--tone);
   }

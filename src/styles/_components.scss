@@ -1,7 +1,7 @@
 /* ── Shared UI building blocks ─────────────────────────────────────
-   Small, composable classes reused across sections. Kept outside
-   Tailwind layers so they are never purged and utilities can still
-   override them.
+   Editorial, open layout: content is separated by whitespace, hairline
+   rules and typography — never by boxed cards. Kept outside Tailwind
+   layers so they are never purged and utilities can still override.
    ────────────────────────────────────────────────────────────────── */
 
 /* Layout ---------------------------------------------------------- */
@@ -15,24 +15,90 @@
 .section {
   position: relative;
   padding-block: var(--section-py);
+  border-top: 1px solid var(--border);
 }
 
-.section--alt {
-  background: var(--bg-alt);
-  border-block: 1px solid var(--border);
+/* Sticky left rail (section header) + flowing content on the right. */
+.split {
+  display: grid;
+  gap: 2.5rem;
+
+  @media (min-width: 1024px) {
+    grid-template-columns: 300px minmax(0, 1fr);
+    gap: 4.5rem;
+  }
 }
 
-/* Eyebrow label (mono, uppercase) --------------------------------- */
-.eyebrow {
+/* Eyebrow / kicker labels (mono, uppercase) ----------------------- */
+.eyebrow,
+.kicker {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--accent);
+}
+
+.eyebrow { color: var(--accent); }
+.kicker  { color: var(--text-3); }
+
+/* Hairline row lists ---------------------------------------------- */
+/* A vertical list whose items are separated by hairlines. */
+.rows {
+  border-top: 1px solid var(--border-strong);
+
+  > * {
+    border-bottom: 1px solid var(--border);
+  }
+}
+
+/* Clickable row: a subtle shift + accent on hover, no box. */
+.row-link {
+  position: relative;
+  display: grid;
+  transition: color var(--dur-fast) ease, padding var(--dur-base) var(--ease-out);
+
+  &:hover {
+    padding-left: 0.5rem;
+
+    .row-arrow { color: var(--tone, var(--accent)); transform: translateX(0); opacity: 1; }
+  }
+}
+
+.row-arrow {
+  align-self: center;
+  color: var(--text-3);
+  opacity: 0.5;
+  transform: translateX(-4px);
+  transition: all var(--dur-base) var(--ease-out);
+}
+
+/* Inline tag list (replaces pill chips): "Oracle / RMAN / SQL" ----- */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 0;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.7;
+  color: var(--text-2);
+
+  // Separator trails each item (kept on the same line), so a wrapped
+  // line never starts with a stray "/".
+  > * { white-space: nowrap; }
+
+  > :not(:last-child)::after {
+    content: '/';
+    margin-inline: 0.55rem;
+    color: var(--border-strong);
+  }
+}
+
+.tags--tone {
+  color: var(--tone, var(--accent));
 }
 
 /* Buttons --------------------------------------------------------- */
@@ -49,7 +115,7 @@
   font-weight: 600;
   white-space: nowrap;
   transition: transform var(--dur-fast) ease, background-color var(--dur-base) ease,
-    border-color var(--dur-base) ease, color var(--dur-base) ease, box-shadow var(--dur-base) ease;
+    color var(--dur-base) ease;
 
   &:hover { transform: translateY(-1px); }
   &:active { transform: translateY(0); }
@@ -61,20 +127,8 @@
 .btn--primary {
   background: var(--accent);
   color: var(--accent-ink);
-  box-shadow: 0 8px 24px -10px var(--accent);
 
   &:hover { background: var(--accent-strong); }
-}
-
-.btn--ghost {
-  background: transparent;
-  border-color: var(--border-strong);
-  color: var(--text);
-
-  &:hover {
-    border-color: var(--accent);
-    color: var(--accent);
-  }
 }
 
 .btn--sm {
@@ -83,95 +137,42 @@
   font-size: 0.8125rem;
 }
 
-.icon-btn {
-  display: inline-grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  border-radius: var(--radius-full);
-  border: 1px solid var(--border);
-  color: var(--text-2);
-  transition: all var(--dur-base) ease;
+/* Underlined text action (secondary actions, no outline box). */
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.35em;
+  transition: color var(--dur-fast) ease, text-decoration-color var(--dur-fast) ease;
 
   &:hover {
     color: var(--accent);
-    border-color: var(--accent);
-    transform: translateY(-1px);
+    text-decoration-color: currentColor;
   }
+
+  i { font-size: 0.8em; }
 }
 
-/* Card ------------------------------------------------------------ */
-.card {
-  position: relative;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sm);
-  transition: border-color var(--dur-base) ease, transform var(--dur-base) var(--ease-out),
-    box-shadow var(--dur-base) ease, background-color var(--dur-base) ease;
-}
-
-.card--interactive {
-  cursor: pointer;
+/* Bare icon button (theme toggle, socials). */
+.icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-full);
+  color: var(--text-2);
+  transition: color var(--dur-fast) ease, background-color var(--dur-fast) ease;
 
   &:hover {
-    border-color: var(--border-strong);
-    transform: translateY(-3px);
-    box-shadow: var(--shadow-md);
+    color: var(--accent);
+    background: var(--accent-soft);
   }
-}
-
-/* Chip ------------------------------------------------------------ */
-.chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.3rem 0.7rem;
-  border-radius: var(--radius-full);
-  border: 1px solid var(--border);
-  background: var(--surface-2);
-  color: var(--text-2);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 500;
-  line-height: 1.3;
-  white-space: nowrap;
-}
-
-.chip--accent {
-  background: var(--accent-soft);
-  border-color: transparent;
-  color: var(--accent);
-}
-
-.chip--warm {
-  background: var(--accent-2-soft);
-  border-color: transparent;
-  color: var(--accent-2);
-}
-
-.chip-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-}
-
-/* Icon tile ------------------------------------------------------- */
-.icon-tile {
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-  width: 44px;
-  height: 44px;
-  border-radius: var(--radius-md);
-  background: var(--tone-soft, var(--accent-soft));
-  color: var(--tone, var(--accent));
-  font-size: 1.05rem;
-}
-
-.icon-tile--warm {
-  background: var(--accent-2-soft);
-  color: var(--accent-2);
 }
 
 /* Text link with arrow -------------------------------------------- */
@@ -181,7 +182,7 @@
   gap: 0.45rem;
   font-size: 0.875rem;
   font-weight: 600;
-  color: var(--accent);
+  color: var(--tone, var(--accent));
 
   i { transition: transform var(--dur-base) var(--ease-out); }
   &:hover i { transform: translateX(3px); }
@@ -198,6 +199,8 @@
 /* Status dot (pulsing) -------------------------------------------- */
 .status-dot {
   position: relative;
+  display: inline-block;
+  flex-shrink: 0;
   width: 8px;
   height: 8px;
   border-radius: 50%;
@@ -213,7 +216,7 @@
   }
 }
 
-/* Background dot pattern --------------------------------------- */
+/* Background dot pattern ------------------------------------------ */
 .bg-dots {
   position: absolute;
   inset: 0;
@@ -226,22 +229,25 @@
 
 /* Pillar tones ---------------------------------------------------
    Add `tone-build | tone-store | tone-analyze` to an element; children
-   read `--tone` / `--tone-soft` (icon tiles, chips, bullets, borders). */
+   read `--tone` / `--tone-soft` (markers, tags, bullets, rules). */
 .tone-build   { --tone: var(--tone-build);   --tone-soft: var(--tone-build-soft); }
 .tone-store   { --tone: var(--tone-store);   --tone-soft: var(--tone-store-soft); }
 .tone-analyze { --tone: var(--tone-analyze); --tone-soft: var(--tone-analyze-soft); }
-
-.chip--tone {
-  background: var(--tone-soft, var(--accent-soft));
-  border-color: transparent;
-  color: var(--tone, var(--accent));
-}
 
 .tone-dot {
   display: inline-block;
   flex-shrink: 0;
   width: 8px;
   height: 8px;
+  border-radius: 2px;
+  background: var(--tone, var(--accent));
+}
+
+/* Short coloured bar used as a column marker. */
+.tone-bar {
+  display: block;
+  width: 28px;
+  height: 3px;
   border-radius: 2px;
   background: var(--tone, var(--accent));
 }

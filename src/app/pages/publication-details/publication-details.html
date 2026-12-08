@@ -8,13 +8,11 @@
       </a>
 
       <header class="hero">
-        <div class="hero-head">
-          <span class="icon-tile icon-tile--warm"><i class="fa-solid" [class]="p.icon"></i></span>
-          <div class="meta-row">
-            <span class="chip chip--accent">{{ p.kind }}</span>
-            <span class="chip">{{ p.year }}</span>
-          </div>
-        </div>
+        <p class="meta-row">
+          <span class="tone-bar"></span>
+          <span class="meta-primary">{{ p.kind }}</span>
+          <span class="kicker">{{ p.year }}</span>
+        </p>
         <h1 class="title pub-title">{{ p.title }}</h1>
         <p class="lede">{{ p.authors }} · {{ p.venue }}</p>
 
@@ -29,13 +27,13 @@
 
       <div class="grid">
         <div class="main">
-          <section class="card block">
+          <section class="block">
             <h2 class="block-title"><i class="fa-solid fa-quote-left"></i>{{ t.t('publications.abstract') }}</h2>
             <p class="prose abstract">{{ p.abstract }}</p>
           </section>
 
           @if (p.overview) {
-            <section class="card block">
+            <section class="block">
               <h2 class="block-title"><i class="fa-solid fa-align-left"></i>{{ t.t('publications.overview') }}</h2>
               <p class="prose">{{ p.overview }}</p>
             </section>
@@ -43,7 +41,7 @@
         </div>
 
         <aside class="side">
-          <section class="card block">
+          <section class="block">
             <h2 class="block-title"><i class="fa-solid fa-circle-info"></i>{{ t.t('publications.details') }}</h2>
             <dl class="facts">
               <div><dt>{{ t.t('publications.venue') }}</dt><dd>{{ p.venue }}</dd></div>
@@ -52,13 +50,13 @@
             </dl>
           </section>
 
-          <section class="card block">
+          <section class="block">
             <h2 class="block-title"><i class="fa-solid fa-tags"></i>{{ t.t('publications.keywords') }}</h2>
-            <div class="chip-list">
+            <ul class="tags">
               @for (kw of p.keywords; track kw) {
-                <span class="chip">{{ kw }}</span>
+                <li>{{ kw }}</li>
               }
-            </div>
+            </ul>
           </section>
         </aside>
       </div>

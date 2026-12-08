@@ -1,30 +1,28 @@
-<section class="section section--alt">
-  <div class="container">
-    <div class="head">
-      <app-section-header
-        index="04"
-        [label]="t.t('skills.label')"
-        [title]="t.t('skills.title')"
-        [subtitle]="t.t('skills.subtitle')" />
+<section class="section">
+  <div class="container split">
+    <app-section-header
+      index="04"
+      [label]="t.t('skills.label')"
+      [title]="t.t('skills.title')"
+      [subtitle]="t.t('skills.subtitle')" />
 
+    <div class="content">
       <ul class="legend reveal">
         @for (p of legend; track p) {
           <li [class]="'tone-' + p"><span class="tone-dot"></span>{{ t.t('pillars.' + p + '_title') }}</li>
         }
       </ul>
-    </div>
 
-    <div class="grid">
-      @for (table of tables; track table.title; let i = $index) {
-        <div class="reveal" [style.transition-delay.ms]="(i % 3) * 80">
-          <article class="card table" [class]="'tone-' + table.pillar">
+      <div class="grid">
+        @for (table of tables; track table.title; let i = $index) {
+          <article class="table reveal" [class]="'tone-' + table.pillar" [style.transition-delay.ms]="(i % 2) * 80">
             <header class="table-head">
-              <span class="icon-tile"><i class="fa-solid" [class]="table.icon"></i></span>
-              <div class="table-heading">
-                <h3 class="table-title">{{ table.title }}</h3>
+              <span class="tone-bar"></span>
+              <h3 class="table-title">{{ table.title }}</h3>
+              <p class="table-meta">
                 <code class="table-name">{{ table.name }}</code>
-              </div>
-              <span class="table-count">{{ table.skills.length }} {{ t.t('skills.rows') }}</span>
+                <span class="table-count">{{ table.skills.length }} {{ t.t('skills.rows') }}</span>
+              </p>
             </header>
 
             <div class="table-cols" aria-hidden="true">
@@ -40,8 +38,8 @@
               }
             </ol>
           </article>
-        </div>
-      }
+        }
+      </div>
     </div>
   </div>
 </section>

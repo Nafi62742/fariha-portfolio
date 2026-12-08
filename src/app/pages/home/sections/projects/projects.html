@@ -1,12 +1,12 @@
 <section class="section">
-  <div class="container">
-    <div class="head">
-      <app-section-header
-        index="03"
-        [label]="t.t('projects.label')"
-        [title]="t.t('projects.title')"
-        [subtitle]="t.t('projects.subtitle')" />
+  <div class="container split">
+    <app-section-header
+      index="03"
+      [label]="t.t('projects.label')"
+      [title]="t.t('projects.title')"
+      [subtitle]="t.t('projects.subtitle')" />
 
+    <div class="content">
       <div class="tabs reveal" role="tablist">
         @for (item of tabs; track item.key) {
           <button
@@ -21,90 +21,86 @@
           </button>
         }
       </div>
-    </div>
 
-    @if (featured(); as f) {
-      <article class="card featured fade-up" [class]="'tone-' + pillar(f)">
-        <div class="featured-main">
-          <div class="meta-row">
-            <span class="chip chip--tone"><i class="fa-solid fa-star"></i>{{ t.t('projects.featured') }}</span>
-            <span class="chip">{{ f.type }}</span>
-          </div>
-          <h3 class="featured-title">
-            <a [routerLink]="[projectRoute, f.slug]">{{ f.name }}</a>
-          </h3>
-          @if (f.client) {
-            <p class="client"><span>{{ t.t('projects.client') }}</span> {{ f.client }}</p>
-          }
-          <p class="featured-summary">{{ f.summary }}</p>
-          <a class="link-arrow" [routerLink]="[projectRoute, f.slug]">{{ t.t('projects.view_details') }} <i class="fa-solid fa-arrow-right"></i></a>
-        </div>
-
-        @if (flow(); as fl) {
-          <div class="flow">
-            <div class="flow-head">
-              <span class="flow-title">{{ t.t('projects.flow.title') }}</span>
-              <span class="flow-hint">{{ t.t('projects.flow.hint') }}</span>
-            </div>
-
-            <ol class="stages">
-              @for (step of fl.stages; track step.labelKey; let i = $index) {
-                <li class="stage" [class.is-active]="stage() === i">
-                  <button type="button" class="stage-btn" [attr.aria-pressed]="stage() === i"
-                    (click)="stage.set(i)" (mouseenter)="stage.set(i)" (focus)="stage.set(i)">
-                    <span class="stage-node"><i class="fa-solid" [class]="step.icon"></i></span>
-                    <span class="stage-num">0{{ i + 1 }}</span>
-                    <span class="stage-label">{{ t.t(step.labelKey) }}</span>
-                  </button>
-                </li>
-              }
-            </ol>
-
-            <button type="button" class="lane" [class.is-active]="stage() === -1" [attr.aria-pressed]="stage() === -1"
-              (click)="stage.set(-1)" (mouseenter)="stage.set(-1)" (focus)="stage.set(-1)">
-              <i class="fa-solid" [class]="fl.lane.icon"></i>
-              <span class="lane-label">{{ t.t(fl.lane.labelKey) }}</span>
-              <span class="lane-when">{{ t.t('projects.flow.throughout') }}</span>
-            </button>
-
-            <p class="stage-detail" aria-live="polite">
-              {{ f.contributions[stage() === -1 ? fl.lane.item : fl.stages[stage()].item] }}
+      @if (featured(); as f) {
+        <article class="featured fade-up" [class]="'tone-' + pillar(f)">
+          <div class="featured-main">
+            <p class="meta-row">
+              <span class="featured-flag"><i class="fa-solid fa-star"></i>{{ t.t('projects.featured') }}</span>
+              <span class="kicker">{{ f.type }}</span>
             </p>
-          </div>
-        } @else {
-          <ul class="featured-points">
-            @for (point of f.contributions.slice(0, 4); track $index) {
-              <li><i class="fa-solid fa-check"></i><span>{{ point }}</span></li>
+            <h3 class="featured-title">
+              <a [routerLink]="[projectRoute, f.slug]">{{ f.name }}</a>
+            </h3>
+            @if (f.client) {
+              <p class="client"><span>{{ t.t('projects.client') }}</span> {{ f.client }}</p>
             }
-          </ul>
-        }
-      </article>
-    }
+            <p class="featured-summary">{{ f.summary }}</p>
+            <a class="link-arrow" [routerLink]="[projectRoute, f.slug]">{{ t.t('projects.view_details') }} <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
 
-    <div class="grid">
-      @for (p of rest(); track p.slug; let i = $index) {
-        <a
-          class="card card--interactive project fade-up"
-          [class]="'tone-' + pillar(p)"
-          [style.animation-delay.ms]="i * 60"
-          [routerLink]="[projectRoute, p.slug]">
-          <div class="project-top">
-            <span class="icon-tile"><i class="fa-solid" [class]="p.icon"></i></span>
-            <span class="chip">{{ p.type }}</span>
-          </div>
-          @if (p.client) {
-            <p class="client">{{ p.client }}</p>
+          @if (flow(); as fl) {
+            <div class="flow">
+              <div class="flow-head">
+                <span class="flow-title">{{ t.t('projects.flow.title') }}</span>
+                <span class="flow-hint">{{ t.t('projects.flow.hint') }}</span>
+              </div>
+
+              <ol class="stages">
+                @for (step of fl.stages; track step.labelKey; let i = $index) {
+                  <li class="stage" [class.is-active]="stage() === i">
+                    <button type="button" class="stage-btn" [attr.aria-pressed]="stage() === i"
+                      (click)="stage.set(i)" (mouseenter)="stage.set(i)" (focus)="stage.set(i)">
+                      <span class="stage-node"><i class="fa-solid" [class]="step.icon"></i></span>
+                      <span class="stage-num">0{{ i + 1 }}</span>
+                      <span class="stage-label">{{ t.t(step.labelKey) }}</span>
+                    </button>
+                  </li>
+                }
+              </ol>
+
+              <button type="button" class="lane" [class.is-active]="stage() === -1" [attr.aria-pressed]="stage() === -1"
+                (click)="stage.set(-1)" (mouseenter)="stage.set(-1)" (focus)="stage.set(-1)">
+                <i class="fa-solid" [class]="fl.lane.icon"></i>
+                <span class="lane-label">{{ t.t(fl.lane.labelKey) }}</span>
+                <span class="lane-when">{{ t.t('projects.flow.throughout') }}</span>
+              </button>
+
+              <p class="stage-detail" aria-live="polite">
+                {{ f.contributions[stage() === -1 ? fl.lane.item : fl.stages[stage()].item] }}
+              </p>
+            </div>
+          } @else {
+            <ul class="featured-points">
+              @for (point of f.contributions.slice(0, 4); track $index) {
+                <li>{{ point }}</li>
+              }
+            </ul>
           }
-          <h3 class="project-title">{{ p.name }}</h3>
-          <p class="project-summary">{{ p.summary }}</p>
-          <div class="chip-list project-tags">
-            @for (tech of p.tech.slice(0, 3); track tech) {
-              <span class="chip">{{ tech }}</span>
-            }
-          </div>
-          <span class="link-arrow project-link">{{ t.t('projects.view_details') }} <i class="fa-solid fa-arrow-right"></i></span>
-        </a>
+        </article>
       }
+
+      <ol class="rows index">
+        @for (p of rest(); track p.slug; let i = $index) {
+          <li class="fade-up" [style.animation-delay.ms]="i * 60">
+            <a class="row-link project" [class]="'tone-' + pillar(p)" [routerLink]="[projectRoute, p.slug]">
+              <span class="project-num">{{ ('0' + (i + 1)).slice(-2) }}</span>
+              <span class="project-body">
+                <span class="client">{{ p.client ?? p.type }}</span>
+                <span class="project-title">{{ p.name }}</span>
+                <span class="project-summary">{{ p.summary }}</span>
+                <span class="tags project-tags">
+                  @for (tech of p.tech.slice(0, 3); track tech) {
+                    <span>{{ tech }}</span>
+                  }
+                </span>
+              </span>
+              <span class="project-type">{{ p.client ? p.type : '' }}</span>
+              <i class="fa-solid fa-arrow-right row-arrow"></i>
+            </a>
+          </li>
+        }
+      </ol>
     </div>
   </div>
 </section>

@@ -1,19 +1,20 @@
 <section class="band" [attr.aria-label]="t.t('pillars.label')">
   <div class="container">
+    <p class="kicker band-label reveal">{{ t.t('pillars.label') }}</p>
     <ol class="pillars">
       @for (p of pillars; track p.key; let i = $index) {
-        <li class="pillar card reveal" [class]="'tone-' + p.key" [style.transition-delay.ms]="i * 90">
+        <li class="pillar reveal" [class]="'tone-' + p.key" [style.transition-delay.ms]="i * 90">
+          <span class="tone-bar"></span>
           <div class="pillar-head">
-            <span class="icon-tile"><i class="fa-solid" [class]="p.icon"></i></span>
+            <h2 class="pillar-title">{{ t.t('pillars.' + p.key + '_title') }}</h2>
             <span class="pillar-index">0{{ i + 1 }}</span>
           </div>
-          <h2 class="pillar-title">{{ t.t('pillars.' + p.key + '_title') }}</h2>
           <p class="pillar-desc">{{ t.t('pillars.' + p.key + '_desc') }}</p>
-          <div class="chip-list">
+          <ul class="tags tags--tone">
             @for (item of p.items; track item) {
-              <span class="chip chip--tone">{{ item }}</span>
+              <li>{{ item }}</li>
             }
-          </div>
+          </ul>
         </li>
       }
     </ol>
