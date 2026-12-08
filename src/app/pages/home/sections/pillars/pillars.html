@@ -1,0 +1,21 @@
+<section class="band" [attr.aria-label]="t.t('pillars.label')">
+  <div class="container">
+    <ol class="pillars">
+      @for (p of pillars; track p.key; let i = $index) {
+        <li class="pillar card reveal" [class]="'tone-' + p.key" [style.transition-delay.ms]="i * 90">
+          <div class="pillar-head">
+            <span class="icon-tile"><i class="fa-solid" [class]="p.icon"></i></span>
+            <span class="pillar-index">0{{ i + 1 }}</span>
+          </div>
+          <h2 class="pillar-title">{{ t.t('pillars.' + p.key + '_title') }}</h2>
+          <p class="pillar-desc">{{ t.t('pillars.' + p.key + '_desc') }}</p>
+          <div class="chip-list">
+            @for (item of p.items; track item) {
+              <span class="chip chip--tone">{{ item }}</span>
+            }
+          </div>
+        </li>
+      }
+    </ol>
+  </div>
+</section>

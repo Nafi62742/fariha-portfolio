@@ -7,6 +7,16 @@ import { map } from 'rxjs/operators';
 import { PortfolioService } from '@core/services/portfolio.service';
 import { TranslateService } from '@core/services/translate.service';
 import { Project } from '@shared/models/portfolio.models';
+import { Pillar, pillarForProject } from '@shared/presentation/pillars';
+import { FlowStep, ProjectFlow, flowForProject } from '@shared/presentation/project-flows';
+
+/** A contribution paired with its flow-stage label (when the project has a flow). */
+interface FlowItem {
+  labelKey: string;
+  icon:     string;
+  text:     string;
+  lane:     boolean;
+}
 
 /**
  * Detail page for a single project, resolved from the `:id` slug.
@@ -30,6 +40,30 @@ export class ProjectDetailsComponent {
     inject(ActivatedRoute).paramMap.pipe(map((params: ParamMap) => this.resolve(params.get('id')))),
     { initialValue: null }
   );
+
+  /**
+   * @param project - Project to classify
+   * @returns Its pillar, used for colour coding.
+   */
+  public pillar(project: Project): Pillar {
+    return pillarForProject(project);
+  }
+
+  /**
+   * Orders a project's contributions by its delivery flow, lane last.
+   *
+   * @param project - Project to render
+   * @returns Flow items, or null when the project has no flow.
+   */
+  public flowItems(project: Project): Array<FlowItem> | null {
+    const flow: ProjectFlow | null = flowForProject(project);
+    if (!flow) {
+      return null;
+    }
+    const toItem = (step: FlowStep, lane: boolean): FlowItem =>
+      ({ labelKey: step.labelKey, icon: step.icon, text: project.contributions[step.item], lane });
+    return [...flow.stages.map((s: FlowStep) => toItem(s, false)), toItem(flow.lane, true)];
+  }
 
   /**
    * Finds the project for a slug, updating the page title or redirecting home.

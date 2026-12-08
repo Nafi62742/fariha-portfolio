@@ -8,6 +8,14 @@
   min-height: 100vh;
 }
 
+.container {
+  position: relative;
+}
+
+.bg-dots {
+  height: 520px;
+}
+
 .back {
   display: inline-flex;
   align-items: center;
@@ -174,16 +182,4 @@
     &:hover { color: var(--accent); }
     i { width: 1rem; text-align: center; color: var(--text-3); }
   }
-}
-
-.glow {
-  position: absolute;
-  top: -200px;
-  right: -160px;
-  width: 560px;
-  height: 560px;
-  border-radius: 50%;
-  background: var(--glow-1);
-  filter: blur(90px);
-  pointer-events: none;
 }

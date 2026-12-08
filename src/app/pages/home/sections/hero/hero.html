@@ -1,7 +1,5 @@
 <section class="hero">
-  <div class="bg-grid" aria-hidden="true"></div>
-  <div class="glow glow-1" aria-hidden="true"></div>
-  <div class="glow glow-2" aria-hidden="true"></div>
+  <div class="bg-dots" aria-hidden="true"></div>
 
   <div class="container layout">
     <!-- Copy -->
@@ -53,20 +51,20 @@
       </div>
 
       <ul class="floating-chips" aria-hidden="true">
-        <li class="float-chip chip-a"><i class="fa-solid fa-diagram-project"></i>{{ t.t('hero.chip_kafka') }}</li>
-        <li class="float-chip chip-b"><i class="fa-solid fa-database"></i>{{ t.t('hero.chip_oracle') }}</li>
-        <li class="float-chip chip-c"><i class="fa-solid fa-circle-check"></i>{{ t.t('hero.chip_uat') }}</li>
+        <li class="float-chip chip-a tone-analyze"><i class="fa-solid fa-diagram-project"></i>{{ t.t('hero.chip_kafka') }}</li>
+        <li class="float-chip chip-b tone-store"><i class="fa-solid fa-database"></i>{{ t.t('hero.chip_oracle') }}</li>
+        <li class="float-chip chip-c tone-analyze"><i class="fa-solid fa-circle-check"></i>{{ t.t('hero.chip_uat') }}</li>
       </ul>
     </div>
   </div>
 
-  <!-- Proof strip -->
+  <!-- KPI tiles -->
   <div class="container">
-    <dl class="stats reveal delay-3">
-      @for (stat of stats; track stat.label) {
-        <div class="stat">
-          <dt class="stat-label">{{ stat.label }}</dt>
-          <dd class="stat-value">{{ stat.value }}</dd>
+    <dl class="kpis">
+      @for (stat of stats; track stat.label; let i = $index) {
+        <div class="kpi card reveal" [style.transition-delay.ms]="200 + i * 70">
+          <dt class="kpi-label">{{ stat.label }}</dt>
+          <dd class="kpi-value">{{ stat.value }}</dd>
         </div>
       }
     </dl>

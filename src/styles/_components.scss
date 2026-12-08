@@ -164,8 +164,8 @@
   width: 44px;
   height: 44px;
   border-radius: var(--radius-md);
-  background: var(--accent-soft);
-  color: var(--accent);
+  background: var(--tone-soft, var(--accent-soft));
+  color: var(--tone, var(--accent));
   font-size: 1.05rem;
 }
 
@@ -213,17 +213,37 @@
   }
 }
 
-/* Background grid pattern ----------------------------------------- */
-.bg-grid {
+/* Background dot pattern --------------------------------------- */
+.bg-dots {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background-image:
-    linear-gradient(var(--grid-line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-  background-size: 56px 56px;
-  mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 75%);
-  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 75%);
+  background-image: radial-gradient(var(--dot) 1px, transparent 1.4px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 25%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 25%, transparent 75%);
+}
+
+/* Pillar tones ---------------------------------------------------
+   Add `tone-build | tone-store | tone-analyze` to an element; children
+   read `--tone` / `--tone-soft` (icon tiles, chips, bullets, borders). */
+.tone-build   { --tone: var(--tone-build);   --tone-soft: var(--tone-build-soft); }
+.tone-store   { --tone: var(--tone-store);   --tone-soft: var(--tone-store-soft); }
+.tone-analyze { --tone: var(--tone-analyze); --tone-soft: var(--tone-analyze-soft); }
+
+.chip--tone {
+  background: var(--tone-soft, var(--accent-soft));
+  border-color: transparent;
+  color: var(--tone, var(--accent));
+}
+
+.tone-dot {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--tone, var(--accent));
 }
 
 /* Screen-reader only ---------------------------------------------- */

@@ -1,6 +1,6 @@
 @if (project(); as p) {
-  <article class="detail">
-    <div class="glow" aria-hidden="true"></div>
+  <article class="detail" [class]="'tone-' + pillar(p)">
+    <div class="bg-dots" aria-hidden="true"></div>
 
     <div class="container">
       <a class="back" routerLink="/">
@@ -11,7 +11,7 @@
         <div class="hero-head">
           <span class="icon-tile"><i class="fa-solid" [class]="p.icon"></i></span>
           <div class="meta-row">
-            <span class="chip" [class.chip--warm]="p.category === 'professional'" [class.chip--accent]="p.category === 'personal'">
+            <span class="chip chip--tone">
               {{ t.t('projects.' + p.category) }}
             </span>
             <span class="chip">{{ p.type }}</span>
@@ -44,11 +44,27 @@
 
           <section class="card block">
             <h2 class="block-title"><i class="fa-solid fa-list-check"></i>{{ t.t('projects.contributions') }}</h2>
-            <ul class="checklist">
-              @for (item of p.contributions; track $index) {
-                <li><i class="fa-solid fa-check"></i><span>{{ item }}</span></li>
-              }
-            </ul>
+            @if (flowItems(p); as items) {
+              <ol class="flow-list">
+                @for (item of items; track item.labelKey; let i = $index) {
+                  <li class="flow-item" [class.is-lane]="item.lane">
+                    <span class="flow-node"><i class="fa-solid" [class]="item.icon"></i></span>
+                    <div class="flow-body">
+                      <span class="flow-label">
+                        {{ item.lane ? t.t('projects.flow.throughout') : '0' + (i + 1) }} · {{ t.t(item.labelKey) }}
+                      </span>
+                      <p>{{ item.text }}</p>
+                    </div>
+                  </li>
+                }
+              </ol>
+            } @else {
+              <ul class="checklist">
+                @for (item of p.contributions; track $index) {
+                  <li><i class="fa-solid fa-check"></i><span>{{ item }}</span></li>
+                }
+              </ul>
+            }
           </section>
         </div>
 

@@ -28,7 +28,7 @@
         <div class="role-body">
           <div class="groups">
             @for (group of exp.groups; track group.title) {
-              <div class="group">
+              <div class="group" [class]="'tone-' + groupPillar(group.title)">
                 <h4 class="group-title"><i class="fa-solid" [class]="group.icon"></i>{{ group.title }}</h4>
                 <ul class="group-list">
                   @for (item of group.items; track $index) {
@@ -54,8 +54,8 @@
               <ol class="engagement-list">
                 @for (p of engagements; track p.slug) {
                   <li>
-                    <a class="engagement" [routerLink]="[projectRoute, p.slug]">
-                      <span class="engagement-client">{{ p.client }}</span>
+                    <a class="engagement" [class]="'tone-' + projectPillar(p)" [routerLink]="[projectRoute, p.slug]">
+                      <span class="engagement-client"><span class="tone-dot"></span>{{ p.client }}</span>
                       <span class="engagement-name">{{ p.name }}</span>
                       <i class="fa-solid fa-arrow-right engagement-arrow"></i>
                     </a>

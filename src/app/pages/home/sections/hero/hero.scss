@@ -5,29 +5,6 @@
   padding-bottom: clamp(3rem, 6vw, 4.5rem);
 }
 
-.glow {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(80px);
-  pointer-events: none;
-}
-
-.glow-1 {
-  width: 520px;
-  height: 520px;
-  top: -160px;
-  right: -120px;
-  background: var(--glow-1);
-}
-
-.glow-2 {
-  width: 420px;
-  height: 420px;
-  bottom: -120px;
-  left: -160px;
-  background: var(--glow-2);
-}
-
 .layout {
   position: relative;
   display: grid;
@@ -176,54 +153,57 @@
   white-space: nowrap;
   animation: floatY 6s ease-in-out infinite;
 
-  i { color: var(--accent); font-size: 0.8rem; }
+  i { color: var(--tone, var(--accent)); font-size: 0.8rem; }
 }
 
 .chip-a { top: 4.5rem; right: -2rem; }
 .chip-b { top: 44%; right: -2.75rem; animation-delay: -2s; }
 .chip-c { top: -1rem; left: 1.25rem; animation-delay: -4s; }
 
-/* Stats ---------------------------------------------------------- */
-.stats {
+/* KPI tiles ------------------------------------------------------ */
+.kpis {
   position: relative;
   display: grid;
   grid-template-columns: repeat(2, 1fr);
+  gap: 0.85rem;
   margin-top: clamp(3.5rem, 7vw, 5rem);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  background: var(--surface);
-  overflow: hidden;
-
-  @media (min-width: 860px) { grid-template-columns: repeat(4, 1fr); }
-}
-
-.stat {
-  display: flex;
-  flex-direction: column-reverse;
-  justify-content: flex-end;
-  gap: 0.35rem;
-  padding: 1.5rem 1.5rem 1.4rem;
-  border-right: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-
-  &:nth-child(2n) { border-right: none; }
-  &:nth-last-child(-n + 2) { border-bottom: none; }
 
   @media (min-width: 860px) {
-    &:nth-child(2n) { border-right: 1px solid var(--border); }
-    &:last-child { border-right: none; }
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.25rem;
   }
 }
 
-.stat-value {
-  font-family: var(--font-display);
-  font-size: clamp(2rem, 4vw, 2.6rem);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1;
+.kpi {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  padding: 1.35rem 1.4rem 1.3rem;
 }
 
-.stat-label {
+.kpi-value {
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 4.4vw, 2.9rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+  line-height: 1;
+
+  // Amber "metric" underline, as on a dashboard tile.
+  &::after {
+    content: '';
+    display: block;
+    width: 28px;
+    height: 3px;
+    margin-top: 0.85rem;
+    border-radius: 2px;
+    background: var(--accent-2);
+  }
+}
+
+.kpi-label {
   font-size: 0.875rem;
+  line-height: 1.4;
   color: var(--text-2);
 }

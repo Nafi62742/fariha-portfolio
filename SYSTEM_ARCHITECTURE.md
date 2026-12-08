@@ -78,13 +78,16 @@ npm run build      # production build → dist/portfolio/browser (deployed by Ve
         ├── layout/               ← navbar, footer
         ├── shared/
         │   ├── components/section-header/  ← numbered section heading
-        │   └── models/portfolio.models.ts  ← all domain interfaces
+        │   ├── models/portfolio.models.ts  ← all domain interfaces
+        │   └── presentation/               ← visual config only (no content)
+        │       ├── pillars.ts              ← Build·Store·Analyze + which item belongs to which
+        │       └── project-flows.ts        ← stage order for project delivery flows
         │
         └── pages/
             ├── _detail-layout.scss          ← shared styles for detail pages
             ├── home/
             │   ├── home.ts / home.html      ← assembles the sections
-            │   └── sections/                ← hero, about, experience, projects,
+            │   └── sections/                ← hero, pillars, about, experience, projects,
             │                                   skills, publications, education, contact
             ├── project-details/             ← /project/:slug
             └── publication-details/         ← /publication/:slug
@@ -111,11 +114,12 @@ ScrollService (signal) ──► navbar active link, scroll restore after detail
 
 | # | id             | Content                                                     | Background |
 |---|----------------|-------------------------------------------------------------|------------|
-| — | `hero`         | Name, positioning, summary, CTAs, portrait, proof strip     | grid + glow |
+| — | `hero`         | Name, positioning, summary, CTAs, portrait, KPI tiles       | dot pattern |
+| — | *(pillars)*    | Build · Store · Analyze band (not in nav, no id)            | base |
 | 01 | `about`       | Bio + core competencies                                     | base |
 | 02 | `experience`  | Current role (grouped responsibilities) + client engagements | alt |
-| 03 | `projects`    | Tabs: client engagements (featured Kafka case) / personal   | base |
-| 04 | `skills`      | Six skill groups from the résumé                            | alt |
+| 03 | `projects`    | Tabs: client engagements (featured Kafka case with interactive delivery flow) / personal | base |
+| 04 | `skills`      | Six skill groups drawn as database tables + tone legend     | alt |
 | 05 | `publications`| ICCIT 2025 paper + B.Sc. thesis                             | base |
 | 06 | `education`   | Degrees, certifications, leadership timeline                | alt |
 | 07 | `contact`     | Channels, socials, Web3Forms form (idle/sending/success/error) | base |
@@ -126,7 +130,25 @@ ScrollService (signal) ──► navbar active link, scroll restore after detail
 
 ## Design system
 
-**Direction:** "Blueprint" — calm, editorial, enterprise-professional. Navy and cobalt carry the engineering/data side; amber marks business & delivery highlights (client names, competencies, current role). Generous whitespace, numbered section headers, mono eyebrow labels, faint blueprint grid behind the hero.
+**Direction:** "Blueprint" — calm, editorial, enterprise-professional. Navy and cobalt carry the engineering/data side; amber marks business & delivery highlights. Generous whitespace, numbered section headers, mono eyebrow labels, a faint dot pattern behind the hero/contact/detail pages (no glow blobs).
+
+### Pillar colour coding (Build · Store · Analyze)
+
+Fariha's profile spans three lenses, and content is colour-coded by them site-wide:
+
+| Pillar | Meaning | Tone token (dark / light) | Applied to |
+|---|---|---|---|
+| **Build** | software development | `--tone-build` `#5ec8f2` / `#0369a1` | personal projects, AI & Automation skills |
+| **Store** | database engineering | `--tone-store` `#4d8dff` / `#1d4ed8` | Oracle engagements, Data/Platform skills, Database operations |
+| **Analyze** | business analysis & delivery | `--tone-analyze` `#fbbf24` / `#b45309` | Kafka engagement, Business/Tools/Methods skills, coordination & documentation work |
+
+Mechanics: add `tone-build | tone-store | tone-analyze` to an element; descendants read `--tone` / `--tone-soft` (`.icon-tile`, `.chip--tone`, `.tone-dot`, borders, bullets). The mapping lives in `shared/presentation/pillars.ts`, keyed by existing titles/types; the pillar band only shows skill names that exist in the data.
+
+### Signature components
+
+- **KPI tiles** (hero): stats as dashboard tiles, tabular numerals, amber metric underline.
+- **Schema tables** (skills): each group is a "table" with a snake_case name, row count, `# | skill` header and numbered rows.
+- **Delivery flow** (projects): `shared/presentation/project-flows.ts` re-orders a project's existing contributions into stages + a "throughout" lane. On the home page it's an interactive stepper (click/hover/focus a stage; vertical on phones); on the detail page it's a vertical timeline. Projects without a flow fall back to a checklist.
 
 ### Tokens (`src/styles/_tokens.scss`)
 
@@ -143,7 +165,7 @@ Components only read tokens — never hard-code colours — so both themes stay 
 
 ### Building blocks (`src/styles/_components.scss`)
 
-`.container` · `.section` / `.section--alt` · `.eyebrow` · `.card` / `.card--interactive` · `.btn` + `--primary` / `--ghost` / `--sm` · `.icon-btn` · `.chip` + `--accent` / `--warm` · `.chip-list` · `.icon-tile` (+ `--warm`) · `.link-arrow` · `.text-gradient` · `.status-dot` · `.bg-grid` · `.sr-only`
+`.container` · `.section` / `.section--alt` · `.eyebrow` · `.card` / `.card--interactive` · `.btn` + `--primary` / `--ghost` / `--sm` · `.icon-btn` · `.chip` + `--accent` / `--warm` / `--tone` · `.chip-list` · `.icon-tile` (+ `--warm`, follows `--tone`) · `.tone-build|store|analyze` · `.tone-dot` · `.link-arrow` · `.text-gradient` · `.status-dot` · `.bg-dots` · `.sr-only`
 
 ### Motion
 

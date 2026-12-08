@@ -1,0 +1,52 @@
+.band {
+  padding-bottom: clamp(1rem, 3vw, 2rem);
+}
+
+.pillars {
+  display: grid;
+  gap: 1.25rem;
+
+  @media (min-width: 900px) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.pillar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.5rem 1.5rem 1.6rem;
+  overflow: hidden;
+
+  // Tone-coloured rule across the top of each card.
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 3px;
+    background: var(--tone);
+  }
+}
+
+.pillar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.25rem;
+}
+
+.pillar-index {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-3);
+}
+
+.pillar-title {
+  font-size: 1.5rem;
+  letter-spacing: -0.02em;
+}
+
+.pillar-desc {
+  font-size: 0.925rem;
+  margin-bottom: 0.35rem;
+}

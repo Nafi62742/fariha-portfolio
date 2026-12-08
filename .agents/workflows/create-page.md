@@ -57,7 +57,9 @@ export class TestimonialsComponent {
 ```
 
 5. **Template** — reuse the global building blocks (`section`, `section--alt`, `container`, `card`,
-   `chip`, `btn btn--primary`, `icon-tile`, `reveal`) from `src/styles/_components.scss`:
+   `chip`, `btn btn--primary`, `icon-tile`, `reveal`, `bg-dots`) from `src/styles/_components.scss`.
+   If the content belongs to a pillar, add `tone-build | tone-store | tone-analyze` (mapping helpers in
+   `src/app/shared/presentation/pillars.ts`) so icons, chips and accents pick up the right colour:
 
 ```html
 <section class="section">

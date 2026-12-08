@@ -5,6 +5,7 @@ import { ContactComponent } from '@pages/home/sections/contact/contact';
 import { EducationComponent } from '@pages/home/sections/education/education';
 import { ExperienceComponent } from '@pages/home/sections/experience/experience';
 import { HeroComponent } from '@pages/home/sections/hero/hero';
+import { PillarsComponent } from '@pages/home/sections/pillars/pillars';
 import { ProjectsComponent } from '@pages/home/sections/projects/projects';
 import { PublicationsComponent } from '@pages/home/sections/publications/publications';
 import { SkillsComponent } from '@pages/home/sections/skills/skills';
@@ -18,6 +19,7 @@ import { SkillsComponent } from '@pages/home/sections/skills/skills';
   standalone: true,
   imports: [
     HeroComponent,
+    PillarsComponent,
     AboutComponent,
     ExperienceComponent,
     ProjectsComponent,
