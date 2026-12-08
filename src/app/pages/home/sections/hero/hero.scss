@@ -61,11 +61,11 @@
 }
 
 .divider {
-  @media (max-width: 559px) { display: none; }
-
   width: 1px;
   height: 22px;
   background: var(--border-strong);
+
+  @media (max-width: 559px) { display: none; }
 }
 
 .socials {

@@ -1,4 +1,17 @@
-import { ChangeDetectionStrategy, Component, HostListener, Signal, computed, inject, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  ElementRef,
+  HostListener,
+  NgZone,
+  Signal,
+  afterNextRender,
+  computed,
+  effect,
+  inject,
+  signal
+} from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router } from '@angular/router';
 import { filter, map } from 'rxjs/operators';
@@ -8,7 +21,7 @@ import { PortfolioService } from '@core/services/portfolio.service';
 import { ScrollService } from '@core/services/scroll.service';
 import { ThemeService } from '@core/services/theme.service';
 import { TranslateService } from '@core/services/translate.service';
-import { Profile } from '@shared/models/portfolio.models';
+import { LinkItem, Profile } from '@shared/models/portfolio.models';
 import { PadPipe } from '@shared/pipes/pad.pipe';
 
 /** A navigation entry pointing at a home-page section. */
@@ -17,9 +30,19 @@ interface NavLink {
   id:  SectionId;
 }
 
+/** The section currently being read, for the compact indicator on small screens. */
+interface CurrentSection {
+  index: number;
+  key:   string;
+}
+
+/** Viewport width at which the desktop links replace the menu button. */
+const DESKTOP_MIN_WIDTH: number = 1080;
+
 /**
- * Fixed top navigation with active-section highlighting, theme toggle,
- * résumé download and a mobile menu.
+ * Fixed top navigation: brand, numbered section links with active highlighting,
+ * reading-progress line, theme toggle, résumé download and a full-height mobile
+ * menu. The bar slides away while scrolling down and returns on scroll up.
  */
 @Component({
   selector: 'app-navbar',
@@ -34,9 +57,13 @@ export class NavbarComponent {
   public readonly theme = inject(ThemeService);
   public readonly t = inject(TranslateService);
   private readonly router = inject(Router);
+  private readonly portfolio = inject(PortfolioService);
 
-  /** Profile data for the logo and résumé link. */
-  public readonly profile: Profile = inject(PortfolioService).getProfile();
+  /** Profile data for the brand and résumé link. */
+  public readonly profile: Profile = this.portfolio.getProfile();
+
+  /** Social links shown at the foot of the mobile menu. */
+  public readonly socials: Array<LinkItem> = this.portfolio.getSocialLinks();
 
   /** Whether the mobile menu is open. */
   public readonly menuOpen = signal<boolean>(false);
@@ -66,6 +93,57 @@ export class NavbarComponent {
     const url: string = this.url();
     return url === '/' || url.startsWith('/#');
   });
+
+  /** Section in view (past the hero), shown as "03 · Projects" in the compact bar. */
+  public readonly current: Signal<CurrentSection | null> = computed<CurrentSection | null>(() => {
+    if (!this.onHome()) {
+      return null;
+    }
+    const index: number = this.links.findIndex((link: NavLink) => link.id === this.scroll.activeSection());
+    return index < 0 ? null : { index: index + 1, key: this.links[index].key };
+  });
+
+  /** Bar is hidden while scrolling down, never while the menu is open. */
+  public readonly hidden: Signal<boolean> = computed<boolean>(() => this.scroll.navHidden() && !this.menuOpen());
+
+  constructor() {
+    const host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+    const zone: NgZone = inject(NgZone);
+    const destroyRef: DestroyRef = inject(DestroyRef);
+
+    // Lock page scrolling behind the open mobile menu.
+    effect(() => {
+      document.body.style.overflow = this.menuOpen() ? 'hidden' : '';
+    });
+
+    // Reading progress: written straight to the DOM once per frame, outside
+    // Angular, so scrolling never triggers change detection.
+    afterNextRender(() => {
+      const bar: HTMLElement | null = host.querySelector('.progress');
+      if (!bar) {
+        return;
+      }
+      let frame: number = 0;
+      const paint = (): void => {
+        frame = 0;
+        const max: number = document.documentElement.scrollHeight - window.innerHeight;
+        bar.style.transform = `scaleX(${max > 0 ? Math.min(window.scrollY / max, 1) : 0})`;
+      };
+      const schedule = (): void => {
+        frame ||= requestAnimationFrame(paint);
+      };
+      zone.runOutsideAngular(() => {
+        window.addEventListener('scroll', schedule, { passive: true });
+        window.addEventListener('resize', schedule, { passive: true });
+      });
+      paint();
+      destroyRef.onDestroy(() => {
+        window.removeEventListener('scroll', schedule);
+        window.removeEventListener('resize', schedule);
+        cancelAnimationFrame(frame);
+      });
+    });
+  }
 
   /**
    * @param id - Section id
@@ -102,5 +180,15 @@ export class NavbarComponent {
   @HostListener('document:keydown.escape')
   public onEscape(): void {
     this.menuOpen.set(false);
+  }
+
+  /**
+   * Closes the mobile menu when the viewport grows to the desktop layout.
+   */
+  @HostListener('window:resize')
+  public onResize(): void {
+    if (this.menuOpen() && window.innerWidth >= DESKTOP_MIN_WIDTH) {
+      this.menuOpen.set(false);
+    }
   }
 }

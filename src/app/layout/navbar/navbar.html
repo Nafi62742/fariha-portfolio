@@ -1,4 +1,10 @@
-<nav class="navbar" [class.is-solid]="scroll.isScrolled() || !onHome() || menuOpen()" [attr.aria-label]="t.t('nav.primary')">
+<nav
+  class="navbar"
+  [class.is-solid]="scroll.isScrolled() || !onHome() || menuOpen()"
+  [class.is-hidden]="hidden()"
+  [class.is-open]="menuOpen()"
+  [class.has-current]="!!current() && scroll.isScrolled() && !menuOpen()"
+  [attr.aria-label]="t.t('nav.primary')">
   <div class="container bar">
     <button type="button" class="brand" (click)="go('hero')" [attr.aria-label]="t.t('nav.home')">
       <span class="monogram" aria-hidden="true">
@@ -21,10 +27,21 @@
       <span class="brand-name">{{ profile.name }}</span>
     </button>
 
+    <!-- Compact "you are here" indicator (below the desktop breakpoint). -->
+    @if (current(); as cur) {
+      <button type="button" class="current" [class.is-visible]="scroll.isScrolled() && !menuOpen()"
+        (click)="toggleMenu()" tabindex="-1" aria-hidden="true">
+        <span class="current-index">{{ cur.index | pad }}</span>
+        <span class="current-label">{{ t.t(cur.key) }}</span>
+      </button>
+    }
+
     <ul class="links">
-      @for (link of links; track link.id) {
+      @for (link of links; track link.id; let i = $index) {
         <li>
-          <button type="button" class="link" [class.is-active]="isActive(link.id)" (click)="go(link.id)">
+          <button type="button" class="link" [class.is-active]="isActive(link.id)"
+            [attr.aria-current]="isActive(link.id) ? 'location' : null" (click)="go(link.id)">
+            <span class="link-index" aria-hidden="true">{{ i + 1 | pad }}</span>
             {{ t.t(link.key) }}
           </button>
         </li>
@@ -32,8 +49,10 @@
     </ul>
 
     <div class="actions">
-      <button type="button" class="icon-btn theme-btn" (click)="theme.toggle()" [attr.aria-label]="t.t('nav.toggle_theme')">
-        <i class="fa-solid" [class.fa-sun]="theme.isDark()" [class.fa-moon]="!theme.isDark()"></i>
+      <button type="button" class="icon-btn theme-btn" [class.is-dark]="theme.isDark()" (click)="theme.toggle()"
+        [attr.aria-label]="t.t('nav.toggle_theme')">
+        <i class="fa-solid fa-moon" aria-hidden="true"></i>
+        <i class="fa-solid fa-sun" aria-hidden="true"></i>
       </button>
 
       <a class="btn btn--primary btn--sm resume-btn" [href]="profile.cvUrl" [attr.download]="profile.cvFileName">
@@ -54,22 +73,41 @@
     </div>
   </div>
 
-  <div id="mobile-menu" class="mobile" [class.is-open]="menuOpen()">
-    <ul class="container mobile-list">
-      @for (link of links; track link.id; let i = $index) {
-        <li>
-          <button type="button" class="mobile-link" [class.is-active]="isActive(link.id)" (click)="go(link.id)">
-            <span class="mobile-index">{{ i + 1 | pad }}</span>
-            {{ t.t(link.key) }}
-          </button>
-        </li>
-      }
-      <li>
+  <!-- Reading progress (painted outside Angular, see navbar.ts). -->
+  <span class="progress" aria-hidden="true"></span>
+
+  <div id="mobile-menu" class="mobile" [class.is-open]="menuOpen()" [attr.inert]="menuOpen() ? null : ''">
+    <div class="mobile-inner">
+      <ul class="container mobile-list">
+        @for (link of links; track link.id; let i = $index) {
+          <li>
+            <button type="button" class="mobile-link" [class.is-active]="isActive(link.id)"
+              [attr.aria-current]="isActive(link.id) ? 'location' : null" (click)="go(link.id)"
+              [style.transition-delay.ms]="menuOpen() ? 60 + i * 35 : 0">
+              <span class="mobile-index">{{ i + 1 | pad }}</span>
+              <span class="mobile-label">{{ t.t(link.key) }}</span>
+              <i class="fa-solid fa-arrow-right mobile-arrow" aria-hidden="true"></i>
+            </button>
+          </li>
+        }
+      </ul>
+
+      <div class="container mobile-foot">
         <a class="btn btn--primary mobile-resume" [href]="profile.cvUrl" [attr.download]="profile.cvFileName">
           <i class="fa-solid fa-arrow-down"></i>
           {{ t.t('nav.resume') }}
         </a>
-      </li>
-    </ul>
+        <div class="mobile-socials">
+          <span class="kicker">{{ t.t('contact.elsewhere') }}</span>
+          <div class="mobile-socials-row">
+            @for (s of socials; track s.label) {
+              <a class="text-link" [href]="s.url" target="_blank" rel="noopener">
+                <i [class]="s.icon"></i>{{ s.label }}
+              </a>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 </nav>

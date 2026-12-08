@@ -46,8 +46,9 @@ export interface Experience {
   type:      'fulltime' | 'internship' | 'contract';
   startDate: string;
   endDate:   string | null;  // null = Present
-  groups:    Array<BulletGroup>;
-  tech:      Array<string>;
+  groups:    Array<BulletGroup>;   // may be empty (e.g. a role that just started)
+  tech:      Array<string>;        // may be empty
+  projects?: Array<string>;        // slugs of client engagements delivered in this role
 }
 
 /** A professional engagement or personal project. */

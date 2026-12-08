@@ -45,6 +45,7 @@ npm run build      # production build → dist/portfolio/browser (deployed by Ve
 ├── docs/
 │   ├── profile/                  ← source profile material (detailed profile, LaTeX résumé)
 │   ├── interview/                ← interview prep notes
+│   ├── upgrade/                  ← angular-upgrade-plan.md (17 → 22, step by step)
 │   └── archive/                  ← legacy docs from the original template (not maintained)
 ├── scripts/generate.js           ← scaffolding: npm run g:section | g:page | g:shared | g:service
 ├── .agents/workflows/            ← step-by-step recipes for common tasks
@@ -150,6 +151,7 @@ Mechanics: add `tone-build | tone-store | tone-analyze` to an element; descendan
 - **KPI figures** (hero): a ruled row of large tabular numerals split by vertical hairlines, amber metric underline (2×2 on phones).
 - **Schema tables** (skills): each group is an open "table": tone bar, title, snake_case name, row count, `# | skill` header rule and numbered hairline rows.
 - **Delivery flow** (projects): `shared/presentation/project-flows.ts` re-orders a project's existing contributions into stages + a "throughout" lane. On the home page it's an interactive stepper (click/hover/focus a stage; vertical on phones); on the detail page it's a vertical timeline. Projects without a flow fall back to a ruled list.
+- **Navbar** (`layout/navbar`): numbered section links (numbers from 1280px) with an underline on the section in view, a reading-progress line (painted per animation frame outside Angular), auto-hide while scrolling down (`ScrollService.navHidden`), sun/moon theme swap. Below 1080px: a "03 · Projects" section indicator and a full-height menu (numbered links, résumé, socials) that locks page scroll.
 - **Indexes** (projects, engagements, publications): `.rows` of `.row-link`s: number/client/year in a narrow column, title + summary, an arrow that slides in on hover.
 
 ### Tokens (`src/styles/_tokens.scss`)
@@ -216,3 +218,4 @@ See `.agents/workflows/create-page.md` and `create-service.md`, or run `npm run 
 
 - **Contact form** needs a real Web3Forms access key in `src/assets/config/credentials.json`; until then submissions show the error message.
 - **CV PDF** must be kept in sync with `data/profile.data.ts` manually.
+- **Angular 17 is end-of-life.** The upgrade to Angular 22 (Node 24.15+, TypeScript 6, ESLint 9) is planned in `docs/upgrade/angular-upgrade-plan.md`; follow it one major version at a time.

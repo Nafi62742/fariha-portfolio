@@ -19,8 +19,8 @@ import {
 export const PROFILE: Profile = {
   name:       'Fariha Hassan',
   headline:   'Technical & Project Coordination',
-  role:       'Junior Engineer, Post-Sales',
-  company:    'Express Systems Limited',
+  role:       'Associate Engineer',
+  company:    'ERA-InfoTech Limited',
   location:   'Dhaka, Bangladesh',
   email:      'farihahassan41@gmail.com',
   phone:      '+8801715891422',
@@ -32,8 +32,8 @@ export const PROFILE: Profile = {
     'I keep enterprise software implementations moving: aligning requirements, tracking scope and ' +
     'dependencies, coordinating UAT, and translating technical issues between business and engineering teams.',
   bio: [
-    'I’m a technical and project coordination professional with 2+ years of experience supporting enterprise ' +
-    'software implementations at Express Systems Limited. My work sits between client leads, engineering teams ' +
+    'I’m a technical and project coordination professional, now an Associate Engineer at ERA-InfoTech Limited, ' +
+    'with 2+ years of experience supporting enterprise software implementations at Express Systems Limited. My work sits between client leads, engineering teams ' +
     'and implementation partners — clarifying what is needed, tracking scope, dependencies and deliverables, ' +
     'and following up on blockers until they close.',
     'Most recently I was the communication bridge between Grameenphone and an international implementation ' +
@@ -79,12 +79,23 @@ export const CONTACT_CHANNELS: Array<ContactChannel> = [
 
 export const EXPERIENCES: Array<Experience> = [
   {
+    company:   'ERA-InfoTech Limited',
+    location:  'Dhaka, Bangladesh',
+    role:      'Associate Engineer',
+    type:      'fulltime',
+    startDate: 'Dec 2026',
+    endDate:   null,
+    // Responsibilities and stack to be added once confirmed.
+    groups:    [],
+    tech:      []
+  },
+  {
     company:   'Express Systems Limited',
     location:  'Dhaka, Bangladesh',
     role:      'Junior Engineer, Post-Sales',
     type:      'fulltime',
     startDate: 'Aug 2024',
-    endDate:   null,
+    endDate:   'Nov 2026',
     groups: [
       {
         title: 'Implementation coordination',
@@ -111,7 +122,14 @@ export const EXPERIENCES: Array<Experience> = [
         ]
       }
     ],
-    tech: ['Oracle 11g / 12c / 19c', 'Oracle Data Guard', 'RMAN', 'EXPDP / IMPDP', 'Oracle Enterprise Manager', 'Confluent Kafka', 'SQL']
+    tech: ['Oracle 11g / 12c / 19c', 'Oracle Data Guard', 'RMAN', 'EXPDP / IMPDP', 'Oracle Enterprise Manager', 'Confluent Kafka', 'SQL'],
+    projects: [
+      'kafka-implementation-grameenphone',
+      'oracle-data-guard-jamuna-bank',
+      'oracle-enterprise-manager-ific-bank',
+      'database-switchover-rupali-bank',
+      'database-health-check-supreme-court'
+    ]
   }
 ];
 

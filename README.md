@@ -34,7 +34,7 @@ src/app/
 ├── pages/     home (+ sections/), project-details, publication-details
 └── shared/    reusable components, models
 src/styles/    design tokens, base, components, animations
-docs/          profile source material, interview prep, archived docs
+docs/          profile source material, interview prep, upgrade plan, archived docs
 ```
 
 Full architecture, design system and conventions: **[SYSTEM_ARCHITECTURE.md](SYSTEM_ARCHITECTURE.md)**.
