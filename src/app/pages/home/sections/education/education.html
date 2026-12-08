@@ -14,7 +14,7 @@
         @for (edu of education; track edu.degree; let first = $first) {
           <article class="card degree reveal" [class.is-primary]="first">
             <div class="degree-head">
-              <span class="icon-tile" [class.icon-tile--teal]="!first"><i class="fa-solid" [class]="edu.icon"></i></span>
+              <span class="icon-tile" [class.icon-tile--warm]="!first"><i class="fa-solid" [class]="edu.icon"></i></span>
               <div class="degree-text">
                 <h4 class="degree-title">{{ edu.degree }}</h4>
                 <p class="degree-school">{{ edu.institution }}</p>

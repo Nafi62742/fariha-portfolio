@@ -126,24 +126,24 @@ ScrollService (signal) ──► navbar active link, scroll restore after detail
 
 ## Design system
 
-**Direction:** calm, editorial and enterprise-professional — matching a technical/project-coordination profile. One accent pair (periwinkle blue + teal), generous whitespace, numbered section headers, mono eyebrow labels.
+**Direction:** "Blueprint" — calm, editorial, enterprise-professional. Navy and cobalt carry the engineering/data side; amber marks business & delivery highlights (client names, competencies, current role). Generous whitespace, numbered section headers, mono eyebrow labels, faint blueprint grid behind the hero.
 
 ### Tokens (`src/styles/_tokens.scss`)
 
 | Token | Dark | Light | Use |
 |---|---|---|---|
-| `--bg` / `--bg-alt` | `#0b1020` / `#0e1427` | `#f7f7f3` / `#efefe9` | page / alternating sections |
-| `--surface` / `--surface-2` | `#121a2e` / `#172038` | `#ffffff` / `#f4f4f0` | cards / insets |
-| `--text` / `--text-2` / `--text-3` | `#e8ecf5` / `#a6b0c4` / `#737e95` | `#0f1b2d` / `#46526a` / `#6d778a` | headings / body / meta |
-| `--accent` | `#7c9cff` | `#2f55d4` | primary actions, links, eyebrows |
-| `--accent-2` | `#3fd5c4` | `#0e8a7e` | secondary highlights, client names |
-| `--gradient` | accent → accent-2 | accent → accent-2 | name headline, portrait frame, monogram |
+| `--bg` / `--bg-alt` | `#0a1428` / `#0c1830` | `#f6f8fb` / `#edf1f7` | page / alternating sections |
+| `--surface` / `--surface-2` | `#10203d` / `#142749` | `#ffffff` / `#f3f6fb` | cards / insets |
+| `--text` / `--text-2` / `--text-3` | `#e9effa` / `#a7b5cc` / `#7486a3` | `#0b1b33` / `#42526b` / `#6b7a90` | headings / body / meta |
+| `--accent` (cobalt) | `#4d8dff` | `#1d4ed8` | primary actions, links, eyebrows |
+| `--accent-2` (amber) | `#fbbf24` | `#b45309` | business/delivery highlights (`.chip--warm`, `.icon-tile--warm`) |
+| `--gradient` | `#4d8dff → #8ec5ff` | `#1d4ed8 → #3b82f6` | headline, portrait frame, monogram |
 
 Components only read tokens — never hard-code colours — so both themes stay correct.
 
 ### Building blocks (`src/styles/_components.scss`)
 
-`.container` · `.section` / `.section--alt` · `.eyebrow` · `.card` / `.card--interactive` · `.btn` + `--primary` / `--ghost` / `--sm` · `.icon-btn` · `.chip` + `--accent` / `--teal` · `.chip-list` · `.icon-tile` (+ `--teal`) · `.link-arrow` · `.text-gradient` · `.status-dot` · `.bg-grid` · `.sr-only`
+`.container` · `.section` / `.section--alt` · `.eyebrow` · `.card` / `.card--interactive` · `.btn` + `--primary` / `--ghost` / `--sm` · `.icon-btn` · `.chip` + `--accent` / `--warm` · `.chip-list` · `.icon-tile` (+ `--warm`) · `.link-arrow` · `.text-gradient` · `.status-dot` · `.bg-grid` · `.sr-only`
 
 ### Motion
 
@@ -154,7 +154,7 @@ Components only read tokens — never hard-code colours — so both themes stay 
 
 ### Theme
 
-Dark is the default; the OS preference is used when nothing is saved. An inline script in `index.html` sets `data-theme` before first paint (no flash); `ThemeService` mirrors it and persists toggles to `localStorage['portfolio-theme']`.
+Light is the default for every visitor until they toggle. An inline script in `index.html` applies a saved choice before first paint (no flash); `ThemeService` mirrors it and persists toggles to `localStorage['portfolio-theme']`. In `_tokens.scss` the light values sit on `:root`, so light is also the CSS fallback.
 
 ---
 

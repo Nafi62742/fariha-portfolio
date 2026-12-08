@@ -11,7 +11,7 @@
         <div class="hero-head">
           <span class="icon-tile"><i class="fa-solid" [class]="p.icon"></i></span>
           <div class="meta-row">
-            <span class="chip" [class.chip--teal]="p.category === 'professional'" [class.chip--accent]="p.category === 'personal'">
+            <span class="chip" [class.chip--warm]="p.category === 'professional'" [class.chip--accent]="p.category === 'personal'">
               {{ t.t('projects.' + p.category) }}
             </span>
             <span class="chip">{{ p.type }}</span>

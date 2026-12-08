@@ -17,7 +17,7 @@
             </div>
           </div>
           <div class="role-meta">
-            <span class="chip" [class.chip--teal]="first && !exp.endDate">
+            <span class="chip" [class.chip--warm]="first && !exp.endDate">
               @if (first && !exp.endDate) { <span class="status-dot"></span> }
               {{ exp.startDate }} — {{ exp.endDate ?? t.t('experience.present') }}
             </span>
