@@ -1,18 +1,21 @@
+// Sits in the left rail of a `.split` layout; sticky on desktop so the
+// section title stays in view while its content scrolls past.
 :host {
   display: block;
-  margin-bottom: clamp(2.5rem, 5vw, 3.5rem);
-}
 
-.section-header {
-  max-width: 680px;
+  @media (min-width: 1024px) {
+    position: sticky;
+    top: calc(var(--nav-height) + 2.5rem);
+    align-self: start;
+  }
 }
 
 .index {
   color: var(--text-3);
 }
 
-.rule {
-  width: 28px;
+.dash {
+  width: 24px;
   height: 1px;
   background: currentColor;
   opacity: 0.6;
@@ -20,13 +23,14 @@
 
 .title {
   margin-top: 1rem;
-  font-size: clamp(2rem, 4.2vw, 2.85rem);
+  font-size: clamp(2rem, 3.6vw, 2.6rem);
   font-weight: 700;
   letter-spacing: -0.03em;
 }
 
 .subtitle {
   margin-top: 0.9rem;
-  font-size: 1.05rem;
-  max-width: 560px;
+  font-size: 1rem;
+  line-height: 1.65;
+  max-width: 420px;
 }

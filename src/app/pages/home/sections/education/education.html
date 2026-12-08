@@ -1,69 +1,70 @@
-<section class="section section--alt">
-  <div class="container">
+<section class="section">
+  <div class="container split">
     <app-section-header
       index="06"
       [label]="t.t('education.label')"
       [title]="t.t('education.title')"
       [subtitle]="t.t('education.subtitle')" />
 
-    <div class="layout">
+    <div class="content">
       <!-- Degrees -->
-      <div class="column">
-        <h3 class="column-title reveal">{{ t.t('education.degrees') }}</h3>
-
-        @for (edu of education; track edu.degree; let first = $first) {
-          <article class="card degree reveal" [class.is-primary]="first">
-            <div class="degree-head">
-              <span class="icon-tile" [class.icon-tile--teal]="!first"><i class="fa-solid" [class]="edu.icon"></i></span>
-              <div class="degree-text">
+      <div>
+        <h3 class="kicker column-title reveal">{{ t.t('education.degrees') }}</h3>
+        <div class="rows">
+          @for (edu of education; track edu.degree; let first = $first) {
+            <article class="degree reveal" [class.is-primary]="first">
+              <span class="degree-period">{{ edu.period }}</span>
+              <div class="degree-main">
                 <h4 class="degree-title">{{ edu.degree }}</h4>
                 <p class="degree-school">{{ edu.institution }}</p>
+                @if (edu.coursework.length) {
+                  <div class="coursework">
+                    <span class="coursework-label">{{ t.t('education.coursework') }}</span>
+                    <ul class="tags">
+                      @for (course of edu.coursework; track course) {
+                        <li>{{ course }}</li>
+                      }
+                    </ul>
+                  </div>
+                }
               </div>
-            </div>
-            <div class="degree-meta">
-              <span class="chip"><i class="fa-regular fa-calendar"></i>{{ edu.period }}</span>
-              <span class="chip chip--accent"><i class="fa-solid fa-award"></i>{{ edu.result }}</span>
-            </div>
-            @if (edu.coursework.length) {
-              <div class="coursework">
-                <span class="coursework-label">{{ t.t('education.coursework') }}</span>
-                <div class="chip-list">
-                  @for (course of edu.coursework; track course) {
-                    <span class="chip">{{ course }}</span>
-                  }
-                </div>
-              </div>
-            }
-          </article>
-        }
+              <span class="degree-result">{{ edu.result }}</span>
+            </article>
+          }
+        </div>
       </div>
 
-      <!-- Certifications + leadership -->
-      <div class="column">
-        <h3 class="column-title reveal">{{ t.t('education.certifications') }}</h3>
-        <ul class="card certs reveal">
-          @for (cert of certifications; track cert.title) {
-            <li class="cert">
-              <span class="icon-tile"><i class="fa-solid" [class]="cert.icon"></i></span>
-              <div>
-                <p class="cert-title">{{ cert.title }}</p>
-                <p class="cert-focus">{{ cert.focus }}</p>
-              </div>
-            </li>
-          }
-        </ul>
+      <div class="columns">
+        <!-- Certifications -->
+        <div>
+          <h3 class="kicker column-title reveal">{{ t.t('education.certifications') }}</h3>
+          <ul class="rows reveal">
+            @for (cert of certifications; track cert.title) {
+              <li class="cert">
+                <i class="fa-solid cert-icon" [class]="cert.icon"></i>
+                <div>
+                  <p class="cert-title">{{ cert.title }}</p>
+                  <p class="cert-focus">{{ cert.focus }}</p>
+                </div>
+              </li>
+            }
+          </ul>
+        </div>
 
-        <h3 class="column-title column-title--spaced reveal">{{ t.t('education.leadership') }}</h3>
-        <ol class="timeline reveal">
-          @for (item of leadership; track item.organization) {
-            <li class="timeline-item">
-              <span class="timeline-dot" aria-hidden="true"></span>
-              <span class="timeline-period">{{ item.period }}</span>
-              <p class="timeline-role">{{ item.role }} · <span>{{ item.organization }}</span></p>
-              <p class="timeline-desc">{{ item.description }}</p>
-            </li>
-          }
-        </ol>
+        <!-- Leadership -->
+        <div>
+          <h3 class="kicker column-title reveal">{{ t.t('education.leadership') }}</h3>
+          <ol class="timeline reveal">
+            @for (item of leadership; track item.organization) {
+              <li class="timeline-item">
+                <span class="timeline-dot" aria-hidden="true"></span>
+                <span class="timeline-period">{{ item.period }}</span>
+                <p class="timeline-role">{{ item.role }} · <span>{{ item.organization }}</span></p>
+                <p class="timeline-desc">{{ item.description }}</p>
+              </li>
+            }
+          </ol>
+        </div>
       </div>
     </div>
   </div>

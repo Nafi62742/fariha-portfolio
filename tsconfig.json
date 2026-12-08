@@ -3,15 +3,15 @@
   "compilerOptions": {
     "outDir": "./dist/out-tsc",
     "strict": true,
-    "baseUrl": "./",
+    "rootDir": "./src",
     "paths": {
-      "@app/*":    ["src/app/*"],
-      "@core/*":   ["src/app/core/*"],
-      "@data/*":   ["src/app/data/*"],
-      "@i18n/*":   ["src/app/i18n/*"],
-      "@layout/*": ["src/app/layout/*"],
-      "@pages/*":  ["src/app/pages/*"],
-      "@shared/*": ["src/app/shared/*"]
+      "@app/*":    ["./src/app/*"],
+      "@core/*":   ["./src/app/core/*"],
+      "@data/*":   ["./src/app/data/*"],
+      "@i18n/*":   ["./src/app/i18n/*"],
+      "@layout/*": ["./src/app/layout/*"],
+      "@pages/*":  ["./src/app/pages/*"],
+      "@shared/*": ["./src/app/shared/*"]
     },
     "noImplicitOverride": true,
     "noPropertyAccessFromIndexSignature": true,

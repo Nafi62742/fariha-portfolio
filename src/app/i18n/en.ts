@@ -26,6 +26,15 @@ export interface TranslationSchema {
     chip_oracle:  string;
     chip_uat:     string;
   };
+  pillars: {
+    label:         string;
+    build_title:   string;
+    build_desc:    string;
+    store_title:   string;
+    store_desc:    string;
+    analyze_title: string;
+    analyze_desc:  string;
+  };
   about: {
     label:        string;
     title:        string;
@@ -61,11 +70,23 @@ export interface TranslationSchema {
     links:         string;
     professional:  string;
     personal:      string;
+    flow: {
+      title:        string;
+      requirements: string;
+      workshops:    string;
+      readiness:    string;
+      uat:          string;
+      tracking:     string;
+      throughout:   string;
+      hint:         string;
+    };
   };
   skills: {
     label:    string;
     title:    string;
     subtitle: string;
+    rows:     string;
+    column:   string;
   };
   publications: {
     label:    string;
@@ -141,6 +162,15 @@ export const EN: TranslationSchema = {
     chip_oracle:  'Oracle 11g · 12c · 19c',
     chip_uat:     'UAT & stakeholder alignment'
   },
+  pillars: {
+    label:         'Build · Store · Analyze',
+    build_title:   'Build',
+    build_desc:    'Web, mobile and Android apps, plus AI workflow automation.',
+    store_title:   'Store',
+    store_desc:    'Oracle databases: high availability, backup and monitoring.',
+    analyze_title: 'Analyze',
+    analyze_desc:  'Requirements, UAT and stakeholder alignment on implementations.'
+  },
   about: {
     label:        'About',
     title:        'The link between business needs and engineering delivery.',
@@ -175,12 +205,24 @@ export const EN: TranslationSchema = {
     type:             'Type',
     links:            'Links',
     professional:     'Client engagement',
-    personal:         'Personal project'
+    personal:         'Personal project',
+    flow: {
+      title:        'Delivery flow',
+      requirements: 'Requirements',
+      workshops:    'Workshops',
+      readiness:    'Readiness',
+      uat:          'UAT',
+      tracking:     'Tracking & reporting',
+      throughout:   'Throughout',
+      hint:         'Select a stage to see what I did there.'
+    }
   },
   skills: {
     label:    'Skills',
     title:    'Toolkit',
-    subtitle: 'Delivery practice backed by hands-on data, platform and automation skills.'
+    subtitle: 'Delivery practice backed by hands-on data, platform and automation skills.',
+    rows:     'rows',
+    column:   'skill'
   },
   publications: {
     label:     'Research',

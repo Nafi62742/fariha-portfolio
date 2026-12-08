@@ -1,0 +1,53 @@
+.band {
+  padding-block: clamp(2.5rem, 5vw, 4rem) var(--section-py);
+}
+
+.band-label {
+  margin-bottom: 1.75rem;
+}
+
+.pillars {
+  display: grid;
+  gap: 2.5rem;
+
+  @media (min-width: 900px) {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+  }
+}
+
+.pillar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+
+  @media (min-width: 900px) {
+    padding-inline: 2rem;
+
+    &:first-child { padding-left: 0; }
+    &:last-child { padding-right: 0; }
+    & + & { border-left: 1px solid var(--border); }
+  }
+}
+
+.pillar-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-top: 0.4rem;
+}
+
+.pillar-title {
+  font-size: clamp(1.6rem, 2.6vw, 2rem);
+  letter-spacing: -0.03em;
+}
+
+.pillar-index {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-3);
+}
+
+.pillar-desc {
+  font-size: 0.95rem;
+}

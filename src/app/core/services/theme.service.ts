@@ -6,13 +6,13 @@ export type Theme = 'dark' | 'light';
 const STORAGE_KEY: string = 'portfolio-theme';
 
 /**
- * Manages the light/dark theme. The initial value is applied before first
- * paint by an inline script in index.html; this service mirrors it and
- * persists the user's choice.
+ * Manages the light/dark theme. Light is the default; a saved choice is
+ * applied before first paint by an inline script in index.html. This
+ * service mirrors it and persists the user's toggles.
  */
 @Injectable({ providedIn: 'root' })
 export class ThemeService {
-  private readonly _theme = signal<Theme>('dark');
+  private readonly _theme = signal<Theme>('light');
 
   /** Current theme as a read-only signal. */
   public readonly theme = this._theme.asReadonly();
@@ -21,14 +21,11 @@ export class ThemeService {
   public readonly isDark = computed<boolean>(() => this._theme() === 'dark');
 
   /**
-   * Reads the theme already set on <html> (or the OS preference) into the signal.
+   * Reads the theme already set on <html> into the signal (light when unset).
    */
   public init(): void {
     const attr: string | null = document.documentElement.getAttribute('data-theme');
-    const theme: Theme = attr === 'light' || attr === 'dark'
-      ? attr
-      : window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-    this.apply(theme);
+    this.apply(attr === 'dark' ? 'dark' : 'light');
   }
 
   /**

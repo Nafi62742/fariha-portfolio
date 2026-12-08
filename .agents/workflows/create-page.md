@@ -56,19 +56,25 @@ export class TestimonialsComponent {
 }
 ```
 
-5. **Template** — reuse the global building blocks (`section`, `section--alt`, `container`, `card`,
-   `chip`, `btn btn--primary`, `icon-tile`, `reveal`) from `src/styles/_components.scss`:
+5. **Template**: reuse the global building blocks (`section`, `container split`, `rows`, `row-link`,
+   `tags`, `btn btn--primary`, `text-link`, `kicker`, `reveal`) from `src/styles/_components.scss`.
+   The design is editorial: no boxed cards, pills or icon tiles. Separate content with whitespace and
+   hairline rules. If the content belongs to a pillar, add `tone-build | tone-store | tone-analyze`
+   (mapping helpers in `src/app/shared/presentation/pillars.ts`) so markers, tags and labels pick up
+   the right colour:
 
 ```html
 <section class="section">
-  <div class="container">
+  <div class="container split">
     <app-section-header index="08" [label]="t.t('testimonials.label')" [title]="t.t('testimonials.title')" />
 
-    @for (item of items; track item.name) {
-      <article class="card reveal">…</article>
-    } @empty {
-      <p>{{ t.t('testimonials.empty') }}</p>
-    }
+    <ol class="rows">
+      @for (item of items; track item.name) {
+        <li class="reveal">…</li>
+      } @empty {
+        <li>{{ t.t('testimonials.empty') }}</li>
+      }
+    </ol>
   </div>
 </section>
 ```
@@ -76,7 +82,7 @@ export class TestimonialsComponent {
 6. **Register it**
    - Section: add `<app-testimonials id="testimonials" />` to `pages/home/home.html`, import it in
      `pages/home/home.ts`, add `'testimonials'` to `SECTION_IDS` in `core/constants/app-routes.ts`,
-     and (optionally) a link in `layout/navbar/navbar.ts`. Alternate `section--alt` backgrounds.
+     and (optionally) a link in `layout/navbar/navbar.ts`. Every section uses the same background.
    - Page: add a lazy route in `src/app/app.routes.ts`:
      `{ path: 'testimonial/:id', loadComponent: () => import('@pages/…').then((m) => m.…) }`
 

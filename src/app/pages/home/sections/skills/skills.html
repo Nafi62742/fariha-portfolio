@@ -1,26 +1,45 @@
-<section class="section section--alt">
-  <div class="container">
+<section class="section">
+  <div class="container split">
     <app-section-header
       index="04"
       [label]="t.t('skills.label')"
       [title]="t.t('skills.title')"
       [subtitle]="t.t('skills.subtitle')" />
 
-    <div class="grid">
-      @for (group of groups; track group.title; let i = $index) {
-        <article class="card group reveal" [style.transition-delay.ms]="(i % 3) * 80">
-          <header class="group-head">
-            <span class="icon-tile" [class.icon-tile--teal]="i % 2 === 1"><i class="fa-solid" [class]="group.icon"></i></span>
-            <h3 class="group-title">{{ group.title }}</h3>
-            <span class="group-count">{{ group.skills.length }}</span>
-          </header>
-          <div class="chip-list">
-            @for (skill of group.skills; track skill) {
-              <span class="chip">{{ skill }}</span>
-            }
-          </div>
-        </article>
-      }
+    <div class="content">
+      <ul class="legend reveal">
+        @for (p of legend; track p) {
+          <li [class]="'tone-' + p"><span class="tone-dot"></span>{{ t.t('pillars.' + p + '_title') }}</li>
+        }
+      </ul>
+
+      <div class="grid">
+        @for (table of tables; track table.title; let i = $index) {
+          <article class="table reveal" [class]="'tone-' + table.pillar" [style.transition-delay.ms]="(i % 2) * 80">
+            <header class="table-head">
+              <span class="tone-bar"></span>
+              <h3 class="table-title">{{ table.title }}</h3>
+              <p class="table-meta">
+                <code class="table-name">{{ table.name }}</code>
+                <span class="table-count">{{ table.skills.length }} {{ t.t('skills.rows') }}</span>
+              </p>
+            </header>
+
+            <div class="table-cols" aria-hidden="true">
+              <span>#</span><span>{{ t.t('skills.column') }}</span>
+            </div>
+
+            <ol class="table-rows">
+              @for (skill of table.skills; track skill; let r = $index) {
+                <li>
+                  <span class="row-id" aria-hidden="true">{{ ('0' + (r + 1)).slice(-2) }}</span>
+                  <span class="row-value">{{ skill }}</span>
+                </li>
+              }
+            </ol>
+          </article>
+        }
+      </div>
     </div>
   </div>
 </section>
