@@ -32,43 +32,6 @@
    highlights. `--accent-2` is the warm (amber) accent.
    ────────────────────────────────────────────────────────────────── */
 
-/* Dark */
-[data-theme='dark'] {
-  color-scheme: dark;
-
-  --bg:            #0a1428;
-  --bg-alt:        #0c1830;
-  --surface:       #10203d;
-  --surface-2:     #142749;
-  --border:        rgba(125, 160, 220, 0.14);
-  --border-strong: rgba(125, 160, 220, 0.28);
-
-  --text:          #e9effa;
-  --text-2:        #a7b5cc;
-  --text-3:        #7486a3;
-
-  --accent:        #4d8dff;
-  --accent-strong: #6ea2ff;
-  --accent-ink:    #061024;
-  --accent-soft:   rgba(77, 141, 255, 0.14);
-  --accent-2:      #fbbf24;
-  --accent-2-soft: rgba(251, 191, 36, 0.12);
-  --gradient:      linear-gradient(120deg, #4d8dff 0%, #8ec5ff 100%);
-
-  --success:       #34d399;
-  --success-soft:  rgba(52, 211, 153, 0.12);
-  --danger:        #f87171;
-
-  --nav-bg:        rgba(10, 20, 40, 0.78);
-  --grid-line:     rgba(77, 141, 255, 0.08);
-  --glow-1:        rgba(77, 141, 255, 0.20);
-  --glow-2:        rgba(251, 191, 36, 0.08);
-
-  --shadow-sm:     0 1px 2px rgba(0, 0, 0, 0.35);
-  --shadow-md:     0 10px 30px -12px rgba(0, 0, 0, 0.6);
-  --shadow-lg:     0 30px 60px -20px rgba(0, 0, 0, 0.65);
-}
-
 /* Light — default */
 :root,
 [data-theme='light'] {
@@ -105,4 +68,41 @@
   --shadow-sm:     0 1px 2px rgba(11, 27, 51, 0.06);
   --shadow-md:     0 12px 30px -14px rgba(11, 27, 51, 0.18);
   --shadow-lg:     0 30px 60px -24px rgba(11, 27, 51, 0.22);
+}
+
+/* Dark — when toggled. `:root[...]` outranks the plain `:root` light block. */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg:            #0a1428;
+  --bg-alt:        #0c1830;
+  --surface:       #10203d;
+  --surface-2:     #142749;
+  --border:        rgba(125, 160, 220, 0.14);
+  --border-strong: rgba(125, 160, 220, 0.28);
+
+  --text:          #e9effa;
+  --text-2:        #a7b5cc;
+  --text-3:        #7486a3;
+
+  --accent:        #4d8dff;
+  --accent-strong: #6ea2ff;
+  --accent-ink:    #061024;
+  --accent-soft:   rgba(77, 141, 255, 0.14);
+  --accent-2:      #fbbf24;
+  --accent-2-soft: rgba(251, 191, 36, 0.12);
+  --gradient:      linear-gradient(120deg, #4d8dff 0%, #8ec5ff 100%);
+
+  --success:       #34d399;
+  --success-soft:  rgba(52, 211, 153, 0.12);
+  --danger:        #f87171;
+
+  --nav-bg:        rgba(10, 20, 40, 0.78);
+  --grid-line:     rgba(77, 141, 255, 0.08);
+  --glow-1:        rgba(77, 141, 255, 0.20);
+  --glow-2:        rgba(251, 191, 36, 0.08);
+
+  --shadow-sm:     0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-md:     0 10px 30px -12px rgba(0, 0, 0, 0.6);
+  --shadow-lg:     0 30px 60px -20px rgba(0, 0, 0, 0.65);
 }
