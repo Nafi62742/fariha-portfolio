@@ -17,13 +17,13 @@
             [attr.aria-selected]="tab() === item.key"
             (click)="tab.set(item.key)">
             {{ t.t(item.label) }}
-            <span class="tab-count">{{ count(item.key) }}</span>
+            <span class="tab-count">{{ item.count }}</span>
           </button>
         }
       </div>
 
       @if (featured(); as f) {
-        <article class="featured fade-up" [class]="'tone-' + pillar(f)">
+        <article class="featured fade-up" [class]="'tone-' + tone[f.slug]">
           <div class="featured-main">
             <p class="meta-row">
               <span class="featured-flag"><i class="fa-solid fa-star"></i>{{ t.t('projects.featured') }}</span>
@@ -52,7 +52,7 @@
                     <button type="button" class="stage-btn" [attr.aria-pressed]="stage() === i"
                       (click)="stage.set(i)" (mouseenter)="stage.set(i)" (focus)="stage.set(i)">
                       <span class="stage-node"><i class="fa-solid" [class]="step.icon"></i></span>
-                      <span class="stage-num">0{{ i + 1 }}</span>
+                      <span class="stage-num">{{ i + 1 | pad }}</span>
                       <span class="stage-label">{{ t.t(step.labelKey) }}</span>
                     </button>
                   </li>
@@ -83,8 +83,8 @@
       <ol class="rows index">
         @for (p of rest(); track p.slug; let i = $index) {
           <li class="fade-up" [style.animation-delay.ms]="i * 60">
-            <a class="row-link project" [class]="'tone-' + pillar(p)" [routerLink]="[projectRoute, p.slug]">
-              <span class="project-num">{{ ('0' + (i + 1)).slice(-2) }}</span>
+            <a class="row-link project" [class]="'tone-' + tone[p.slug]" [routerLink]="[projectRoute, p.slug]">
+              <span class="project-num">{{ i + 1 | pad }}</span>
               <span class="project-body">
                 <span class="client">{{ p.client ?? p.type }}</span>
                 <span class="project-title">{{ p.name }}</span>

@@ -18,6 +18,14 @@ export class ScrollService {
   /** True once the page has scrolled past the top 24px. */
   public readonly isScrolled = signal<boolean>(false);
 
+  /**
+   * True while the reader is scrolling down past the first screen; the navbar
+   * slides away then and returns on any upward scroll.
+   */
+  public readonly navHidden = signal<boolean>(false);
+
+  private lastY: number = 0;
+
   private readonly router = inject(Router);
   private previousUrl: string | null = null;
 
@@ -34,7 +42,9 @@ export class ScrollService {
     fromEvent(window, 'scroll', { passive: true })
       .pipe(throttleTime(100, undefined, { leading: true, trailing: true }))
       .subscribe(() => {
-        this.isScrolled.set(window.scrollY > 24);
+        const y: number = window.scrollY;
+        this.isScrolled.set(y > 24);
+        this.updateDirection(y);
         this.updateActive();
       });
   }
@@ -69,6 +79,21 @@ export class ScrollService {
     }
 
     setTimeout(() => initRevealObserver(), 100);
+  }
+
+  /**
+   * Hides the navbar while scrolling down (beyond the first screen) and shows it on the way up.
+   * Movements under 8px are ignored so trackpad jitter doesn't flicker the bar.
+   *
+   * @param y - Current vertical scroll offset
+   */
+  private updateDirection(y: number): void {
+    const delta: number = y - this.lastY;
+    if (Math.abs(delta) < 8) {
+      return;
+    }
+    this.navHidden.set(delta > 0 && y > window.innerHeight * 0.6);
+    this.lastY = y;
   }
 
   /**

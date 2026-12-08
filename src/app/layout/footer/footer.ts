@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 
 import { PortfolioService } from '@core/services/portfolio.service';
 import { ScrollService } from '@core/services/scroll.service';
@@ -11,6 +11,7 @@ import { LinkItem, Profile } from '@shared/models/portfolio.models';
 @Component({
   selector: 'app-footer',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './footer.html',
   styleUrl: './footer.scss'
 })

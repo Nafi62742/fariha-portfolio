@@ -22,7 +22,7 @@
               } @else {
                 <span class="channel-value">{{ c.value }}</span>
               }
-              @if (c.label === 'Email') {
+              @if (c.href?.startsWith('mailto:')) {
                 <button type="button" class="icon-btn copy-btn" (click)="copyEmail()" [attr.aria-label]="t.t('contact.copy')">
                   <i class="fa-solid" [class.fa-copy]="!copied()" [class.fa-check]="copied()"></i>
                 </button>

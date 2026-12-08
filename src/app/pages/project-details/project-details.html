@@ -1,5 +1,5 @@
 @if (project(); as p) {
-  <article class="detail" [class]="'tone-' + pillar(p)">
+  <article class="detail" [class]="'tone-' + tone()">
     <div class="bg-dots" aria-hidden="true"></div>
 
     <div class="container">
@@ -40,14 +40,14 @@
 
           <section class="block">
             <h2 class="block-title"><i class="fa-solid fa-list-check"></i>{{ t.t('projects.contributions') }}</h2>
-            @if (flowItems(p); as items) {
+            @if (flowItems(); as items) {
               <ol class="flow-list">
                 @for (item of items; track item.labelKey; let i = $index) {
                   <li class="flow-item" [class.is-lane]="item.lane">
                     <span class="flow-node"><i class="fa-solid" [class]="item.icon"></i></span>
                     <div class="flow-body">
                       <span class="flow-label">
-                        {{ item.lane ? t.t('projects.flow.throughout') : '0' + (i + 1) }} · {{ t.t(item.labelKey) }}
+                        {{ item.lane ? t.t('projects.flow.throughout') : (i + 1 | pad) }} · {{ t.t(item.labelKey) }}
                       </span>
                       <p>{{ item.text }}</p>
                     </div>

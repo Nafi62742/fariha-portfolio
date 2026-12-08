@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 
 import { PortfolioService } from '@core/services/portfolio.service';
 import { TranslateService } from '@core/services/translate.service';
@@ -11,6 +11,7 @@ import { Certification, Education, Leadership } from '@shared/models/portfolio.m
 @Component({
   selector: 'app-education',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [SectionHeaderComponent],
   templateUrl: './education.html',
   styleUrl: './education.scss'

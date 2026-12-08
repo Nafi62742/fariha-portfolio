@@ -28,7 +28,7 @@ npm run build      # production build → dist/portfolio/browser (deployed by Ve
 | Framework  | Angular 17, standalone components, signals                |
 | Styling    | SCSS + CSS custom properties (design tokens); Tailwind for occasional utilities |
 | Content    | Typed constants in `src/app/data/profile.data.ts`         |
-| i18n       | `TranslateService` over `src/app/i18n/en.ts` (UI labels)  |
+| i18n       | `TranslateService` over `src/app/i18n/en.ts` (UI labels, page titles, `{placeholder}` tokens) |
 | Motion     | CSS transitions + one shared `IntersectionObserver`       |
 | Icons      | Font Awesome 6 (CDN)                                      |
 | Fonts      | Host Grotesk (display), Inter (body), Azeret Mono (labels) |
@@ -45,6 +45,7 @@ npm run build      # production build → dist/portfolio/browser (deployed by Ve
 ├── docs/
 │   ├── profile/                  ← source profile material (detailed profile, LaTeX résumé)
 │   ├── interview/                ← interview prep notes
+│   ├── upgrade/                  ← angular-upgrade-plan.md (17 → 22, step by step)
 │   └── archive/                  ← legacy docs from the original template (not maintained)
 ├── scripts/generate.js           ← scaffolding: npm run g:section | g:page | g:shared | g:service
 ├── .agents/workflows/            ← step-by-step recipes for common tasks
@@ -73,12 +74,13 @@ npm run build      # production build → dist/portfolio/browser (deployed by Ve
         │   └── utils/reveal.util.ts      ← scroll-reveal observer
         │
         ├── data/profile.data.ts  ← ALL profile content (mirrors the résumé)
-        ├── i18n/en.ts            ← UI labels only
+        ├── i18n/en.ts            ← every UI string: labels, aria text, page titles
         │
         ├── layout/               ← navbar, footer
         ├── shared/
         │   ├── components/section-header/  ← numbered section heading
         │   ├── models/portfolio.models.ts  ← all domain interfaces
+        │   ├── pipes/pad.pipe.ts           ← `{{ n | pad }}` → zero-padded list numbers
         │   └── presentation/               ← visual config only (no content)
         │       ├── pillars.ts              ← Build·Store·Analyze + which item belongs to which
         │       └── project-flows.ts        ← stage order for project delivery flows
@@ -149,6 +151,7 @@ Mechanics: add `tone-build | tone-store | tone-analyze` to an element; descendan
 - **KPI figures** (hero): a ruled row of large tabular numerals split by vertical hairlines, amber metric underline (2×2 on phones).
 - **Schema tables** (skills): each group is an open "table": tone bar, title, snake_case name, row count, `# | skill` header rule and numbered hairline rows.
 - **Delivery flow** (projects): `shared/presentation/project-flows.ts` re-orders a project's existing contributions into stages + a "throughout" lane. On the home page it's an interactive stepper (click/hover/focus a stage; vertical on phones); on the detail page it's a vertical timeline. Projects without a flow fall back to a ruled list.
+- **Navbar** (`layout/navbar`): numbered section links (numbers from 1280px) with an underline on the section in view, a reading-progress line (painted per animation frame outside Angular), auto-hide while scrolling down (`ScrollService.navHidden`), sun/moon theme swap. Below 1080px: a "03 · Projects" section indicator and a full-height menu (numbered links, résumé, socials) that locks page scroll.
 - **Indexes** (projects, engagements, publications): `.rows` of `.row-link`s: number/client/year in a narrow column, title + summary, an arrow that slides in on hover.
 
 ### Tokens (`src/styles/_tokens.scss`)
@@ -183,12 +186,22 @@ Light is the default for every visitor until they toggle. An inline script in `i
 
 ---
 
+## Localization & performance conventions
+
+- **No hard-coded UI text.** Everything a visitor or screen reader sees (labels, `aria-label`, `alt`, page titles, the contact-mail subject) comes from `src/app/i18n/en.ts` through `t.t(key, params?)`. Names are injected with `{name}` placeholders, never typed into labels. Profile content stays in `data/profile.data.ts`.
+- **Adding a language later:** create `i18n/<code>.ts` exporting a `TranslationSchema` object, add the code to the `Lang` type and `TRANSLATIONS` in `core/services/translate.service.ts`, and call `translate.use('<code>')`. Lookups read a signal, so every template re-renders on a switch. Translating the profile content would additionally need a per-language copy of `data/profile.data.ts` selected in `PortfolioService`.
+- **Logic never compares display strings.** E.g. the contact section finds the email row by its `mailto:` link, not by the label "Email".
+- **OnPush everywhere.** Every component uses `ChangeDetectionStrategy.OnPush`; state that changes is a signal (`signal`, `computed`, `toSignal`). Derived values used in templates are precomputed fields or `computed()`s, not methods called on every render. Zone event coalescing is on (`app.config.ts`).
+- **Touch devices:** hover-only effects (row shift) are wrapped in `@media (hover: hover)` so taps don't leave them stuck.
+
+---
+
 ## Editing content
 
 | Want to change… | Edit |
 |---|---|
 | Bio, stats, competencies, experience, projects, skills, certifications, publications, education, leadership, contact info | `src/app/data/profile.data.ts` |
-| Headings, buttons, form text, nav labels | `src/app/i18n/en.ts` |
+| Headings, buttons, form text, nav labels, aria/alt text, page titles | `src/app/i18n/en.ts` |
 | Downloadable CV | replace `src/assets/docs/Fariha_Hassan_CV.pdf` (keep the file name) |
 | Portrait | replace `src/assets/images/fariha.jpg` |
 | Page title / SEO | `src/index.html` and the home route `title` in `app.routes.ts` |
@@ -205,3 +218,4 @@ See `.agents/workflows/create-page.md` and `create-service.md`, or run `npm run 
 
 - **Contact form** needs a real Web3Forms access key in `src/assets/config/credentials.json`; until then submissions show the error message.
 - **CV PDF** must be kept in sync with `data/profile.data.ts` manually.
+- **Angular 17 is end-of-life.** The upgrade to Angular 22 (Node 24.15+, TypeScript 6, ESLint 9) is planned in `docs/upgrade/angular-upgrade-plan.md`; follow it one major version at a time.

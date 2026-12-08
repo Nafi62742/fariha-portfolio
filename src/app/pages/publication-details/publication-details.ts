@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, ParamMap, Router, RouterLink } from '@angular/router';
 import { Title } from '@angular/platform-browser';
@@ -15,6 +15,7 @@ import { Publication } from '@shared/models/portfolio.models';
 @Component({
   selector: 'app-publication-details',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [RouterLink],
   templateUrl: './publication-details.html',
   styleUrl: './publication-details.scss'
@@ -43,7 +44,10 @@ export class PublicationDetailsComponent {
       this.router.navigate(['/']);
       return null;
     }
-    this.title.setTitle(`${publication.kind} · ${publication.year} | Fariha Hassan`);
+    this.title.setTitle(this.t.t('meta.page_title', {
+      page: `${publication.kind} · ${publication.year}`,
+      name: this.portfolio.getProfile().name
+    }));
     return publication;
   }
 }

@@ -32,7 +32,7 @@
             <ol class="table-rows">
               @for (skill of table.skills; track skill; let r = $index) {
                 <li>
-                  <span class="row-id" aria-hidden="true">{{ ('0' + (r + 1)).slice(-2) }}</span>
+                  <span class="row-id" aria-hidden="true">{{ r + 1 | pad }}</span>
                   <span class="row-value">{{ skill }}</span>
                 </li>
               }

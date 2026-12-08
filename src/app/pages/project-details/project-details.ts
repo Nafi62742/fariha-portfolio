@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Signal, computed, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, ParamMap, Router, RouterLink } from '@angular/router';
 import { Title } from '@angular/platform-browser';
@@ -9,6 +9,7 @@ import { TranslateService } from '@core/services/translate.service';
 import { Project } from '@shared/models/portfolio.models';
 import { Pillar, pillarForProject } from '@shared/presentation/pillars';
 import { FlowStep, ProjectFlow, flowForProject } from '@shared/presentation/project-flows';
+import { PadPipe } from '@shared/pipes/pad.pipe';
 
 /** A contribution paired with its flow-stage label (when the project has a flow). */
 interface FlowItem {
@@ -25,7 +26,8 @@ interface FlowItem {
 @Component({
   selector: 'app-project-details',
   standalone: true,
-  imports: [RouterLink],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [RouterLink, PadPipe],
   templateUrl: './project-details.html',
   styleUrl: './project-details.scss'
 })
@@ -41,29 +43,23 @@ export class ProjectDetailsComponent {
     { initialValue: null }
   );
 
-  /**
-   * @param project - Project to classify
-   * @returns Its pillar, used for colour coding.
-   */
-  public pillar(project: Project): Pillar {
-    return pillarForProject(project);
-  }
+  /** Pillar of the current project, used for colour coding. */
+  public readonly tone: Signal<Pillar | null> = computed<Pillar | null>(() => {
+    const project: Project | null = this.project();
+    return project ? pillarForProject(project) : null;
+  });
 
-  /**
-   * Orders a project's contributions by its delivery flow, lane last.
-   *
-   * @param project - Project to render
-   * @returns Flow items, or null when the project has no flow.
-   */
-  public flowItems(project: Project): Array<FlowItem> | null {
-    const flow: ProjectFlow | null = flowForProject(project);
-    if (!flow) {
+  /** Contributions ordered by the project's delivery flow (lane last), or null without a flow. */
+  public readonly flowItems: Signal<Array<FlowItem> | null> = computed<Array<FlowItem> | null>(() => {
+    const project: Project | null = this.project();
+    const flow: ProjectFlow | null = project ? flowForProject(project) : null;
+    if (!project || !flow) {
       return null;
     }
     const toItem = (step: FlowStep, lane: boolean): FlowItem =>
       ({ labelKey: step.labelKey, icon: step.icon, text: project.contributions[step.item], lane });
     return [...flow.stages.map((s: FlowStep) => toItem(s, false)), toItem(flow.lane, true)];
-  }
+  });
 
   /**
    * Finds the project for a slug, updating the page title or redirecting home.
@@ -77,7 +73,10 @@ export class ProjectDetailsComponent {
       this.router.navigate(['/']);
       return null;
     }
-    this.title.setTitle(`${project.name}${project.client ? ' · ' + project.client : ''} | Fariha Hassan`);
+    this.title.setTitle(this.t.t('meta.page_title', {
+      page: project.client ? `${project.name} · ${project.client}` : project.name,
+      name: this.portfolio.getProfile().name
+    }));
     return project;
   }
 }

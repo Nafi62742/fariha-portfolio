@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 import { AppRoutes } from '@core/constants/app-routes';
@@ -8,13 +8,20 @@ import { SectionHeaderComponent } from '@shared/components/section-header/sectio
 import { Experience, Project } from '@shared/models/portfolio.models';
 import { Pillar, pillarForExperienceGroup, pillarForProject } from '@shared/presentation/pillars';
 
+/** A role with the client engagements delivered in it. */
+interface RoleView {
+  exp:         Experience;
+  engagements: Array<Project>;
+}
+
 /**
- * Experience: current role with grouped responsibilities and the client
- * engagements delivered in it.
+ * Experience: roles (most recent first) with grouped responsibilities, stack
+ * and the client engagements delivered in each.
  */
 @Component({
   selector: 'app-experience',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [RouterLink, SectionHeaderComponent],
   templateUrl: './experience.html',
   styleUrl: './experience.scss'
@@ -26,17 +33,17 @@ export class ExperienceComponent {
   /** Route prefix for project detail links. */
   public readonly projectRoute: string = `/${AppRoutes.PROJECT}`;
 
-  /** Roles, most recent first. */
-  public readonly experiences: Array<Experience> = this.portfolio.getExperiences();
+  /** Roles, most recent first, each with its engagements resolved from `projects` slugs. */
+  public readonly roles: Array<RoleView> = this.portfolio.getExperiences().map((exp: Experience) => ({
+    exp,
+    engagements: (exp.projects ?? [])
+      .map((slug: string) => this.portfolio.getProjectBySlug(slug))
+      .filter((p: Project | undefined): p is Project => !!p)
+  }));
 
   /** Pillar lookup for bullet groups (colour coding). */
   public readonly groupPillar: (title: string) => Pillar = pillarForExperienceGroup;
 
   /** Pillar lookup for projects (colour coding). */
   public readonly projectPillar: (project: Project) => Pillar = pillarForProject;
-
-  /** Client engagements delivered in the current role. */
-  public readonly engagements: Array<Project> = this.portfolio
-    .getProjects()
-    .filter((p: Project) => p.category === 'professional');
 }

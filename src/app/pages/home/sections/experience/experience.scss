@@ -1,11 +1,17 @@
 .content {
   display: grid;
-  gap: 4rem;
+  gap: 3.5rem;
 }
 
 .role {
   display: grid;
   gap: 2.5rem;
+
+  // Earlier roles are separated from the one above by a rule.
+  & + & {
+    padding-top: 3.5rem;
+    border-top: 1px solid var(--border-strong);
+  }
 }
 
 .role-header {

@@ -7,7 +7,7 @@
           <span class="tone-bar"></span>
           <div class="pillar-head">
             <h2 class="pillar-title">{{ t.t('pillars.' + p.key + '_title') }}</h2>
-            <span class="pillar-index">0{{ i + 1 }}</span>
+            <span class="pillar-index">{{ i + 1 | pad }}</span>
           </div>
           <p class="pillar-desc">{{ t.t('pillars.' + p.key + '_desc') }}</p>
           <ul class="tags tags--tone">

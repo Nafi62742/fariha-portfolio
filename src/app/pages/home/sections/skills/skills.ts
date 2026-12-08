@@ -1,10 +1,11 @@
-import { Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 
 import { PortfolioService } from '@core/services/portfolio.service';
 import { TranslateService } from '@core/services/translate.service';
 import { SectionHeaderComponent } from '@shared/components/section-header/section-header';
 import { SkillGroup } from '@shared/models/portfolio.models';
 import { Pillar, pillarForSkillGroup } from '@shared/presentation/pillars';
+import { PadPipe } from '@shared/pipes/pad.pipe';
 
 /** A skill group decorated for the schema-table view. */
 interface SkillTable {
@@ -22,7 +23,8 @@ interface SkillTable {
 @Component({
   selector: 'app-skills',
   standalone: true,
-  imports: [SectionHeaderComponent],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [SectionHeaderComponent, PadPipe],
   templateUrl: './skills.html',
   styleUrl: './skills.scss'
 })
